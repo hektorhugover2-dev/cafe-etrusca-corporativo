@@ -102,11 +102,25 @@ export const routes: Routes = [
             .then(m => m.BranchesPageComponent)
       },
       {
+        // Página propia de cada sucursal (brief 2026-11-28); slugs en shared/kernel/data/branch-pages.ts.
+        path: 'sucursales/:slug',
+        loadComponent: () =>
+          import('./domains/corporate/presentation/pages/branch-detail-page/branch-detail-page.component')
+            .then(m => m.BranchDetailPageComponent)
+      },
+      {
         path: 'distribuidores',
         loadComponent: () =>
           import('./domains/corporate/presentation/pages/branches-page/branches-page.component')
             .then(m => m.BranchesPageComponent),
         data: { directoryFocus: 'distribuidores' }
+      },
+      {
+        // Página propia de cada distribuidor (Héctor, 28 nov 2026); slugs en shared/kernel/data/distributor-pages.ts.
+        path: 'distribuidores/:slug',
+        loadComponent: () =>
+          import('./domains/corporate/presentation/pages/distributor-detail-page/distributor-detail-page.component')
+            .then(m => m.DistributorDetailPageComponent)
       },
       {
 

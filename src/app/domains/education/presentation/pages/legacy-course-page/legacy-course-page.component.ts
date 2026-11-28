@@ -31,6 +31,8 @@ import {
   EtruscaLocation,
   locationById
 } from '../../../../../shared/kernel/data/locations.data';
+import { CDMX_BRANCH_SLUGS, branchPageRefById } from '../../../../../shared/kernel/data/branch-pages';
+import { SedeBacklinkComponent } from '../../../../../shared/ui/sede-backlink/sede-backlink.component';
 
 /** One upcoming event of the calendar (API event mapped to a date card + its sucursal). */
 interface CalendarEvent {
@@ -70,7 +72,7 @@ type RenderItem =
 @Component({
   selector: 'app-legacy-course-page',
   standalone: true,
-  imports: [RouterLink, FormsModule, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent],
+  imports: [RouterLink, FormsModule, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, SedeBacklinkComponent],
   templateUrl: './legacy-course-page.component.html',
   styleUrls: ['../../edu-theme.scss', './legacy-course-page.component.scss']
 })
@@ -186,6 +188,18 @@ export class LegacyCoursePageComponent implements OnInit {
   /** Address for the hero sentence (without a trailing period: the sentence adds one). */
   introAddress(l: EtruscaLocation): string {
     return l.displayAddress.replace(/[.\s]+$/, '');
+  }
+
+  /**
+   * Línea «Sede: Café Etrusca {Ciudad}» → /sucursales/<slug>/ (brief sucursales 2026-11-28): la sede de la
+   * página de curso × sede; /curso-de-barista-cdmx/ lleva las 3 sedes de CDMX. Páginas con selector de
+   * todas las sucursales: no se pinta.
+   */
+  get sedeSlugs(): string[] {
+    const legacy = String(this.route.snapshot.data['legacyPath'] || '').replace(/^\/+|\/+$/g, '');
+    if (legacy === 'curso-de-barista-cdmx') return [...CDMX_BRANCH_SLUGS];
+    const slug = this.resolved?.location?.venueSlug || branchPageRefById(this.page?.locationId ?? null)?.slug;
+    return slug ? [slug] : [];
   }
 
   /** Sucursal of the city page (for the hero intro of generated pages). */

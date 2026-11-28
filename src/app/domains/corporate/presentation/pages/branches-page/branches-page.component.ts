@@ -61,14 +61,14 @@ const VENUE_ORDER = [1, 3, 51, 13, 11, 44, 9, 8, 6, 5, 4, 2];
 const OPERATIONS_IDS = [15, 49];
 
 /** Nombre del estado para el JSON-LD (el campo state del API trae ciudades o erratas). */
-const REGION_BY_ID: Record<number, string> = {
+export const REGION_BY_ID: Record<number, string> = {
   1: 'CDMX', 3: 'CDMX', 51: 'CDMX', 15: 'CDMX',
   2: 'Veracruz', 4: 'Estado de México', 5: 'Baja California', 6: 'Querétaro',
   8: 'Puebla', 9: 'Nuevo León', 11: 'Guanajuato', 13: 'Jalisco', 44: 'Yucatán', 49: 'Jalisco'
 };
 
 /** Localidad para el JSON-LD. */
-const LOCALITY_BY_ID: Record<number, string> = {
+export const LOCALITY_BY_ID: Record<number, string> = {
   1: 'Ciudad de México', 3: 'Ciudad de México', 51: 'Ciudad de México', 15: 'Ciudad de México',
   2: 'Xalapa', 4: 'Metepec', 5: 'Tijuana', 6: 'Querétaro', 8: 'Puebla',
   9: 'San Pedro Garza García', 11: 'León', 13: 'Guadalajara', 44: 'Mérida', 49: 'Zapopan'
@@ -106,7 +106,7 @@ function scheduleFor(id: number): string {
 }
 
 /** openingHoursSpecification solo si el horario tiene el formato conocido. */
-function openingHours(id: number): any[] | undefined {
+export function openingHours(id: number): any[] | undefined {
   const raw = rawHoursFor(id);
   const m = raw.match(/^L-V\s+(\d{2}:\d{2})-(\d{2}:\d{2})\s+HRS\s+S[AÁ]BADO\s+(\d{2}:\d{2})-(\d{2}:\d{2})\s+HRS$/i);
   if (!m) return undefined;

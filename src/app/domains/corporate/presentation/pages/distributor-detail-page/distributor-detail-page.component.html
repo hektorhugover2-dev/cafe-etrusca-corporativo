@@ -1,0 +1,66 @@
+@if (ref && view) {
+<main class="dd-page">
+  <section class="dd-hero">
+    <span class="dd-blob dd-blob--a" aria-hidden="true"></span>
+    <span class="dd-blob dd-blob--b" aria-hidden="true"></span>
+    <div class="dd-wrap dd-hero-inner">
+      <div class="dd-hero-copy">
+        <nav class="dd-crumbs" aria-label="Ruta de navegación">
+          <a routerLink="/">Inicio</a>
+          <span aria-hidden="true">›</span>
+          <a routerLink="/distribuidores/">Distribuidores</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{{ view.name }}</span>
+        </nav>
+        <p class="dd-kicker">Café Etrusca en México</p>
+        <h1>{{ fullName }}</h1>
+        <p class="dd-lead">{{ lead }}</p>
+        <div class="dd-actions">
+          <a class="dd-btn dd-btn--solid" [href]="directionsUrl" target="_blank" rel="noopener">Cómo llegar<span class="visually-hidden"> a {{ view.name }} (se abre en una pestaña nueva)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dd-section" aria-labelledby="dd-contacto">
+    <div class="dd-wrap">
+      <h2 id="dd-contacto">Dirección y contacto</h2>
+      <div class="dd-grid">
+        <article class="dd-card">
+          <h3>Dirección</h3>
+          <p class="dd-card-text">{{ view.address }}</p>
+          <div class="dd-card-actions">
+            <a class="dd-link" [href]="directionsUrl" target="_blank" rel="noopener">Cómo llegar<span class="visually-hidden"> a {{ view.name }} (se abre en una pestaña nueva)</span></a>
+          </div>
+        </article>
+        @if (view.phones.length) {
+          <article class="dd-card">
+            <h3>Teléfono</h3>
+            <p class="dd-card-text dd-phones">
+              @for (p of view.phones; track p.label) {
+                @if (p.href) { <a [href]="p.href">{{ p.label }}</a> } @else { <span>{{ p.label }}</span> }
+              }
+            </p>
+          </article>
+        }
+        @if (view.email) {
+          <article class="dd-card">
+            <h3>Correo</h3>
+            <p class="dd-card-text"><a [href]="'mailto:' + view.email">{{ view.email }}</a></p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="dd-section dd-section--alt" aria-labelledby="dd-mapa">
+    <div class="dd-wrap">
+      <h2 id="dd-mapa">Cómo llegar</h2>
+      <app-sede-map [places]="mapPlaces" [(selected)]="mapSelected" idPrefix="dd-sede" [showNotes]="false"></app-sede-map>
+      <div class="dd-actions dd-actions--center">
+        <a class="dd-btn" routerLink="/distribuidores/">Ver todos los distribuidores</a>
+      </div>
+    </div>
+  </section>
+</main>
+}

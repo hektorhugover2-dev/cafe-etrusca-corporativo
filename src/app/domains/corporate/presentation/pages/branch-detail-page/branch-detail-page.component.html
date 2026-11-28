@@ -1,0 +1,185 @@
+@if (page && ref && view) {
+<main class="bd-page">
+  <section class="bd-hero" [class.bd-hero--photo]="!!photoSrc">
+    <span class="bd-blob bd-blob--a" aria-hidden="true"></span>
+    <span class="bd-blob bd-blob--b" aria-hidden="true"></span>
+    <div class="bd-wrap bd-hero-inner">
+      <div class="bd-hero-copy">
+        <nav class="bd-crumbs" aria-label="Ruta de navegación">
+          <a routerLink="/">Inicio</a>
+          <span aria-hidden="true">›</span>
+          <a routerLink="/sucursales/">Sucursales</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{{ ref.name }}</span>
+        </nav>
+        <p class="bd-kicker">Sucursal Café Etrusca</p>
+        <h1>{{ page.h1 }}</h1>
+        <p class="bd-lead">{{ page.lead }}</p>
+        <p class="bd-intro">{{ page.intro }}</p>
+        <div class="bd-actions">
+          <a class="bd-btn bd-btn--solid" [href]="directionsUrl" target="_blank" rel="noopener">Cómo llegar<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+          <a class="bd-btn" [href]="page.mapsUrl" target="_blank" rel="noopener">Ver en Google Maps<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        </div>
+      </div>
+      @if (photoSrc && page.photo; as photo) {
+        <figure class="bd-hero-media">
+          <img [src]="photoSrc" [alt]="photo.alt" [attr.width]="photo.width" [attr.height]="photo.height" fetchpriority="high" decoding="async">
+        </figure>
+      }
+    </div>
+  </section>
+
+  <section class="bd-section" aria-labelledby="bd-contacto">
+    <div class="bd-wrap">
+      <h2 id="bd-contacto">Dirección, horario y contacto</h2>
+      <div class="bd-grid">
+        <article class="bd-card">
+          <h3>Dirección</h3>
+          <p class="bd-card-text">{{ address }}</p>
+          <div class="bd-card-actions">
+            <a class="bd-link" [href]="directionsUrl" target="_blank" rel="noopener">Cómo llegar<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a class="bd-link" [href]="page.mapsUrl" target="_blank" rel="noopener">Ver en Google Maps<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+          </div>
+        </article>
+        @if (view.schedule) {
+          <article class="bd-card">
+            <h3>Horario</h3>
+            <p class="bd-card-text">{{ view.schedule }}</p>
+          </article>
+        }
+        @if (view.phones.length || view.email) {
+          <article class="bd-card">
+            <h3>Teléfono y correo</h3>
+            @if (view.phones.length) {
+              <p class="bd-card-text bd-phones">
+                @for (p of view.phones; track p.label) {
+                  @if (p.href) { <a [href]="p.href">{{ p.label }}</a> } @else { <span>{{ p.label }}</span> }
+                }
+              </p>
+            }
+            @if (view.email) {
+              <p class="bd-card-text"><a [href]="'mailto:' + view.email">{{ view.email }}</a></p>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section bd-section--alt" aria-labelledby="bd-mapa">
+    <div class="bd-wrap">
+      <h2 id="bd-mapa">Cómo llegar</h2>
+      <app-sede-map [places]="mapPlaces" [(selected)]="mapSelected" idPrefix="bd-sede" [showNotes]="false"></app-sede-map>
+    </div>
+  </section>
+
+  <section class="bd-section" aria-labelledby="bd-opiniones">
+    <div class="bd-wrap">
+      <h2 id="bd-opiniones">Opiniones en Google Maps</h2>
+      <div class="bd-rating">
+        @if (showRating && page.rating; as r) {
+          <div class="bd-rating-score">
+            <span class="bd-rating-value">{{ ratingText(r.value) }}</span>
+            <span class="bd-stars" role="img" [attr.aria-label]="ratingText(r.value) + ' de 5 estrellas'">
+              <span class="bd-stars-fill" [style.width.%]="ratingPercent" aria-hidden="true">★★★★★</span>
+              <span class="bd-stars-base" aria-hidden="true">★★★★★</span>
+            </span>
+          </div>
+          <p class="bd-rating-text">
+            {{ ratingText(r.value) }} de 5 en Google Maps · {{ r.count }} calificaciones.
+            <span class="bd-rating-date">Actualizado el {{ ratingReadLabel }}.</span>
+          </p>
+        }
+        <a class="bd-btn" [href]="page.mapsUrl" target="_blank" rel="noopener">Ver reseñas en Google Maps<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section bd-section--alt" aria-labelledby="bd-cursos">
+    <div class="bd-wrap">
+      <h2 id="bd-cursos">Cursos y talleres en {{ ref.name }}</h2>
+      <div class="bd-grid">
+        @if (mainCourse(); as m) {
+          <a class="bd-card bd-card--link" [routerLink]="m.path">
+            <span class="bd-tag">{{ m.note }}</span>
+            <span class="bd-card-title">{{ m.label }}</span>
+            <span class="bd-card-more" aria-hidden="true">Ver curso →</span>
+          </a>
+        }
+        @for (c of courses(); track c.path) {
+          <a class="bd-card bd-card--link" [routerLink]="c.path">
+            <span class="bd-tag">Taller en esta sede</span>
+            <span class="bd-card-title">{{ c.label }}</span>
+            <span class="bd-card-more" aria-hidden="true">Ver taller →</span>
+          </a>
+        }
+      </div>
+      @if (editions().length) {
+        <h3 class="bd-subhead">Próximas fechas en esta sucursal</h3>
+        <ul class="bd-editions">
+          @for (e of editions(); track e.path) {
+            <li><a [routerLink]="e.path"><span class="bd-ed-title">{{ e.title }}</span><span class="bd-ed-month">{{ e.month }}</span></a></li>
+          }
+        </ul>
+      }
+      <div class="bd-actions bd-actions--center">
+        <a class="bd-btn bd-btn--solid" [routerLink]="allCoursesPath">Ver todos los cursos y talleres</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section" aria-labelledby="bd-insumos">
+    <div class="bd-wrap bd-insumos">
+      <div>
+        <h2 id="bd-insumos">Insumos, equipo y accesorios</h2>
+        <p class="bd-section-lead">Café Etrusca vende insumos, accesorios y equipo para cafeterías: café, jarabes, bases en polvo, máquinas de espresso, molinos y más.</p>
+        <ul class="bd-pills">
+          <li><a routerLink="/insumos-para-cafeterias/">Insumos para cafeterías</a></li>
+          <li><a routerLink="/maquinaria-y-equipo-para-cafeterias/">Maquinaria y equipo</a></li>
+          <li><a routerLink="/accesorios-para-poner-una-cafeteria/">Accesorios</a></li>
+          <li><a routerLink="/productos/cafe/">Café</a></li>
+        </ul>
+      </div>
+      <div class="bd-calc">
+        <p>¿Vas a poner o mejorar tu barra de café?</p>
+        <a class="bd-btn bd-btn--accent" routerLink="/calculadora-de-precios/">Calcula tu precio</a>
+      </div>
+    </div>
+  </section>
+
+  @if (faqs().length) {
+    <section class="bd-section bd-section--alt" aria-labelledby="bd-faq">
+      <div class="bd-wrap">
+        <h2 id="bd-faq">Preguntas frecuentes</h2>
+        <div class="bd-faq">
+          @for (f of faqs(); track f.q) {
+            <details>
+              <summary>{{ f.q }}</summary>
+              <p>{{ f.a }}</p>
+            </details>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="bd-section" aria-labelledby="bd-otras">
+    <div class="bd-wrap">
+      <h2 id="bd-otras">Otras sucursales</h2>
+      <div class="bd-grid">
+        @for (o of otherBranches; track o.path) {
+          <a class="bd-card bd-card--link" [routerLink]="o.path">
+            <span class="bd-card-title">{{ o.name }}</span>
+            <span class="bd-card-text">{{ o.lead }}</span>
+            <span class="bd-card-more" aria-hidden="true">Ver sucursal →</span>
+          </a>
+        }
+      </div>
+      <div class="bd-actions bd-actions--center">
+        <a class="bd-btn" routerLink="/sucursales/">Ver todas las sucursales</a>
+        <a class="bd-btn" routerLink="/contacto/">Contacto</a>
+      </div>
+    </div>
+  </section>
+</main>
+}

@@ -20,6 +20,7 @@
       @if (resolved?.generated && cityLocation; as loc) {
         <p class="lc-city-intro">Consulta las próximas fechas de este taller en la {{ loc.name }} de Café Etrusca, en {{ introAddress(loc) }}.</p>
       }
+      <app-sede-backlink [slugs]="sedeSlugs"></app-sede-backlink>
       <div class="meta">
         @if (catalog; as c) {
           <div><strong>Duración</strong>{{ heroDuration }}</div>
@@ -62,6 +63,7 @@
       @if (resolved?.generated && cityLocation; as loc) {
         <p class="lc-city-intro">Consulta las próximas fechas de este taller en la {{ loc.name }} de Café Etrusca, en {{ introAddress(loc) }}.</p>
       }
+      <app-sede-backlink [slugs]="sedeSlugs"></app-sede-backlink>
       @if (metaItems.length) {
         <ul class="lc-meta">
           @for (m of metaItems; track m.label) {

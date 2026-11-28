@@ -5,6 +5,8 @@ import { LEGACY_COURSE_PATHS } from './domains/education/presentation/legacy-cou
 import { upcomingEventSlugs } from '../events-snapshot.server';
 import { BLOG_ARTICLES } from './domains/blog/presentation/pages/blog-article-page/blog-articles.data';
 import { PRODUCT_SHEETS } from './domains/catalog/presentation/product-sheets/product-sheets.data';
+import { BRANCH_PAGE_SLUGS } from './shared/kernel/data/branch-pages';
+import { DISTRIBUTOR_PAGE_SLUGS } from './shared/kernel/data/distributor-pages';
 
 /**
  * Slugs of the upcoming events (/api/Event, all categories; public/data/events.json if the API is
@@ -106,6 +108,22 @@ export const serverRoutes: ServerRoute[] = [
     // tea-zone brand landing (toppings / bubble tea), brief SEO 2026-11-26.
     path: 'insumos-para-cafeterias/toppings/tea-zone',
     renderMode: RenderMode.Prerender
+  },
+  {
+    // Página propia de cada sucursal (/sucursales/<slug>/, brief 2026-11-28): las 12 sucursales.
+    path: 'sucursales/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      return BRANCH_PAGE_SLUGS.map((slug) => ({ slug }));
+    }
+  },
+  {
+    // Página propia de cada distribuidor (/distribuidores/<slug>/, Héctor 28 nov 2026): los 13 distribuidores.
+    path: 'distribuidores/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      return DISTRIBUTOR_PAGE_SLUGS.map((slug) => ({ slug }));
+    }
   },
   // Old course/taller URLs kept as pages (legacy-course-paths.ts): explicit prerender list.
   ...LEGACY_COURSE_PATHS.map((path): ServerRoute => ({ path, renderMode: RenderMode.Prerender })),

@@ -20,6 +20,7 @@
       <h1>{{ pageTitle }}</h1>
       @if (course.clave) { <p class="edu-clave">Clave: {{ course.clave }}</p> }
       <p class="lead">{{ course.summary }}</p>
+      @if (landing) { <app-sede-backlink [slugs]="[landing.citySlug]"></app-sede-backlink> }
       <div class="meta">
         <div><strong>Duración</strong>{{ course.duration }} · {{ course.hours }}</div>
         <div><strong>Horario</strong>{{ course.schedule }}</div>

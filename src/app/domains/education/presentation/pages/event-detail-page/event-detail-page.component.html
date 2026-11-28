@@ -24,6 +24,7 @@
           @else { <a [routerLink]="hubPath">Consulta las próximas fechas</a> }
         </p>
       }
+      <app-sede-backlink [slugs]="sedeSlugs"></app-sede-backlink>
       <div class="meta ev-meta">
         <div><strong>Fecha</strong>{{ dateLabel }}</div>
         @if (interestDate?.hours) { <div><strong>Horario</strong>{{ interestDate?.hours }}</div> }

@@ -18,6 +18,8 @@ import { LegacySection, legacyCoursePage } from '../../legacy-course-pages.data'
 import { PAST_EVENT_FORM_TARGET, cityPageForEvent, eventDetailPath } from '../../event-paths';
 import { EMPRENDE_PATH } from '../course-branch-page/course-branch.data';
 import { primaryPath } from '../../primary-urls';
+import { branchPageRefById } from '../../../../../shared/kernel/data/branch-pages';
+import { SedeBacklinkComponent } from '../../../../../shared/ui/sede-backlink/sede-backlink.component';
 
 /** Sede shown on the page: static snapshot (locations.data.ts) or, if missing, the event's own location. */
 interface EventSede {
@@ -42,7 +44,7 @@ interface EventSede {
 @Component({
   selector: 'app-event-detail-page',
   standalone: true,
-  imports: [RouterLink, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent],
+  imports: [RouterLink, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, SedeBacklinkComponent],
   templateUrl: './event-detail-page.component.html',
   styleUrls: ['../../edu-theme.scss', './event-detail-page.component.scss']
 })
@@ -147,6 +149,12 @@ export class EventDetailPageComponent implements OnInit {
 
   relatedLink(c: Course): string {
     return coursePublicPath(c);
+  }
+
+  /** Línea «Sede: Café Etrusca {Ciudad}» → /sucursales/<slug>/ (brief sucursales 2026-11-28). */
+  get sedeSlugs(): string[] {
+    const r = branchPageRefById(Number(this.event?.locationId ?? this.event?.location?.id) || null);
+    return r ? [r.slug] : [];
   }
 
   /** Hero image: the workshop banner (same as its /educacion page); the event image otherwise. */

@@ -15,6 +15,9 @@ import { SITE_ORIGIN, canonicalPath } from './app/shared/kernel/config/site-url'
 import { eventSlug, isUpcomingEvent, loadEvents } from './events-snapshot.server';
 import { PRODUCT_SHEETS, PRODUCT_SHEETS_SNAPSHOT_DATE } from './app/domains/catalog/presentation/product-sheets/product-sheets.data';
 import { productSheetPath } from './app/domains/catalog/presentation/product-sheets/product-sheet.model';
+import { BRANCH_PAGE_SLUGS } from './app/shared/kernel/data/branch-pages';
+import { BRANCH_PAGES_LASTMOD } from './app/domains/corporate/presentation/pages/branch-detail-page/branch-pages.data';
+import { DISTRIBUTOR_PAGE_SLUGS, DISTRIBUTOR_PAGES_LASTMOD } from './app/shared/kernel/data/distributor-pages';
 
 const SITE = SITE_ORIGIN;
 
@@ -108,6 +111,16 @@ export async function buildSitemapXml(options: SitemapOptions = {}): Promise<str
 
   for (const item of STATIC_PATHS) {
     push(item.path, item.changefreq, item.priority);
+  }
+
+  // Página propia de cada sucursal (brief 2026-11-28).
+  for (const slug of BRANCH_PAGE_SLUGS) {
+    push(`/sucursales/${slug}`, 'monthly', '0.6', BRANCH_PAGES_LASTMOD);
+  }
+
+  // Página propia de cada distribuidor (Héctor, 28 nov 2026): los 13 distribuidores, sin CEDIS Zapopan.
+  for (const slug of DISTRIBUTOR_PAGE_SLUGS) {
+    push(`/distribuidores/${slug}`, 'monthly', '0.5', DISTRIBUTOR_PAGES_LASTMOD);
   }
 
   for (const cat of INSUMOS_NAV) {

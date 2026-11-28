@@ -27,11 +27,12 @@ import {
   emprendeSeo,
   findEmprendeBranch
 } from './course-branch.data';
+import { SedeBacklinkComponent } from '../../../../../shared/ui/sede-backlink/sede-backlink.component';
 
 @Component({
   selector: 'app-course-branch-page',
   standalone: true,
-  imports: [RouterLink, FormsModule, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent],
+  imports: [RouterLink, FormsModule, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, SedeBacklinkComponent],
   templateUrl: './course-branch-page.component.html',
   styleUrls: ['../../edu-theme.scss']
 })

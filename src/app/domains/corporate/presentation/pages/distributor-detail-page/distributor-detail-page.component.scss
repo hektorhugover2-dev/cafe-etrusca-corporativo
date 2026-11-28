@@ -1,0 +1,222 @@
+// Guía de estilo (Lizbeth): Poppins, navy, acento curado, títulos editoriales grandes, aire,
+// formas orgánicas y tarjetas limpias a 3 columnas en escritorio; en móvil se reacomoda a 1 columna.
+// Misma línea visual que las páginas de sucursal (branch-detail-page), con prefijo dd-.
+$navy: #070c3b;
+$navy-2: #192966;
+$accent: #73dbe3;
+$muted: #5b6080;
+$line: #e3e6f0;
+
+.dd-page {
+  font-family: 'Poppins', 'Poppins Fallback', system-ui, sans-serif;
+  color: $navy;
+  background: #fff;
+}
+
+.dd-wrap {
+  width: min(1180px, 100% - 2.5rem);
+  margin: 0 auto;
+}
+
+/* Hero */
+.dd-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 132px 0 4rem;
+  background: linear-gradient(180deg, #f4f6fb 0%, #fff 100%);
+}
+
+.dd-blob {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%;
+  filter: blur(0.5px);
+}
+.dd-blob--a {
+  width: 520px;
+  height: 460px;
+  right: -140px;
+  top: 40px;
+  background: radial-gradient(circle at 35% 35%, rgba(115, 219, 227, 0.45), rgba(115, 219, 227, 0.08) 70%);
+}
+.dd-blob--b {
+  width: 260px;
+  height: 240px;
+  left: -90px;
+  bottom: -70px;
+  border-radius: 42% 58% 37% 63% / 55% 45% 55% 45%;
+  background: rgba(25, 41, 102, 0.06);
+}
+
+.dd-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.dd-hero-copy {
+  max-width: 46rem;
+
+  h1 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: $navy;
+    overflow-wrap: anywhere;
+  }
+}
+
+.dd-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $navy-2;
+
+  a { color: $navy-2; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+  [aria-current] { color: #a43c40; }
+}
+
+.dd-kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $navy-2;
+}
+
+.dd-lead {
+  margin: 0 0 1.6rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  color: $navy-2;
+}
+
+/* Botones */
+.dd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.dd-actions--center { justify-content: center; margin-top: 2rem; }
+
+.dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border: 1.5px solid $navy-2;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $navy-2;
+  background: #fff;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover, &:focus-visible { background: #eef1fa; }
+}
+.dd-btn--solid {
+  background: $navy-2;
+  color: #fff;
+  &:hover, &:focus-visible { background: $navy; color: #fff; }
+}
+
+/* Secciones */
+.dd-section {
+  padding: 3.5rem 0;
+
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: $navy;
+  }
+}
+.dd-section--alt {
+  background: #f7f8fc;
+  border-radius: 48px 48px 0 0;
+}
+
+/* Tarjetas: 3 columnas en escritorio */
+.dd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.dd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.4rem 1.4rem 1.3rem;
+  border: 1px solid $line;
+  border-top: 4px solid $accent;
+  border-radius: 18px;
+  background: #fff;
+  color: $navy;
+
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $navy-2;
+  }
+}
+
+.dd-card-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #2b3050;
+  overflow-wrap: anywhere;
+
+  a { color: $navy-2; text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+}
+
+.dd-phones { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+
+.dd-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.dd-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $navy-2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .dd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .dd-hero { padding: 104px 0 2.5rem; }
+  .dd-blob--a { width: 320px; height: 300px; right: -160px; top: 60px; }
+  .dd-grid { grid-template-columns: 1fr; }
+  .dd-section { padding: 2.5rem 0; }
+  .dd-section--alt { border-radius: 28px 28px 0 0; }
+  .dd-card { padding: 1.15rem; }
+  .dd-actions .dd-btn { flex: 1 1 auto; }
+}
