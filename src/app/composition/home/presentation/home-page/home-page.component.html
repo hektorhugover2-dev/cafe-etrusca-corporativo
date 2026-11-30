@@ -20,14 +20,28 @@
         @if (heroShowAllSlides) {
 
 
-        <!-- SLIDE: Nueva imagen ¡Descúbrela! (2026-11-23). Sin enlace: no hay destino indicado; el patrón de Aromas de invierno tampoco lleva link. -->
+        <!-- SLIDE: Lucky, asistente virtual (2026-11-30). Al hacer clic abre el chat de Lucky (window.__luckyWidget.open). -->
         <div class="carousel-item active h-100">
-          <picture>
-            <source srcset="{{ assetsBase }}/images/home/banners/nueva-imagen-descubrela-2026-11-23-1x1.webp" media="(max-width: 480px)">
-            <source srcset="{{ assetsBase }}/images/home/banners/nueva-imagen-descubrela-2026-11-23.webp" media="(max-width: 2559px)">
-            <source srcset="{{ assetsBase }}/images/home/banners/nueva-imagen-descubrela-2026-11-23.webp" media="(min-width: 2560px)">
-            <img src="{{ assetsBase }}/images/home/banners/nueva-imagen-descubrela-2026-11-23.webp" class="d-block w-100 img-slider" width="1920" height="1080" fetchpriority="high" loading="eager" alt="Nueva imagen de Café Etrusca: descúbrela, con una laptop que muestra el sitio nuevo">
-          </picture>
+          <button type="button" class="hero-banner-link" (click)="openLuckyChat()" title="Abrir el chat de Lucky" aria-label="Abrir el chat de Lucky, asistente virtual de Café Etrusca">
+            <picture>
+              <source srcset="{{ assetsBase }}/images/home/banners/lucky-asistente-virtual-24-7-2026-11-30-1x1.webp" media="(max-width: 480px)">
+              <source srcset="{{ assetsBase }}/images/home/banners/lucky-asistente-virtual-24-7-2026-11-30.webp" media="(max-width: 2559px)">
+              <source srcset="{{ assetsBase }}/images/home/banners/lucky-asistente-virtual-24-7-2026-11-30.webp" media="(min-width: 2560px)">
+              <img src="{{ assetsBase }}/images/home/banners/lucky-asistente-virtual-24-7-2026-11-30.webp" class="d-block w-100 img-slider" width="1920" height="1080" fetchpriority="high" loading="eager" alt="Lucky, el asistente virtual de Café Etrusca, listo para ayudarte las 24 horas">
+            </picture>
+          </button>
+        </div>
+
+        <!-- SLIDE: Nuestros cursos, 10% de descuento (2026-11-30). Enlace a /educacion/cursos/. -->
+        <div class="carousel-item h-100">
+          <a routerLink="/educacion/cursos" class="hero-banner-link" title="Nuestros cursos Café Etrusca, 10% de descuento" aria-label="Ver nuestros cursos con 10% de descuento">
+            <picture>
+              <source srcset="{{ assetsBase }}/images/home/banners/cursos-10-por-ciento-descuento-2026-11-30-1x1.webp" media="(max-width: 480px)">
+              <source srcset="{{ assetsBase }}/images/home/banners/cursos-10-por-ciento-descuento-2026-11-30.webp" media="(max-width: 2559px)">
+              <source srcset="{{ assetsBase }}/images/home/banners/cursos-10-por-ciento-descuento-2026-11-30.webp" media="(min-width: 2560px)">
+              <img src="{{ assetsBase }}/images/home/banners/cursos-10-por-ciento-descuento-2026-11-30.webp" class="d-block w-100 img-slider" width="1920" height="1080" loading="lazy" alt="Nuestros cursos Café Etrusca: 10% de descuento, no aplicable en combos">
+            </picture>
+          </a>
         </div>
 
         <!-- SLIDE: Calculadora de precios (2026-11-24). Enlace a /calculadora-de-precios/. -->

@@ -126,6 +126,25 @@
     width: 100%;
   }
 
+  // Banner clicable del hero (Lucky abre el chat; Cursos enlaza a /educacion/cursos/).
+  .hero-banner-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: -8px;
+    }
+  }
+
   .overlay {
     position: absolute;
     top: 0; 
