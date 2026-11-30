@@ -210,13 +210,30 @@ export async function buildSitemapXml(options: SitemapOptions = {}): Promise<str
     if (listable(path)) push(`/${path}`, 'weekly', '0.5');
   }
 
+  // Rescate 2026-11-30: recetario antiguo (collection recetario) y serie de aditivos + índice /blog/.
+  const RESCATE_LASTMOD = '2026-11-30';
+  const RESCATE_ADITIVOS = new Set([
+    'que-son-los-aditivos',
+    'que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios',
+    'beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios',
+    'beneficios-y-propiedades-de-la-goma-guar',
+    'beneficios-y-propiedades-de-la-goma-xantana',
+    'organismos-nacionales-e-internacionales-que-regulan-su-uso',
+    'clasificacion-segun-la-funcion-que-cumplen',
+    'realmente-son-malos-para-la-salud',
+    'tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos'
+  ]);
+
   for (const recipe of publishedRecipes()) {
-    push(`/recetas/${recipe.slug}`, 'weekly', '0.75');
+    const lastmod = recipe.collection === 'recetario' ? RESCATE_LASTMOD : today;
+    push(`/recetas/${recipe.slug}`, 'weekly', '0.75', lastmod);
   }
 
-  // Guías /blog/<slug>/ (sin índice /blog/; fuera de menú, home y footer).
+  // Índice /blog/ y guías /blog/<slug>/ (fuera de menú, home y footer).
+  push('/blog', 'weekly', '0.7', RESCATE_LASTMOD);
   for (const article of BLOG_ARTICLES) {
-    push(`/blog/${article.slug}`, 'monthly', '0.6');
+    const lastmod = RESCATE_ADITIVOS.has(article.slug) ? RESCATE_LASTMOD : today;
+    push(`/blog/${article.slug}`, 'monthly', '0.6', lastmod);
   }
 
   // SITEMAP_EXTRA_2026_11_05: paginas indexables con canonical propio que faltaban (aprobado por Hector 5-nov-2026).

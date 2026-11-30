@@ -180,7 +180,14 @@ export const routes: Routes = [
       },
 
       {
-        // Guías /blog/<slug>/ (briefs SEO 20 oct 2026). Sin índice /blog/ ni enlaces en menú, home o footer.
+        // Índice /blog/ (listado de guías y artículos). Fuera de menú, home y footer.
+        path: 'blog',
+        loadComponent: () =>
+          import('./domains/blog/presentation/pages/blog-index-page/blog-index-page.component')
+            .then(m => m.BlogIndexPageComponent)
+      },
+      {
+        // Guías /blog/<slug>/.
         path: 'blog/:slug',
         loadComponent: () =>
           import('./domains/blog/presentation/pages/blog-article-page/blog-article-page.component')

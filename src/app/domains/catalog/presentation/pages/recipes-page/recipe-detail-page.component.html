@@ -54,7 +54,7 @@
 
   <section class="co-ing">
     <div class="container">
-      <div class="co-ing-grid">
+      <div class="co-ing-grid" [class.co-ing-grid--solo]="!recipe.tools?.length">
         <div>
           @if (recipe.escarchado?.length) {
             <h2>Escarchado <i></i></h2>
@@ -88,6 +88,7 @@
             </div>
           }
         </div>
+        @if (recipe.tools?.length) {
         <div>
           <h2>Necesitas <i></i></h2>
           <div class="co-tools">
@@ -101,6 +102,7 @@
             }
           </div>
         </div>
+        }
       </div>
 
       <div class="co-actions">

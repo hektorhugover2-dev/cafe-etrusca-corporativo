@@ -1,0 +1,29 @@
+<article class="blog-index">
+  <header class="blog-hero">
+    <div class="blog-hero-text">
+      <nav class="blog-crumbs" aria-label="Ruta de navegación">
+        <a routerLink="/">Inicio</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Blog</span>
+      </nav>
+      <p class="blog-kicker">Café Etrusca</p>
+      <h1>Blog</h1>
+      <p class="blog-intro">Artículos y guías de Café Etrusca sobre café, cafetería e insumos.</p>
+    </div>
+  </header>
+
+  <ul class="blog-index-list">
+    @for (a of articles; track a.slug) {
+      <li>
+        <a class="blog-index-card" [routerLink]="['/blog', a.slug]">
+          <img [src]="img(a.hero.src)" [alt]="a.hero.alt" [attr.width]="a.hero.width" [attr.height]="a.hero.height" loading="lazy" decoding="async" />
+          <div>
+            <p class="blog-kicker">{{ a.kicker }}</p>
+            <h2>{{ a.h1 }}</h2>
+            <p>{{ a.description }}</p>
+            <span class="blog-index-more">Leer artículo</span>
+          </div>
+        </a>
+      </li>
+    }
+  </ul>
+</article>

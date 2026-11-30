@@ -243,7 +243,11 @@ export const serverRoutes: ServerRoute[] = [
   // Everything else (home, /recetas, /videoteca, /emprendiendo-... + 12 cities, static pages)
   // is prerendered to HTML.
   {
-    // Guías /blog/<slug>/ (blog-articles.data.ts). No hay página índice /blog/.
+    path: 'blog',
+    renderMode: RenderMode.Prerender
+  },
+  {
+    // Guías /blog/<slug>/ (blog-articles.data.ts) e índice /blog/.
     path: 'blog/:slug',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {

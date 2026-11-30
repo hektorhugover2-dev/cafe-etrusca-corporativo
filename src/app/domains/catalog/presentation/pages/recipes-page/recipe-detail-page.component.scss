@@ -276,6 +276,9 @@
   gap: 2.5rem;
   margin-bottom: 2rem;
 
+  &--solo { grid-template-columns: 1fr; }
+
+
   h2 {
     display: inline-flex;
     align-items: center;

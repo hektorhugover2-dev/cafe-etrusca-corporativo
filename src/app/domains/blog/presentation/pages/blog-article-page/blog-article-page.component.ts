@@ -7,7 +7,7 @@ import { BLOG_BY_SLUG, BLOG_DATE_PUBLISHED, BlogArticle, PODCAST_URL, WEBINAR_UR
 
 /**
  * Guías /blog/<slug>/ (briefs SEO 20 oct 2026). Sin índice /blog/ y fuera de menú, home y footer.
- * Breadcrumb de todas: Inicio › Recetas y guías (/recetas/) › artículo.
+ * Breadcrumb de todas: Inicio › Blog (/blog/) › artículo.
  */
 @Component({
   selector: 'app-blog-article-page',
@@ -32,7 +32,15 @@ export class BlogArticlePageComponent {
   pubCell(c: string): string {
     return !this.showInternalNotes && /por confirmar/i.test(c ?? '') ? '—' : c;
   }
+  /** No repetir bajo el H1 un subtítulo que es el mismo texto (posts rescatados). */
+  showIntro(a: BlogArticle): boolean {
+    if (!a.intro?.trim()) return false;
+    const norm = (s: string) =>
+      s.normalize('NFC').trim().replace(/^[¿?\s]+|[.¿?\s]+$/g, '').toLocaleLowerCase('es-MX');
+    return norm(a.intro) !== norm(a.h1);
+  }
   readonly webinarUrl = WEBINAR_URL;
+
   readonly podcastUrl = PODCAST_URL;
   private seo = inject(SeoService);
   private route = inject(ActivatedRoute);
@@ -97,8 +105,8 @@ export class BlogArticlePageComponent {
         mainEntityOfPage: url,
         url,
         image: [absoluteAssetUrl(a.hero.src)],
-        datePublished: BLOG_DATE_PUBLISHED,
-        dateModified: BLOG_DATE_PUBLISHED,
+        datePublished: a.datePublished || BLOG_DATE_PUBLISHED,
+        dateModified: a.datePublished ? '2026-11-30T16:00:00-06:00' : BLOG_DATE_PUBLISHED,
         author: org,
         publisher: org
       },
@@ -106,7 +114,7 @@ export class BlogArticlePageComponent {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: origin + '/' },
-          { '@type': 'ListItem', position: 2, name: 'Recetas y guías', item: origin + '/recetas/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: origin + '/blog/' },
           { '@type': 'ListItem', position: 3, name: a.h1, item: url }
         ]
       }

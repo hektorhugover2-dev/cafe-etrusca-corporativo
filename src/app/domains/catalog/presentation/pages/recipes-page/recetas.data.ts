@@ -4843,6 +4843,1614 @@ export const RECIPES: Recipe[] = [
     breadcrumbJsonLd: true,
     published: true
   }
+,
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/Xocolatl */
+    slug: 'xocolatl',
+    title: 'Xocolatl',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Xocolatl 300 ml de Café Etrusca. Agrega todos los ingredientes a un shaker y mezcla vigorosamente hasta obtener una bebida fría, vierte al vaso de tu preferencia y como garnish coloca un top de espuma de leche y cacao.',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/xocolatl-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/xocolatl-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '15 ml de jarabe casero con chile ancho',
+      '150 ml de cold brew con cacao puro',
+      '30 ml de concentrado de Chillout Fruit® sabor guayaba',
+      '30 ml de puré de guayaba',
+      '2 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega todos los ingredientes a un shaker y mezcla vigorosamente hasta obtener una bebida fría, vierte al vaso de tu preferencia y como garnish coloca un top de espuma de leche y cacao.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Xocolatl 300 ml | Café Etrusca',
+      description: 'Receta Xocolatl 300 ml de Café Etrusca. Agrega todos los ingredientes a un shaker y mezcla vigorosamente hasta obtener una bebida fría, vierte al vaso de tu preferencia y como garnish coloca un top de espuma de leche y cacao.',
+      keywords: 'xocolatl, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/alameda */
+    slug: 'alameda',
+    title: 'Alameda',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Alameda',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/alameda-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/alameda-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '30 ml de jugo piña natural',
+      '30 ml de pulpa de tamarindo',
+      '2 rodajas de pepino',
+      '30 ml jarabe Torani® Limón',
+      'Chile y sal en polvo',
+      'Algodón de azúcar (opcional)',
+      '1 gajo de limón',
+      'Top de agua mineral',
+      'Hielo frappé'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega de manera directa a un tarro de barro todos los ingredientes líquidos, enseguida las rodajas de pepino y el hielo frappé, como garnish agrega un poco de algodón de azúcar (opcional) y un gajo de limón.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Alameda 300 ml | Café Etrusca',
+      description: 'Alameda',
+      keywords: 'alameda, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/aloha */
+    slug: 'aloha',
+    title: 'Aloha',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Aloha ',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/aloha-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/aloha-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '120 ml de cold brew preparado con café Barista Champ® Lagunilla',
+      '1 dash bitter',
+      '30 ml de miel con piña',
+      '1 g de cocoa',
+      '15 ml de tintura de naranja',
+      '1 rodaja de piña deshidratada (para usar como garnish)',
+      '3 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega todos los ingredientes a un shaker y mezcla vigorosamente hasta obtener una bebida fría. Se decora con piña.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Aloha 300 ml | Café Etrusca',
+      description: 'Aloha ',
+      keywords: 'aloha, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/baston-de-caramelo */
+    slug: 'baston-de-caramelo',
+    title: 'Bastón de Caramelo',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Bastón de Caramelo',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/baston-de-caramelo-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/baston-de-caramelo-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '30 g de Cappuccine® Red velvet',
+      '30 g de Mocafe® Chocolate blanco',
+      '150 ml de leche',
+      '1 vaso de 480 ml con hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Divide las preparaciones en dos bases agregando al vaso de la licuadora primero los líquidos, enseguida de los polvos. Agrega al recipiente de tu elección capa por cada color rojo y blanco en forma de espiral simulando un caramelo de bastón navideño.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Bastón de Caramelo 360 ml | Café Etrusca',
+      description: 'Bastón de Caramelo',
+      keywords: 'bastón de caramelo, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/black-latte */
+    slug: 'black-latte',
+    title: 'Black Latte',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Black Latte',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/black-latte-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/black-latte-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '20 g de base en polvo Mocafé® Charcoal',
+      '8 ml de salsa Torani® Puremade Chocolate oscuro',
+      '240 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Espuma la leche junto con el polvo y la salsa en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70ºC) y sirve en una taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Black Latte 360 ml | Café Etrusca',
+      description: 'Black Latte',
+      keywords: 'black latte, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/cake-cherry */
+    slug: 'cake-cherry',
+    title: 'Cake Cherry Latte',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Cake Cherry',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/cake-cherry-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/cake-cherry-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '30 g de Cappuccine® Red velvet',
+      '15 ml de jarabe Torani ® Cereza',
+      '300 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo junto con el jarabe, añade un poco de agua caliente y mezcla hasta conseguir una consistencia espesa. Decora con un poco de espuma sobre la parte superior.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Cake Cherry Latte 360 ml | Café Etrusca',
+      description: 'Cake Cherry',
+      keywords: 'cake cherry latte, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/chai-menta */
+    slug: 'chai-menta',
+    title: 'Chai Menta',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Chai Menta',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/chai-menta-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/chai-menta-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '30 g de chai David Rio® Tigre',
+      '15 ml de jarabe Torani® de menta',
+      '300 ml de leche',
+      'Top de crema'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo junto con el jarabe y un poco de agua caliente, mezcla hasta conseguir una consistencia espesa.  Crema la leche en una jarra de acero inoxidable hasta conseguir la textura de seda y una temperatura entre 65 y 70°C. Sirve la leche sobre la mezcla y decora  con un top de crema batida.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Chai Menta 360 ml | Café Etrusca',
+      description: 'Chai Menta',
+      keywords: 'chai menta, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/cheesecake-maracuyá */
+    slug: 'cheesecake-maracuya',
+    title: 'Cheesecake Maracuyá',
+    titleAccent: '480 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Cheesecake Maracuyá 480 ml de Café Etrusca. Coloca en el vaso de la licuadora todos los ingredientes comenzando por los líquidos y licua hasta obtener una textura frappé. Decora al gusto.',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/cheesecake-maracuya-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/cheesecake-maracuya-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '480 ml',
+    ingredients: [
+      '30 ml de salsa Torani ® Chocolate blanco',
+      '30 ml de Chillout Jam ® Maracuyá',
+      '30 g de polvo Chillout Mix® Yogur',
+      '120 ml de leche',
+      '1 vaso de 16 oz con hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca en el vaso de la licuadora todos los ingredientes comenzando por los líquidos y licua hasta obtener una textura frappé. Decora al gusto.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Cheesecake Maracuyá 480 ml | Café Etrusca',
+      description: 'Receta Cheesecake Maracuyá 480 ml de Café Etrusca. Coloca en el vaso de la licuadora todos los ingredientes comenzando por los líquidos y licua hasta obtener una textura frappé. Decora al gusto.',
+      keywords: 'cheesecake maracuyá, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/chiapaneco */
+    slug: 'chiapaneco',
+    title: 'Chiapaneco',
+    titleAccent: '240 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Chiapaneco',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/chiapaneco-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/chiapaneco-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '240 ml',
+    ingredients: [
+      '150 ml de nitro cold brew preparado con café Barista Champ® Irlanda Caracolillo',
+      '8 granos de maíz',
+      'Canela en polvo',
+      '30 ml de jarabe Torani® Crema de cacao',
+      '30 ml de infusión de cardamomo',
+      '5 g de cocoa',
+      '3 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega a un recipiente los granos de maíz y cocoa junto con la  canela y macera hasta conseguir una consistencia espesa, vierte la mezcla al recipiente de tu elección generando un doble colado, enseguida agrega las piezas de hielo, la infusión de cardamomo y el nitro coffee. Mezcla antes de beber.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Chiapaneco 240 ml | Café Etrusca',
+      description: 'Chiapaneco',
+      keywords: 'chiapaneco, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/choco-coco */
+    slug: 'choco-coco',
+    title: 'Choco Coco',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Choco Coco 360 ml de Café Etrusca. Espuma la leche junto con los polvos en una jarra  de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 ºC a 70 ºC) y sirve en una taza.',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/choco-coco-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/choco-coco-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '240 ml de leche',
+      '10 g de polvo ChillOut Mix® Xocolãtl',
+      '20 g de ChillOut Mix® Coco'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Espuma la leche junto con los polvos en una jarra  de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 ºC a 70 ºC) y sirve en una taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Choco Coco 360 ml | Café Etrusca',
+      description: 'Receta Choco Coco 360 ml de Café Etrusca. Espuma la leche junto con los polvos en una jarra  de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 ºC a 70 ºC) y sirve en una taza.',
+      keywords: 'choco coco, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/chocolate-de-otoño */
+    slug: 'chocolate-de-otono',
+    title: 'Chocolate de Otoño',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Chocolate de Otoño',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/chocolate-de-otono-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/chocolate-de-otono-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '30 g de Cappuccine® White Chocolate',
+      '15 ml de jarabe Torani® nuez de macadamia',
+      '300 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo junto con el jarabe, añade un poco de agua caliente y mezcla hasta conseguir una consistencia espesa. Crema la leche en una jarra de acero inoxidable hasta conseguir la textura de seda y una temperatura entre 65 y 70°C . Sirve la leche sobre la mezcla cuidando el vertido. Decora con nuez molida.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Chocolate de Otoño 360 ml | Café Etrusca',
+      description: 'Chocolate de Otoño',
+      keywords: 'chocolate de otoño, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/christmas-day */
+    slug: 'christmas-day',
+    title: 'Christmas Day',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Christmas Day',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/christmas-day-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/christmas-day-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '22 ml de jarabe Torani® Maple',
+      '15 ml de salsa Torani® Chocolate blanco',
+      '240 ml de leche de almendras',
+      'Almendras trituradas'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Espuma la leche junto con el jarabe y la salsa en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70 ºC) y sirve en la taza. Decora al final con almendras trituradas.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Christmas Day 360 ml | Café Etrusca',
+      description: 'Christmas Day',
+      keywords: 'christmas day, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/christmas-tree */
+    slug: 'christmas-tree',
+    title: 'Christmas Tree',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Christmas Tree',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/christmas-tree-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/christmas-tree-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '30 g de polvo ChillOut Mix® Chocolate blanco',
+      '150 ml de leche',
+      '1 vaso de 480 ml lleno de hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca todos los ingredientes en el vaso de la licuadora y licua hasta obtener una  bebida frappé. Vierte en el vaso de tu elección la bebida realizada.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Christmas Tree 360 ml | Café Etrusca',
+      description: 'Christmas Tree',
+      keywords: 'christmas tree, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/cocada-de-matcha-molecular */
+    slug: 'cocada-de-matcha-molecular',
+    title: 'Cocada de matcha molecular',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Cocada de matcha molecular 360 ml de Café Etrusca. Coloca los ingredientes en el vaso de la licuadora comenzando por los líquidos a excepción de las jellies y muele hasta quebrar todos hielos y obtener una textura…',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/cocada-de-matcha-molecular-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/cocada-de-matcha-molecular-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '150 ml de leche de coco',
+      '30 g de polvo ChillOut Mix® Matcha',
+      '20 g de polvo Mocafé® Coco',
+      '1 vaso de 360 ml lleno de hielos',
+      '20 g de ChillOut Jelly® Manzana verde'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca los ingredientes en el vaso de la licuadora comenzando por los líquidos a excepción de las jellies y muele hasta quebrar todos hielos y obtener una textura frappé. En el vaso, coloca como base las jellies y sirve el frappé.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Cocada de matcha molecular 360 ml | Café Etrusca',
+      description: 'Receta Cocada de matcha molecular 360 ml de Café Etrusca. Coloca los ingredientes en el vaso de la licuadora comenzando por los líquidos a excepción de las jellies y muele hasta quebrar todos hielos y obtener una textura…',
+      keywords: 'cocada de matcha molecular, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/cocada-de-menta-latte */
+    slug: 'cocada-de-menta-latte',
+    title: 'Cocada de Menta Latte',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Cocada de Menta Latte',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/cocada-de-menta-latte-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/cocada-de-menta-latte-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '5 ml de Jarabe ChillOut® Menta',
+      '30 g de ChillOut Mix® Coco',
+      '200 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo junto con el jarabe y añade un poco de agua caliente y mezcla hasta conseguir una consistencia espesa. Decora con ralladura de coco.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Cocada de Menta Latte 360 ml | Café Etrusca',
+      description: 'Cocada de Menta Latte',
+      keywords: 'cocada de menta latte, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/cold-tea */
+    slug: 'cold-tea',
+    title: 'Cold Tea',
+    titleAccent: '1000 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Cold Tea',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/cold-tea-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/cold-tea-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '1000 ml',
+    ingredients: [
+      '15 g de Euroté té Verde',
+      '1 Mizudashi Hario®',
+      '600 ml de agua',
+      '400 g de hielo',
+      'Miel de agave al gusto'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al filtro el té a granel, en el recipiente de cristal agrega el agua junto con el hielo. De manera cuidadosa inserta el filtro con el té dentro del contenedor de hielo y agua. Lleva el método al refrigerador y dejar reposar de 8 a 12 horas. Después del tiempo de reposo, retira el filtro con el té y conserva el concentrado. Sirve con hielos.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Cold Tea 1000 ml | Café Etrusca',
+      description: 'Cold Tea',
+      keywords: 'cold tea, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/crema-de-pu-erh */
+    slug: 'crema-de-pu-erh',
+    title: 'Crema de Pu Erh',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Crema de Pu Erh 360 ml de Café Etrusca. Espuma la leche con manzanilla y lavanda, agrega al recipiente la infusión de Pu Erh y de manera cuidadosa agrega la miel y el limón amarillo, para finalizar agrega la espuma de…',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/crema-de-pu-erh-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/crema-de-pu-erh-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '240 ml de té Pu Erh EuroTé®',
+      '90 ml de infusión de manzanilla y lavanda con leche vegetal',
+      '30 ml de jugo de limón amarillo',
+      '15 ml de miel de agave'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Espuma la leche con manzanilla y lavanda, agrega al recipiente la infusión de Pu Erh y de manera cuidadosa agrega la miel y el limón amarillo, para finalizar agrega la espuma de la leche y decora con hojas de manzanilla.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Crema de Pu Erh 360 ml | Café Etrusca',
+      description: 'Receta Crema de Pu Erh 360 ml de Café Etrusca. Espuma la leche con manzanilla y lavanda, agrega al recipiente la infusión de Pu Erh y de manera cuidadosa agrega la miel y el limón amarillo, para finalizar agrega la espuma de…',
+      keywords: 'crema de pu erh, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/durazno-frio */
+    slug: 'durazno-frio',
+    title: 'Durazno Frío',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Durazno Frío',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/durazno-frio-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/durazno-frio-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '15 ml de jarabe Torani® Clásico Durazno',
+      '15 ml de ChillOut Jam® Maracuyá',
+      '240 ml de infusión de Euroté té Verde',
+      '3 piezas de hielo sabor menta  (preparados con Torani® Clásico Crema de menta'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección todos los líquidos, enseguida los hielos y para finalizar el té. La bebida debe mezclarse antes de beberla.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Durazno Frío 360 ml | Café Etrusca',
+      description: 'Durazno Frío',
+      keywords: 'durazno frío, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/espresso-moka-martini */
+    slug: 'espresso-moka-martini',
+    title: 'Espresso Moka Martini',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Espresso Moka Martini',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/espresso-moka-martini-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/espresso-moka-martini-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '50 ml de vodka',
+      '20 ml de licor de café',
+      '15 ml de jarabe preparado con Mocafe® Charcoal',
+      '45 ml de espresso con café Etrusca®  Mezcla Especial 1',
+      '1 g de sal',
+      '2 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca todos los ingredientes en un shaker y mezcla vigorosamente hasta obtener una bebida fría. Coloca más hielo frappé en el recipiente de tu elección y añade el garnish al gusto.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Espresso Moka Martini 300 ml | Café Etrusca',
+      description: 'Espresso Moka Martini',
+      keywords: 'espresso moka martini, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/espumoso */
+    slug: 'espumoso',
+    title: 'Espumoso',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Espumoso',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/espumoso-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/espumoso-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '1 cápsula de nitro coffee Best Whip®',
+      '200 ml de leche fría',
+      '90 ml de cold brew café Etrusca® Mezcla especial 1',
+      '15 ml de jarabe Torani® Puremade Avellana'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega a un sifón la leche fría, tapa e inyecta la cápsula de nitrógeno. Al recipiente de tu elección agrega el jarabe y trozos de hielo. De manera cuidadosa vierte la leche nitrogenada y para finalizar vierte el cold brew y decora con café molido.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Espumoso 300 ml | Café Etrusca',
+      description: 'Espumoso',
+      keywords: 'espumoso, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/etrusco */
+    slug: 'etrusco',
+    title: 'Etrusco',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Etrusco 300 ml de Café Etrusca. Agrega todos los ingredientes al recipiente de tu elección, decora con café molido..',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/etrusco-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/etrusco-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '20 ml de licor flor de sauco',
+      '30 ml de cordial de café Etrusca® Mezcla Especial 1',
+      '10 ml de puré de frambuesa',
+      'Top de agua mineral',
+      'Café molido-garnish',
+      '2 cubos de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega todos los ingredientes al recipiente de tu elección, decora con café molido..',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Etrusco 300 ml | Café Etrusca',
+      description: 'Receta Etrusco 300 ml de Café Etrusca. Agrega todos los ingredientes al recipiente de tu elección, decora con café molido..',
+      keywords: 'etrusco, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/flan-latte */
+    slug: 'flan-latte',
+    title: 'Flan Latte',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Flan Latte 360 ml de Café Etrusca. Extrae los espressos en el recipiente de tu elección agrega el jarabe, polvo  y mezcla hasta incorporar los ingredientes. Espuma la leche en la jarra de acero inoxidable hasta alcanzar…',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/flan-latte-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/flan-latte-2026-11-30.webp`,
+    tone: 'gold',
+    time: '30 min',
+    yield: '360 ml',
+    ingredients: [
+      '22 ml de ChillOut Fruit® Palomitas de caramelo',
+      '30 ml de Espresso preparado con café Etrusca® Mezcla especial 1',
+      '30 g de polvo Chillout Chocolate Blanco',
+      '240 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Extrae los espressos en el recipiente de tu elección agrega el jarabe, polvo  y mezcla hasta incorporar los ingredientes. Espuma la leche en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70ºC) y sirve en una taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Flan Latte 360 ml | Café Etrusca',
+      description: 'Receta Flan Latte 360 ml de Café Etrusca. Extrae los espressos en el recipiente de tu elección agrega el jarabe, polvo  y mezcla hasta incorporar los ingredientes. Espuma la leche en la jarra de acero inoxidable hasta alcanzar…',
+      keywords: 'flan latte, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/frappe-ube-yb */
+    slug: 'frappe-ube-yb',
+    title: 'Frappé Ube yb',
+    titleAccent: '480 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Frappé Ube yb',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/frappe-ube-yb-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/frappe-ube-yb-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '480 ml',
+    ingredients: [
+      '22 ml de jarabe Torani® Ube',
+      '22 ml de jarabe Torani® Crema de plátano',
+      '30 g de polvo Ghirardelli® Base neutra',
+      '120 ml de leche',
+      '1 vaso de 16 oz con hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca en el vaso de la licuadora todos los ingredientes comenzando por los líquidos y licua hasta obtener una textura frappé. Decora al gusto.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Frappé Ube yb 480 ml | Café Etrusca',
+      description: 'Frappé Ube yb',
+      keywords: 'frappé ube yb, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/ginger-brownie */
+    slug: 'ginger-brownie',
+    title: 'Ginger Brownie',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Ginger Brownie',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/ginger-brownie-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/ginger-brownie-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '20 g de base en polvo Ghirardelli® Hot cocoa',
+      '15 ml de Jarabe Torani® Pan de jengibre',
+      '300 ml de leche',
+      'Nuez triturada Bombones'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo junto con el jarabe, añade un poco de agua caliente y mezcla hasta conseguir una consistencia espesa. Crema la leche en una jarra de acero inoxidable hasta conseguir la textura de seda y una temperatura entre 65 y 70 °C y sirve la leche sobre la mezcla. Decora con los bombones y flaméalos un poco.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Ginger Brownie 360 ml | Café Etrusca',
+      description: 'Ginger Brownie',
+      keywords: 'ginger brownie, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/horchai */
+    slug: 'horchai',
+    title: 'Horchai',
+    titleAccent: '240 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Horchai 240 ml de Café Etrusca. Espuma la leche junto con los polvos en una jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 ºC a 70 ºC) y sirve en una taza.',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/horchai-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/horchai-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '240 ml',
+    ingredients: [
+      '240 ml de leche',
+      '20 g de polvo ChillOut Mix® Horchata',
+      '20 g de Chai David Rio® Tigre'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Espuma la leche junto con los polvos en una jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 ºC a 70 ºC) y sirve en una taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Horchai 240 ml | Café Etrusca',
+      description: 'Receta Horchai 240 ml de Café Etrusca. Espuma la leche junto con los polvos en una jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 ºC a 70 ºC) y sirve en una taza.',
+      keywords: 'horchai, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/hundred-punch */
+    slug: 'hundred-punch',
+    title: 'Hundred Punch',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Hundred Punch 300 ml de Café Etrusca. En una tetera coloca 1 sobre de Earl Grey con la combinación de cardamomo, anís y semilla de cilantro y agrega agua caliente durante 4 minutos. En un shaker agrega la infusión…',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/hundred-punch-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/hundred-punch-2026-11-30.webp`,
+    tone: 'gold',
+    time: '30 min',
+    yield: '300 ml',
+    ingredients: [
+      '5 g de ralladura de limón verde (garnish)',
+      '2 g de cardamomo con anís estrella y semilla de cilantro',
+      '3 g de David Rio® Turmeric',
+      'Hojas de albahaca y romero fresco (garnish)',
+      '90 ml de Stash® Earl Grey',
+      '30 ml de jugo de naranja',
+      '15 ml de leche',
+      '120 ml de soda con jugo de maracuyá',
+      'Hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'En una tetera coloca 1 sobre de Earl Grey con la combinación de cardamomo, anís y semilla de cilantro y agrega agua caliente durante 4 minutos. En un shaker agrega la infusión filtrada, jugo de naranja, los hielos y mezcla vigorosamente hasta obtener una bebida fría. Sirve en un recipiente de cristal con más hielo, agrega la soda de maracuyá y decora con hojas de albahaca, romero y ralladura de limón verde.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Hundred Punch 300 ml | Café Etrusca',
+      description: 'Receta Hundred Punch 300 ml de Café Etrusca. En una tetera coloca 1 sobre de Earl Grey con la combinación de cardamomo, anís y semilla de cilantro y agrega agua caliente durante 4 minutos. En un shaker agrega la infusión…',
+      keywords: 'hundred punch, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/irish-coffee */
+    slug: 'irish-coffee',
+    title: 'Irish Coffee',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Irish Coffee',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/irish-coffee-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/irish-coffee-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '150 ml de cold brew preparado con café Barista Champ®',
+      '20 ml de jarabe ChillOut® Avellana',
+      '10 ml de licor triple sec naranja',
+      '10 ml de tequila reposado',
+      '5 ml de Whiskey',
+      'Nuez moscada–garnish',
+      'Hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca todos los ingredientes a excepción del cold brew en un shaker y mezcla vigorosamente hasta obtener una bebida fría. Agrega hielo en el recipiente de tu elección y añade el garnish.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Irish Coffee 300 ml | Café Etrusca',
+      description: 'Irish Coffee',
+      keywords: 'irish coffee, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/latte-mokatostado */
+    slug: 'latte-mokatostado',
+    title: 'Latte Moka Tostado',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Latte Moka Tostado',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/latte-mokatostado-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/latte-mokatostado-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '60 ml de espresso preparado con café Etrusca® Mezcla especial 1',
+      '22 ml de Salsa Torani ® Chocolate',
+      '15 ml jarabe Torani® Malvavisco tostado',
+      '240 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Extrae los espressos en el recipiente de tu elección, agrega la salsa y el jarabe y mezcla hasta incorporar los ingredientes. Espuma la leche en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70ºC) y sirve en una taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Latte Moka Tostado 360 ml | Café Etrusca',
+      description: 'Latte Moka Tostado',
+      keywords: 'latte moka tostado, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/leche-dorada-latte */
+    slug: 'leche-dorada-latte',
+    title: 'Leche Dorada Latte',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Leche Dorada Latte',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/leche-dorada-latte-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/leche-dorada-latte-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '5 g de Turmeric latte David Rio®',
+      '60 ml de miel de agave',
+      '300 ml de leche de soya'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Espuma la leche junto con el polvo y la miel en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70 ºC) y sirve en la taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Leche Dorada Latte 360 ml | Café Etrusca',
+      description: 'Leche Dorada Latte',
+      keywords: 'leche dorada latte, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/limonada-de-frutas */
+    slug: 'limonada-de-frutas',
+    title: 'Limonada de Frutas',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Limonada de Frutas',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/limonada-de-frutas-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/limonada-de-frutas-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '150 ml de infusión Tisana Etrusca® Maracuyá',
+      '8 ml de jarabe ChillOut Fruit® Guayaba roja',
+      '20 g de polvo ChillOut Mix® Limón',
+      '1 vaso de 360 ml lleno de hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca todos los ingredientes en la licuadora comenzando por los líquidos, agrega un porcentaje de tisana y licua hasta obtener una bebida fría.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Limonada de Frutas 360 ml | Café Etrusca',
+      description: 'Limonada de Frutas',
+      keywords: 'limonada de frutas, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/malteada-de-maracuyá */
+    slug: 'malteada-de-maracuya',
+    title: 'Malteada de Maracuyá',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Malteada de Maracuyá 360 ml de Café Etrusca. Agrega al vaso de la licuadora todos los ingredientes comenzando por los líquidos y licua hasta obtener una bebida fría.',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/malteada-de-maracuya-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/malteada-de-maracuya-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '20 g de Chai David Rio® Tigre',
+      '30 g de ChillOut Jam® Maracuyá',
+      '20 g de polvo Chillout® Chocolate blanco',
+      '280 ml de leche',
+      '2 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al vaso de la licuadora todos los ingredientes comenzando por los líquidos y licua hasta obtener una bebida fría.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Malteada de Maracuyá 360 ml | Café Etrusca',
+      description: 'Receta Malteada de Maracuyá 360 ml de Café Etrusca. Agrega al vaso de la licuadora todos los ingredientes comenzando por los líquidos y licua hasta obtener una bebida fría.',
+      keywords: 'malteada de maracuyá, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/mochristmas */
+    slug: 'mochristmas',
+    title: 'Mochristmas',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Mochristmas ',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/mochristmas-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/mochristmas-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '20 g de ChillOut Mix® Xocolãtl',
+      '60 ml de Espresso con café Etrusca® Mezcla Especial 1',
+      '15 ml de jarabe Torani® Puremade Bourbon caramel',
+      '250 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo Xocolãtl junto con un poco de agua caliente hasta diluirlo, enseguida agrega hielos y de manera cuidadosa agrega la leche. Para finalizar decora con salsa de chocolate Torani®.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Mochristmas 360 ml | Café Etrusca',
+      description: 'Mochristmas ',
+      keywords: 'mochristmas, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/moka-signature */
+    slug: 'moka-signature',
+    title: 'Moka Signature',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Moka Signature 360 ml de Café Etrusca. Recibe los espressos en la taza de tu preferencia, espuma la leche junto con el polvo y la salsa en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de…',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/moka-signature-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/moka-signature-2026-11-30.webp`,
+    tone: 'gold',
+    time: '30 min',
+    yield: '360 ml',
+    ingredients: [
+      '1 espresso doble (30 ml) con café Etrusca® Mezcla Especial',
+      '240 ml de leche',
+      '15 ml de salsa Torani® Puremade Chocolate oscuro',
+      '8 ml de jarabe Torani® Puremade Avellana',
+      'Café molido con canela'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Recibe los espressos en la taza de tu preferencia, espuma la leche junto con el polvo y la salsa en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70ºC). Sirve en una taza, decora con canela y café molido.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Moka Signature 360 ml | Café Etrusca',
+      description: 'Receta Moka Signature 360 ml de Café Etrusca. Recibe los espressos en la taza de tu preferencia, espuma la leche junto con el polvo y la salsa en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de…',
+      keywords: 'moka signature, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/noche-dorada */
+    slug: 'noche-dorada',
+    title: 'Noche Dorada',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Noche Dorada',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/noche-dorada-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/noche-dorada-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '10 g de David Rio® Turmeric latte',
+      '10 ml de ChillOut Fruit® Jengibre',
+      '300 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo junto con el concentrado, añade un poco de agua caliente y mezcla hasta conseguir una consistencia espesa. Crema la leche en una jarra de acero inoxidable hasta conseguir la textura de seda y una temperatura entre 65 y 70 °C, sirve la leche sobre la mezcla.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Noche Dorada 300 ml | Café Etrusca',
+      description: 'Noche Dorada',
+      keywords: 'noche dorada, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/oax */
+    slug: 'oax',
+    title: 'Oax',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Oax',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/oax-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/oax-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '300 ml',
+    ingredients: [
+      '45 ml de mezcal',
+      '3 rodajas de pepino',
+      '30 ml de jarabe de Torani® Limón',
+      '60 ml de infusión de hoja santa',
+      '15 ml de Contoy',
+      'Sal de chapulín',
+      'Hielo frappé'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca en el recipiente de tu elección el jarabe, enseguida el mezcal junto con la infusión de hoja santa, contoy y finaliza con el hielo. Decora con las rodajas de pepino y sal de chapulín.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Oax 300 ml | Café Etrusca',
+      description: 'Oax',
+      keywords: 'oax, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/ponche-caliente-de-noel */
+    slug: 'ponche-caliente-de-noel',
+    title: 'Ponche Caliente de Noel',
+    titleAccent: '480 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Ponche Caliente de Noel',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/ponche-caliente-de-noel-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/ponche-caliente-de-noel-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '480 ml',
+    ingredients: [
+      '10 g de tisana Vibamex® Frutal cereza madura',
+      '15 ml de jarabe Torani® Clásico canela',
+      '400 ml de agua caliente'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Al recipiente de tu elección, agrega tisana y jarabe enseguida del agua caliente. Deja reposar por al menos 5 minutos.  La bebida debe agitarse antes de beberla.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Ponche Caliente de Noel 480 ml | Café Etrusca',
+      description: 'Ponche Caliente de Noel',
+      keywords: 'ponche caliente de noel, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/pretzel-latte */
+    slug: 'pretzel-latte',
+    title: 'Pretzel Latte',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Pretzel Latte',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/pretzel-latte-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/pretzel-latte-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '30 ml de jarabe Torani® Caramelo salado',
+      '30 ml de espresso preparado con café Etrusca® Mezcla especial 1',
+      '240 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Extrae los espressos en el recipiente de tu elección agrega el jarabe y mezcla hasta incorporar los ingredientes. Espuma la leche en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70ºC). y sirve en una taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Pretzel Latte 360 ml | Café Etrusca',
+      description: 'Pretzel Latte',
+      keywords: 'pretzel latte, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/rhino-latte-frio */
+    slug: 'rhino-latte-frio',
+    title: 'Rhino Latte frío',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Rhino Latte frío',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/rhino-latte-frio-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/rhino-latte-frio-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '30 g de Chai David Rio® Black Rhino',
+      '15 ml de salsa Torani® Pumpkin spice',
+      '180 ml de leche · 3 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega todos los ingredientes al vaso de la licuadora comenzando por los líquidos y licua hasta obtener una bebida fría. Decora con un top de crema batida preparada con crema base Rich® y Chai David Rio® Black rhino.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Rhino Latte frío 360 ml | Café Etrusca',
+      description: 'Rhino Latte frío',
+      keywords: 'rhino latte frío, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/smoothie-lichi-maracuyá */
+    slug: 'smoothie-lichi-maracuya',
+    title: 'Smoothie Lichi-Maracuyá',
+    titleAccent: '480 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Smoothie Lichi-Maracuyá',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/smoothie-lichi-maracuya-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/smoothie-lichi-maracuya-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '480 ml',
+    ingredients: [
+      '30 ml de jarabe Torani® Lychee',
+      '15 oz de concentrado frutal  Tea Zone® Fruta de la pasión',
+      '30 g de polvo ChillOut Mix® Yogur',
+      '180 ml de agua',
+      '1 vaso de 480 ml lleno de  hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el polvo junto con el jarabe, añade un poco de agua caliente y mezcla hasta conseguir una consistencia espesa. Crema la leche en una jarra de acero inoxidable hasta conseguir la textura de seda y una temperatura entre 65 y 70°C . Sirve la leche sobre la mezcla cuidando el vertido. Decora con nuez molida.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Smoothie Lichi-Maracuyá 480 ml | Café Etrusca',
+      description: 'Smoothie Lichi-Maracuyá',
+      keywords: 'smoothie lichi-maracuyá, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/sodalicious */
+    slug: 'sodalicious',
+    title: 'Sodalicious',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Receta Sodalicious 360 ml de Café Etrusca. Coloca en un shaker el hielo frappé, el concentrado de piña, el chamoy y mezcla vigorosamente hasta obtener una mezcla homogénea. Agrega la mixtura al recipiente de tu elección, de…',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/sodalicious-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/sodalicious-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '90 ml de ChillOut® Chamoy',
+      '30 ml de concentrado ChillOut Fruit® Piña',
+      '15 g de ChillOut Pearls® Mango',
+      '240 ml de aua mineralizada sabor toronja',
+      'Hielo frappé',
+      'Chile en polvo para escarchar'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca en un shaker el hielo frappé, el concentrado de piña, el chamoy y mezcla vigorosamente hasta obtener una mezcla homogénea. Agrega la mixtura al recipiente de tu elección, de manera cuidadosa vierte el agua mineralizada logrando una división de colores y coloca encima las perlas saborizadas. Escarcha el vaso con chamoy y picante, la bebida debe mezclarse antes de beberla.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Sodalicious 360 ml | Café Etrusca',
+      description: 'Receta Sodalicious 360 ml de Café Etrusca. Coloca en un shaker el hielo frappé, el concentrado de piña, el chamoy y mezcla vigorosamente hasta obtener una mezcla homogénea. Agrega la mixtura al recipiente de tu elección, de…',
+      keywords: 'sodalicious, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/te-helado-de-invierno */
+    slug: 'te-helado-de-invierno',
+    title: 'Té Helado de Invierno',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Té Helado de Invierno',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/te-helado-de-invierno-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/te-helado-de-invierno-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '1 sobre de Stash® Manzana canela',
+      '45 ml de jarabe Torani® Maple',
+      '250 ml de agua caliente',
+      '4 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega a una tetera el sobre de Stash® junto con el agua caliente e infusiona de 3-4 minutos, pasado este tiempo retira el sobre. En el recipiente de tu elección agrega el jarabe enseguida de los hielos y de manera cuidadosa agrega la infusión. La bebida debe agitarse antes de beberla.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Té Helado de Invierno 360 ml | Café Etrusca',
+      description: 'Té Helado de Invierno',
+      keywords: 'té helado de invierno, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/vainilla-espresso */
+    slug: 'vainilla-espresso',
+    title: 'Vainilla Espresso',
+    titleAccent: '480 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Vainilla Espresso',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/vainilla-espresso-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/vainilla-espresso-2026-11-30.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '480 ml',
+    ingredients: [
+      '2 espressos (30 ml) preparados con Café Etrusca® Mezcla Especial 1',
+      '120 ml de agua o leche',
+      '40 g de polvo ChillOut Mix® Vainilla',
+      '1 vaso de 480 ml lleno de hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Coloca todos los ingredientes en la licuadora, licua hasta obtener una textura frappé y sirve en el vaso.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Vainilla Espresso 480 ml | Café Etrusca',
+      description: 'Vainilla Espresso',
+      keywords: 'vainilla espresso, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/vainilla-lavanda */
+    slug: 'vainilla-lavanda',
+    title: 'Vainilla Lavanda',
+    titleAccent: '360 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Vainilla Lavanda',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/vainilla-lavanda-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/vainilla-lavanda-2026-11-30.webp`,
+    tone: 'gold',
+    time: '30 min',
+    yield: '360 ml',
+    ingredients: [
+      '15 ml de concentrado ChillOut Fruit® Pétalos de rosas',
+      '30 ml de salsa Torani salsa® sabor chocolate blanco',
+      '240 ml de leche'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Espuma la leche junto con el resto de los insumos en la jarra de acero inoxidable hasta alcanzar la temperatura deseada (sugerida de 65 a 70ºC) y sirve en una taza.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Vainilla Lavanda 360 ml | Café Etrusca',
+      description: 'Vainilla Lavanda',
+      keywords: 'vainilla lavanda, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  },
+  {
+    /* Rescate recetario 2026-11-30: /Blog/Detail/vainilla-matcha */
+    slug: 'vainilla-matcha',
+    title: 'Vainilla Matcha',
+    titleAccent: '300 ml',
+    kicker: 'Recetario',
+    category: 'Sugerencia de preparación',
+    collection: 'recetario',
+    summary: 'Vainilla matcha',
+    image: `${ASSETS_BASE_URL}/images/recetas/recetario/vainilla-matcha-2026-11-30.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/recetario/vainilla-matcha-2026-11-30.webp`,
+    tone: 'gold',
+    time: '20 min',
+    yield: '300 ml',
+    ingredients: [
+      '30 g de polvo Chillout Chocolate Blanco',
+      '20 g de Matcha Aiya®',
+      '180 ml de leche',
+      '1 vaso de 360 ml lleno de hielos'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega todos los ingredientes al vaso de la licuadora comenzando por los líquidos y mezcla hasta obtener una textura frappé.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Vainilla Matcha 300 ml | Café Etrusca',
+      description: 'Vainilla matcha',
+      keywords: 'vainilla matcha, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
+  }
 
 ];
 

@@ -67,13 +67,12 @@ const MANUAL_REDIRECTS: SeoRedirect[] = [
   // Tarea 6 (B3): the new /sucursales/ directory replaces /contacto/ as the target of the old
   // sucursales URLs (reviewed CSV said /contacto/). /sucursales itself is a page now (no 301).
   { from: "/Sucursales", to: "/sucursales/", source: "tarea 6: página /sucursales/ (antes /contacto/)", clicks: 1231 },
-  { from: "/Blog/Detail/sucursal-etrusca-merida", to: "/sucursales/#merida", source: "tarea 6: página /sucursales/ (antes /contacto/)", clicks: 280 },
+  { from: "/Blog/Detail/sucursal-etrusca-merida", to: "/sucursales/merida/", source: "SEO 2026-11-30: 301 a ficha /sucursales/merida/ (Google ignora #merida)", clicks: 280 },
 ];
 
 /** D6 Blog (approved) + rescate 2026-10-20. Aditivos/gomas still in 410 are in GONE_PATHS. */
 const BLOG_REDIRECTS: SeoRedirect[] = [
-  { from: '/Blog', to: '/recetas/', source: 'D6 blog → recetas', clicks: 0 },
-  { from: '/blog', to: '/recetas/', source: 'D6 blog → recetas', clicks: 0 },
+  { from: '/Blog', to: '/blog/', source: 'SEO 2026-11-30: índice /Blog → /blog/', clicks: 18 },
   // 2026-10-20: rescate del blog viejo → guías /blog/<slug>/ ("11 cosas" ya no va a emprende) y aditivos
   // aprobados como 301 (los que siguen en 410 están en GONE_PATHS). Mismo mapa que deploy/iis/web.config.
   { from: '/Blog/Detail/11 cosas que te hacen perder dinero', to: '/blog/errores-al-abrir-una-cafeteria/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
@@ -97,17 +96,103 @@ const BLOG_REDIRECTS: SeoRedirect[] = [
   { from: '/Blog/Detail/Cómo elegir la ubicación perfecta para tu cafetería', to: '/blog/como-abrir-una-cafeteria-en-mexico/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
   { from: '/blog/detail/soda-rosa-molecular-480ml', to: '/recetas/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
   { from: '/blog/detail/red-velvet-cereza-latte', to: '/recetas/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
-  { from: '/Blog/Detail/Qué-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios', to: '/insumos-para-cafeterias/', source: 'aditivos/gomas → insumos (CSV final 2026-10-20, OK Héctor vía agente SEO)' },
-  { from: '/Blog/Detail/que-son-los-adictivos', to: '/insumos-para-cafeterias/', source: 'aditivos/gomas → insumos (CSV final 2026-10-20, OK Héctor vía agente SEO)' },
-  { from: '/Blog/Detail/Organismos-nacionales-e-internacionales-que-regulan-su-uso', to: '/insumos-para-cafeterias/', source: 'aditivos/gomas → insumos (CSV final 2026-10-20, OK Héctor vía agente SEO)' },
-  { from: '/Blog/Detail/Beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios', to: '/insumos-para-cafeterias/', source: 'aditivos/gomas → insumos (CSV final 2026-10-20, OK Héctor vía agente SEO)' },
-  { from: '/Blog/Detail/Clasificación-según-la-función-que-cumplen', to: '/insumos-para-cafeterias/', source: 'aditivos/gomas → insumos (CSV final 2026-10-20, OK Héctor vía agente SEO)' },
-  { from: '/Blog/Detail/Realmente-son-malos-para-la-salud', to: '/insumos-para-cafeterias/', source: 'aditivos/gomas → insumos (CSV final 2026-10-20, OK Héctor vía agente SEO)' },
-  { from: '/Blog/Detail/Beneficios-y-propiedades-de-la-goma-guar', to: '/insumos-para-cafeterias/', source: 'aditivos/gomas → insumos (CSV final 2026-10-20, OK Héctor vía agente SEO)' },
-  { from: '/Blog/Detail/Qué-son-y-per-que-se-usan-las-gomas-en-productos-alimenticios', to: '/insumos-para-cafeterias/', source: 'reauditoría SEO 2026-11-05: 410 → 301 a insumos' },
-  { from: '/Blog/Detail/Tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos', to: '/insumos-para-cafeterias/', source: 'reauditoría SEO 2026-11-05: 410 → 301 a insumos' },
-  { from: '/Blog/Detail/Beneficios-y-propiedades-de-la-goma-xantana', to: '/insumos-para-cafeterias/', source: 'reauditoría SEO 2026-11-05: 410 → 301 a insumos' }
+  { from: '/Blog/Detail/Qué-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios', to: '/blog/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/que-son-los-adictivos', to: '/blog/que-son-los-aditivos/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Organismos-nacionales-e-internacionales-que-regulan-su-uso', to: '/blog/organismos-nacionales-e-internacionales-que-regulan-su-uso/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios', to: '/blog/beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Clasificación-según-la-función-que-cumplen', to: '/blog/clasificacion-segun-la-funcion-que-cumplen/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Realmente-son-malos-para-la-salud', to: '/blog/realmente-son-malos-para-la-salud/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Beneficios-y-propiedades-de-la-goma-guar', to: '/blog/beneficios-y-propiedades-de-la-goma-guar/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Qué-son-y-per-que-se-usan-las-gomas-en-productos-alimenticios', to: '/blog/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos', to: '/blog/tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Beneficios-y-propiedades-de-la-goma-xantana', to: '/blog/beneficios-y-propiedades-de-la-goma-xantana/', source: 'rescate serie aditivos 2026-11-30' }
 ];
+
+/** Recetario rescatado 2026-11-30: /Blog/Detail/<slug> → receta propia, o /recetas/ si no hay página. */
+const RECETARIO_REDIRECTS: SeoRedirect[] = [
+  { from: '/Blog/Detail/Xocolatl', to: '/recetas/xocolatl/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/alameda', to: '/recetas/alameda/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/aloha', to: '/recetas/aloha/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/baston-de-caramelo', to: '/recetas/baston-de-caramelo/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/black-latte', to: '/recetas/black-latte/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/cake-cherry', to: '/recetas/cake-cherry/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/chai-menta', to: '/recetas/chai-menta/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/cheesecake-maracuyá', to: '/recetas/cheesecake-maracuya/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/chiapaneco', to: '/recetas/chiapaneco/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/choco-coco', to: '/recetas/choco-coco/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/chocolate-de-otoño', to: '/recetas/chocolate-de-otono/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/christmas-day', to: '/recetas/christmas-day/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/christmas-tree', to: '/recetas/christmas-tree/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/cocada-de-matcha-molecular', to: '/recetas/cocada-de-matcha-molecular/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/cocada-de-menta-latte', to: '/recetas/cocada-de-menta-latte/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/cold-tea', to: '/recetas/cold-tea/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/crema-de-pu-erh', to: '/recetas/crema-de-pu-erh/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/durazno-frio', to: '/recetas/durazno-frio/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/espresso-moka-martini', to: '/recetas/espresso-moka-martini/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/espumoso', to: '/recetas/espumoso/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/etrusco', to: '/recetas/etrusco/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/flan-latte', to: '/recetas/flan-latte/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/frappe-ube-yb', to: '/recetas/frappe-ube-yb/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/ginger-brownie', to: '/recetas/ginger-brownie/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/horchai', to: '/recetas/horchai/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/hundred-punch', to: '/recetas/hundred-punch/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/irish-coffee', to: '/recetas/irish-coffee/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/latte-mokatostado', to: '/recetas/latte-mokatostado/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/leche-dorada-latte', to: '/recetas/leche-dorada-latte/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/limonada-de-frutas', to: '/recetas/limonada-de-frutas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/malteada-de-maracuyá', to: '/recetas/malteada-de-maracuya/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/mochristmas', to: '/recetas/mochristmas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/moka-signature', to: '/recetas/moka-signature/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/noche-dorada', to: '/recetas/noche-dorada/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/oax', to: '/recetas/oax/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/ponche-caliente-de-noel', to: '/recetas/ponche-caliente-de-noel/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/pretzel-latte', to: '/recetas/pretzel-latte/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/rhino-latte-frio', to: '/recetas/rhino-latte-frio/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/smoothie-lichi-maracuyá', to: '/recetas/smoothie-lichi-maracuya/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/sodalicious', to: '/recetas/sodalicious/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/te-helado-de-invierno', to: '/recetas/te-helado-de-invierno/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/vainilla-espresso', to: '/recetas/vainilla-espresso/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/vainilla-lavanda', to: '/recetas/vainilla-lavanda/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/vainilla-matcha', to: '/recetas/vainilla-matcha/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/cafecito-de-olla', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/tropical-ice-tea', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/mexico', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/pride', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/turmeric-power-frío', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/habañero', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/tropicana', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/merced', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/gin-rosa-300ml', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/tie-kuan-gin', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/tlaxcalli', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/soda-rosa-molecular-480ml', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/red-velvet-cereza-latte', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+];
+
+/** Alias de caja de /Blog/Detail vs /blog/detail (y slug en minúsculas), como en public/_redirects. */
+function withBlogDetailCases(rows: SeoRedirect[]): SeoRedirect[] {
+  const out: SeoRedirect[] = [];
+  const seen = new Set<string>();
+  const add = (r: SeoRedirect, from: string) => {
+    if (seen.has(from)) return;
+    seen.add(from);
+    out.push({ ...r, from });
+  };
+  for (const r of rows) {
+    add(r, r.from);
+    const m = r.from.match(/^\/[Bb]log\/[Dd]etail\/(.+)$/);
+    if (!m) continue;
+    const slug = m[1];
+    add(r, `/Blog/Detail/${slug}`);
+    add(r, `/blog/detail/${slug}`);
+    const lower = slug.toLocaleLowerCase('es-MX');
+    if (lower !== slug) {
+      add(r, `/Blog/Detail/${lower}`);
+      add(r, `/blog/detail/${lower}`);
+    }
+  }
+  return out;
+}
 
 /**
  * D6: informational aditivos/gomas posts (36 clicks, outside the catalogue): HTTP 410 Gone, never a
@@ -119,7 +204,7 @@ export const GONE_PATHS: ReadonlyArray<string> = [
 const GONE_SET = new Set(GONE_PATHS);
 
 /** Paths that are real pages in the new site: never a redirect key (would shadow the page). */
-const LIVE_PAGE_KEYS = new Set<string>(['/sucursales']);
+const LIVE_PAGE_KEYS = new Set<string>(['/sucursales', '/blog']);
 
 const ACCESORIOS_SLUGS = ['barista-espresso', 'metodo-extraccion', 'te-servicio', 'bebidas-frias', 'catacion-medicion', 'limpieza'];
 const CAFE_SLUGS = ['premium', 'especialidad', 'verde'];
@@ -190,7 +275,7 @@ export function seoRedirectsFor(upcoming: ReadonlyArray<any> | null): SeoRedirec
   for (const [from, to] of Object.entries(PRIMARY_REDIRECTS)) {
     out.set(normalizeKey(from), { from: normalizeKey(from), to: canonicalPath(to), source: 'tarea 7: URL principal por intención (A1/D3/D4/D5)' });
   }
-  for (const r of [...MANUAL_REDIRECTS, ...BLOG_REDIRECTS]) out.set(normalizeKey(r.from), { ...r, from: normalizeKey(r.from), to: canonicalTarget(r.to) });
+  for (const r of withBlogDetailCases([...MANUAL_REDIRECTS, ...BLOG_REDIRECTS, ...RECETARIO_REDIRECTS])) out.set(normalizeKey(r.from), { ...r, from: normalizeKey(r.from), to: canonicalTarget(r.to) });
   for (const r of catalogDuplicateRedirects()) {
     const key = normalizeKey(r.from);
     if (!out.has(key)) out.set(key, { ...r, from: key, to: canonicalPath(r.to) });

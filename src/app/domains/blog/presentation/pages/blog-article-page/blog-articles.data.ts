@@ -4,6 +4,8 @@
  * Todo lo marcado como "por confirmar con Héctor" se muestra como placeholder visible: no inventar datos.
  */
 
+import { ASSETS_BASE_URL } from '../../../../../shared/kernel/config/assets-url';
+
 export type BlogBlock =
   | { t: 'p'; html: string }
   | { t: 'h3'; text: string }
@@ -50,6 +52,8 @@ export interface BlogArticle {
   /** HowTo opcional: solo pasos reales sin cantidades inventadas. */
   howTo?: { name: string; steps: Array<{ name: string; text?: string; id?: string }> };
   cta: { text: string; links: Array<{ label: string; path: string }>; todo?: string };
+  /** Fecha real de publicación (artículos rescatados del blog anterior). */
+  datePublished?: string;
   /** Avisos generales visibles al inicio (pendientes de Héctor). */
   notes?: string[];
   /** Invitación general a /recetas/ antes de las FAQ (guías de recetas o bebidas preparadas). */
@@ -1712,13 +1716,389 @@ const NAVIDAD: BlogArticle = {
   ] }
 };
 
+
+/* ============================== SERIE ADITIVOS (rescate 30 nov 2026) ============================== */
+
+const ADITIVOS_1: BlogArticle = {
+  slug: 'que-son-los-aditivos',
+  title: 'Aditivos nutrimentales: ¿Qué son y por qué hay tanta controversia en su uso y consumo? | Café Etrusca',
+  description: '¿Qué son y por qué hay tanta controversia en su uso y consumo?',
+  h1: '¿Qué son y por qué hay tanta controversia en su uso y consumo?',
+  kicker: 'Aditivos nutrimentales',
+  intro: '¿Qué son y por qué hay tanta controversia en su uso y consumo?',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2023-09-15T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (15 sep 2023)', html: [
+        'Un aditivo alimentario es cualquier sustancia que normalmente no se consume como alimento en sí, ni se usa como un ingrediente característico en la alimentación, independientemente de que tenga o no un valor nutritivo. La adición intencionada a los productos alimenticios se da con fines tecnológicos y puede ser desde su fase de fabricación, transformación, preparación, tratamiento, envasado, empaquetado, transporte hasta la fase de almacenamiento y da como resultado, que el propio aditivo o sus subproductos se conviertan en un componente de dichos productos alimenticios.',
+        'Llevan siglos siendo utilizados en los productos alimenticios, pero se asocian a tiempos modernos sobre todo por cuestiones de tendencias saludables.',
+        'Con su utilización se ha posibilitado tener una mejor conservación de los alimentos, modificar las características sensoriales (olor, sabor, color) y mejorar los procesos de elaboración (pueden estabilizar las mezclas, modificando la estructura y características físicas del alimento); así sin perder sus propiedades nutritivas, se consiguen alimentos mucho más atractivos para el consumidor y que duran más tiempo en condiciones óptimas.',
+        'El uso generalizado que en la industria alimentaria se ha dado a los aditivos, ha obligado a establecer mecanismos de control que regulen la correcta utilización y a la par verificar sus resultados en términos de otorgar un valor agregado al consumidor. El uso en los alimentos está justificado cuando al añadirlos, cumplen con alguna de las siguientes funciones: mantenimiento de las cualidades nutritivas o atributos benéficos para la salud; mejorar las cualidades de conservación o de estabilidad fisicoquímica del alimento; mejorar las características sensoriales del producto sin inducir al engaño y aportar coadyuvantes esenciales para el procesamiento del producto.',
+        'Para que una sustancia sea admitida como aditivo debe estar bien caracterizada químicamente y debe superar los controles toxicológicos establecidos por parte de las instancias nacionales e internacionales relacionadas para comprobar su inocuidad en términos de la frecuencia de consumo y del nivel dietético máximo permitido evitando la generación de algún efecto adverso a la salud.',
+        'En el caso de México, a través de la COFEPRIS, la Legislación Mexicana ha clasificado a los aditivos como “sustancias permitidas para ser utilizadas como aditivos y coadyuvantes en los productos” y se agrupan en once categorías o grupos, en los que se especifican, para cada uno de los aditivos alimentarios o grupos de aditivos alimentarios, las categorías de productos en que se reconoce el uso del compuesto como aditivo:',
+        '<ol><li>Aditivos con diversas clases funcionales y con una IDA (Ingestión Diaria Admisible) establecida.</li><li>Aditivos con diversas clases funcionales que pueden ser utilizados de acuerdo con las BPF (Buenas Prácticas de Fabricación).</li><li>Colorantes con una IDA establecida.</li><li>Colorantes que pueden ser utilizados de acuerdo con las BPF.</li><li>Sustancias purificadas para masticar.</li><li>Enzimas.</li><li>Edulcorantes con una IDA establecida.</li><li>Edulcorantes que pueden ser utilizados de acuerdo con las BPF.</li><li>Aditivos permitidos en fórmulas para lactantes, fórmulas de continuación y fórmulas para necesidades especiales de nutrición.</li><li>Coadyuvantes de elaboración.</li><li>Saborizantes.</li></ol>'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/que-son-los-aditivos-1-2026-11-30.webp'), alt: 'Salud', width: 1280, height: 720 },
+      { t: 'rescued', from: 'Aditivos Nutrimentales (15 sep 2023)', html: [
+        'Gracias al empleo de estas sustancias, se pretenden alcanzar objetivos que el ser humano ha intentado desde hace siglos como es primordialmente, mejorar las características organolépticas (color, el sabor, la textura y el aroma), poner al alimento en las condiciones más adecuadas para su ingestión, prolongar la vida de anaquel y mejorar sus propiedades fisicoquímicas.',
+        'En términos generales, los aditivos evitan que el alimento ya producido se estropeé fácilmente, además de brindarle una presentación mucho más agradable que permite la mayor aceptación del consumidor. La industria productora requiere un control estricto para el uso de dichas sustancias con el objetivo de que se ajusten a los requisitos marcados por la legislación vigente al ser compuestos sintéticos o de origen natural con un uso y aplicación específica destinada al consumo humano.'
+      ] }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: '¿Qué son y para que se usan las gomas en productos alimenticios?', path: '/blog/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios/' },
+    { label: 'Beneficios y propiedades de la gelatina en productos alimenticios', path: '/blog/beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios/' },
+    { label: 'Beneficios y propiedades de la goma guar', path: '/blog/beneficios-y-propiedades-de-la-goma-guar/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_2: BlogArticle = {
+  slug: 'que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios',
+  title: 'Aditivos nutrimentales: ¿Qué son y para que se usan las gomas en productos alimenticios? | Café Etrusca',
+  description: 'Qué son y para que se usan las gomas en productos alimenticios',
+  h1: '¿Qué son y para que se usan las gomas en productos alimenticios?',
+  kicker: 'Aditivos nutrimentales',
+  intro: 'Qué son y para que se usan las gomas en productos alimenticios',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-23T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (23 may 2022)', html: [
+        `<img src="${ASSETS_BASE_URL}/images/blog/aditivos/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios-1-2026-11-30.webp" style="width: 20%;float: left;/* height: 100%; */margin-right: 1%;"/> <img src="${ASSETS_BASE_URL}/images/blog/aditivos/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios-2-2026-11-30.webp" style="width: 21%;height: 100%;float: right;margin-left: 1%;"/> Las gomas son polisacáridos solubles en agua o hidrocoloides y comprenden una variedad de gomas, pectinas y alginatos. Tienen afinidad por el agua, tienen la propiedad de incrementar la viscosidad de los líquidos y formar geles o dispersiones viscosas que aportan un efecto estabilizante en muchos alimentos. Un estabilizante alimenticio es cualquier material que al ser adicionado a un alimento, aumenta su tiempo de almacenamiento retrasando o evitando cualquiera de los siguientes procesos: cristalización (usualmente del agua o del azúcar), sedimentación gravitacional de partículas de suspensión, encuentro entre partículas, gotas o burbujas en un medio fluido, floculación, coagulación o coalescencia de fracciones dispersas, desagregación de agregados, descremado, pérdida de pequeñas moléculas o iones debido a cambios en el potencial químico del ión o molécula disuelta,o debido a la formación de una película impermeable y la síntesis en geles (separación de las fases que componen una mezcla o suspensión).`,
+        'Pueden ser definidas en términos prácticos como moléculas de alto peso molecular con características o hidrofílicas o hidrofóbicas que, usualmente, tienen propiedades coloidales, con capacidad de producir geles al combinarse con el disolvente apropiado. Pueden ser extraídas a partir de vegetales terrestres o marinos, o de microorganismo que poseen la capacidad, en solución, de incrementar la viscosidad y/o de formar geles.',
+        'Las gomas realizan al menos tres funciones en el procesamiento de los alimentos: emulsificantes (dar consistencia densa y sedosa) , estabilizantes y espesantes. Además, algunas también son agentes gelificantes, formadoras de cuerpo, agentes de suspensión y aumentan la capacidad para la dispersión de gases en sólidos o líquidos. Son obtenidas a partir de una variedad de fuentes; exudados y semillas de plantas terrestres, algas, productos de la biosíntesis de microorganismos, y la modificación química de polisacáridos naturales.'
+      ] }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: 'Beneficios y propiedades de la gelatina en productos alimenticios', path: '/blog/beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios/' },
+    { label: 'Beneficios y propiedades de la goma guar', path: '/blog/beneficios-y-propiedades-de-la-goma-guar/' },
+    { label: 'Beneficios y propiedades de la goma xantana', path: '/blog/beneficios-y-propiedades-de-la-goma-xantana/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_3: BlogArticle = {
+  slug: 'beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios',
+  title: 'Aditivos nutrimentales: Beneficios y propiedades de la gelatina en productos alimenticios | Café Etrusca',
+  description: 'Beneficios y propiedades de la gelatina en productos alimenticios',
+  h1: 'Beneficios y propiedades de la gelatina en productos alimenticios',
+  kicker: 'Aditivos nutrimentales',
+  intro: 'Beneficios y propiedades de la gelatina en productos alimenticios',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-23T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (23 may 2022)', html: [
+        'La gelatina es un alimento natural y saludable. Se puede utilizar como agente gelificante para espesar, estabilizar, emulsionar y dar una consistencia cremosa. Procede de materia prima de animales que contiene colágeno. Está compuesta por un 84 a 90% de proteína, 2% de sales minerales y el resto, es agua. Se clasifica como un producto alimenticio y no como aditivo alimentario con número E. No contiene conservantes ni otros aditivos y está libre de grasas, colesterol y componentes de ácido úrico. Aporta propiedades significativas que abarcan la capacidad de gelificar, espesar, estabilizar, formar espuma o aglutinar agua. Un gran número de aplicaciones necesitan varias de las propiedades de la gelatina para poder fabricar el producto final. Solo una combinación de varios ingredientes podría acercarse a las propiedades de la gelatina. Se puede fabricar una gama de gelatinas dependiendo del tipo de uso o requerimientos del consumidor1. Existen innumerables tipos de gelatina que se distinguen con base en diversos factores. Uno de los más importantes es el valor Bloom, que define la capacidad de la gelatina para gelificar y se sitúa entre 50 y 300, y que define la firmeza y el poder gelificante de la gelatina. La gran mayor parte de la gelatina se produce en forma de un polvo blanco, inodoro e insípido.',
+        'La gelatina es un ingrediente único y un polímero multifuncional en la industria alimentaria y farmacéutica. Solo es posible la sustitución de la gelatina por una combinación de ingredientes (hidrocoloides y agentes espumantes) ya que una gran parte de la gelatina se obtiene de la corteza de cerdo, pero también de pieles bovinas, huesos de cerdo y vacas, y en menor grado de huesos de aves y pieles de peces.',
+        'En la moderna elaboración de alimentos, la gelatina se utiliza para muchas finalidades distintas, gracias a su propiedad única de fundirse a temperatura corporal y volver a solidificarse cuando se enfría. Sus propiedades, agradables en el consumo, hacen que la gelatina resulte indispensable en el sector alimentario. Los productos lácteos tienen muy buena aceptación. La gelatina desempeña un papel muy importante en la elaboración y el desarrollo de nuevos productos. Con la dosis de gelatina adecuada, los yogures se vuelven cremosos y ligeros y los productos lácteos como el requesón y el kéfir, más sólidos.',
+        'Los dulces, tales como las gomitas y los caramelos de goma, son agradables en la boca porque contienen gelatina. La gelatina adecuada proporciona a los terrones de azúcar su consistencia espumosa y su solidez y hace que las jaleas y los áspics tengan un aspecto apetitoso. Muchos tipos de salami y embutidos se cubren con un recubrimiento de gelatina para evitar que se sequen. En la elaboración de productos a base de pescado la gelatina se utiliza principalmente para fines decorativos. Junto a sus funciones estéticas la gelatina aporta en estas aplicaciones una protección contra la luz y el oxígeno. Y su propiedad de fundirse a temperatura corporal hace de ella un sustituto indispensable de la grasa en los alimentos bajos en grasa.',
+        'La gelatina es un producto variable que se utiliza de forma habitual en diferentes industrias. Proporciona muchas funcionalidades y garantiza propiedades versátiles, ofreciendo a los desarrolladores de productos una amplia gama de opciones'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios-1-2026-11-30.webp'), alt: 'Salud', width: 233, height: 145 },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios-2-2026-11-30.webp'), alt: 'Salud', width: 231, height: 186 }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: 'Beneficios y propiedades de la goma guar', path: '/blog/beneficios-y-propiedades-de-la-goma-guar/' },
+    { label: 'Beneficios y propiedades de la goma xantana', path: '/blog/beneficios-y-propiedades-de-la-goma-xantana/' },
+    { label: 'Organismos nacionales e internacionales que regulan su uso', path: '/blog/organismos-nacionales-e-internacionales-que-regulan-su-uso/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_4: BlogArticle = {
+  slug: 'beneficios-y-propiedades-de-la-goma-guar',
+  title: 'Aditivos nutrimentales: Beneficios y propiedades de la goma guar | Café Etrusca',
+  description: 'Beneficios y propiedades de la goma guar',
+  h1: 'Beneficios y propiedades de la goma guar',
+  kicker: 'Aditivos nutrimentales',
+  intro: 'Beneficios y propiedades de la goma guar',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-23T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (23 may 2022)', html: [
+        'Uno de los polisacáridos que ha tenido mayor aplicación en la industria de los alimentos es la goma guar, la cual consta de una cadena lineal de residuos de hidratos de carbono (manosas) unidos entre sí por enlaces glucosídicos con otros hidratos de carbono (galactosas) formando ramificaciones laterales muy cortas.',
+        'La goma guar es obtenida de la semilla flor de la planta guar (Cyamopsis tetragonoloba), perteneciente a la familia de las leguminosas. Para extraer la goma guar se requieren varios pasos, desde el quebrado, cribado y molido para separar las semillas de las vainas y luego separar las semillas de las vainas y luego separar la goma de las semillas. La goma se encuentra en una porción de la semilla llamada endospermo, que es la reserva alimenticia para el desarrollo del embrión de la planta durante la germinación de la semilla. Una vez extraída de la semilla, la goma guar es un polvo blanco, semi amarillento, casi sin olor y sin sabor, aunque las calidades técnicas son un poco más oscuras en color.',
+        'La planta guar es cultivada principalmente en Pakistán, India, Australia y África, entre sus usos que presenta es alimento para animales y humanos, y en el procesamiento industrial. India es el mayor productor a nivel mundial, con 2 o 3 millones de toneladas al año.',
+        'La goma guar ha sido un polisacárido con amplias aplicaciones, según su uso, tiene dos grados principales: grado industrial y grado alimenticio (al que se le conoce también como E-4112). En alimentos se utiliza a bajas concentraciones ya que presenta alta viscosidad, lo que limita su uso en productos más fluidos debido a esa gran capacidad para formar puentes de hidrógeno con el agua, lo que hace posible la formación de hidrogeles.',
+        'La goma guar forma parte de la fibra dietética; por lo que, se ha reportado que tiene muchos beneficios en la salud, sobre todo en el control de diabetes, movimientos intestinales, problemas cardíacos y cáncer de colon. La goma guar es mucho más soluble que otras gomas, como la de algarrobo, ya que presenta una alta solubilidad en agua fría o insolubilidad en etanol.',
+        'La mayor parte de la goma guar que es comercializada para usos industriales puede añadirse para poder controlar la gelificación y el descenso de viscosidad brindando estabilización de los alimentos y como fuente de fibra2. En productos lácteos, como queso, sherbets y helados de crema, suministra una textura suave y reduce la sinéresis (separación en fases en una mezcla). Es muy eficiente para retener agua en productos cárnicos, alimento para animales y glaseados; igualmente actúa como estabilizador en aderezos, salsas, bebidas achocolatadas, néctares, jugos, sopas secas, alimentos congelados, productos de panadería entre otros.',
+        'La gomar guar es autorizada como aditivo alimentario por la Unión Europea y las Normas internacionales de los alimentos, como el Codex Alimentarius quienes establecen que el uso de esta goma es seguro por lo que permiten su uso en productos a base de hortalizas, pastas y fideos, carne fresca picada, pescado, filetes de pescado y productos pesqueros congelados, leches fermentadas, café, sucedáneos del café, té, infusiones de hierbas, entre otros. Su dosis máxima de uso es regida por Buenas Prácticas de Manufactura (BPM), mostrando sólo restricciones en fórmulas para lactantes y alimentos complementarios para lactantes y niños pequeños con una dosis máxima permisible de 1000 mg/kg y 2000 mg/kg, respectivamente, dado que no se han encontrado efectos o complicaciones severas, las cuales no van más allá de efectos laxantes1. En el caso de México, el “Acuerdo por el que se determinan los aditivos y coadyuvantes en alimentos, bebidas y suplementos alimenticios, su uso y disposiciones sanitarias” se indica el uso de gomar guar en fórmulas de continuación, para lactantes y para necesidades especiales de nutrición estableciendo un uso límite máximo de 100mg/100ml de producto listo para consumo.'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-goma-guar-1-2026-11-30.webp'), alt: 'Salud', width: 290, height: 193 },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-goma-guar-2-2026-11-30.webp'), alt: 'Salud', width: 254, height: 193 },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-goma-guar-3-2026-11-30.webp'), alt: 'Salud', width: 292, height: 194 }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: 'Beneficios y propiedades de la goma xantana', path: '/blog/beneficios-y-propiedades-de-la-goma-xantana/' },
+    { label: 'Organismos nacionales e internacionales que regulan su uso', path: '/blog/organismos-nacionales-e-internacionales-que-regulan-su-uso/' },
+    { label: 'Clasificación según la función que cumplen', path: '/blog/clasificacion-segun-la-funcion-que-cumplen/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_5: BlogArticle = {
+  slug: 'beneficios-y-propiedades-de-la-goma-xantana',
+  title: 'Aditivos nutrimentales: Beneficios y propiedades de la goma xantana | Café Etrusca',
+  description: 'Beneficios y propiedades de la goma xantana',
+  h1: 'Beneficios y propiedades de la goma xantana',
+  kicker: 'Aditivos nutrimentales',
+  intro: 'Beneficios y propiedades de la goma xantana',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-23T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (23 may 2022)', html: [
+        'La goma xantana es un polisacárido de alto peso molecular que se obtiene por la fermentación de carbohidratos por la bacteria Xanthomonas Campestris. Posteriormente se purifica y recupera con alcohol, se seca y muele. Resultan entonces en un polvo de flujo libre de color blanco a crema, soluble tanto en agua caliente como en agua fría. Su principal peculiaridad es dar viscosidad a soluciones a bajas concentraciones. Al ser completamente soluble en agua caliente o fría, se hidrata rápidamente una vez dispersa y facilita la retención de agua produciendo soluciones altamente viscosas a baja concentración. La buena solubilidad y estabilidad de la goma xantana bajo condiciones ácidas o alcalinas, su estabilidad en presencia de sales y su resistencia a las enzimas la ha convertido en uno de los principales polímeros utilizados en la industria alimentaria. Además, su comportamiento reológico (elasticidad, plasticidad, viscosidad) permite que a través de su uso, se contribuya a las buenas cualidades sensoriales, incluyendo una sensación bucal y liberación del sabor en el alimento.',
+        'La goma xantana es compatible con varios materiales; se puede disolver directamente en sistemas altamente ácidos, alcalinos, alcohólicos y en varios sistemas que contienen diferentes compuestos. También es compatible con la mayoría de los espesantes comerciales como el alginato de sodio, la carboximetil celulosa y el almidón. Interactúa con galactomananas como las gomas guar y de algarrobo (LBG) para dar un aumento sinérgico a la viscosidad de la solución, por ejemplo, la viscosidad observada es mayor que la suma de viscosidades de cada una de las gomas por sí solas. En el caso de LBG, se observa una sinergia grande por lo que facilita el uso de la goma xantana en varias aplicaciones como helados, dip de queso pasteurizado y untable, así como en una variedad de postres congelados al retrasar el crecimiento de cristales de hielo.',
+        'La goma xantana es resistente a la degradación enzimática por diferentes enzimas como la proteasa, celulasa, hemicelulasa, pectinasa y amilasa. Sin embargo,la goma xantana es completamente biodegradable bajo ciertas condiciones ambientales.',
+        'Debido a sus extraordinarias propiedades, la goma xantana se usa en la industria de alimentos, cosmética y farmacéutica. En todas estas áreas, la goma es reconocida como un excelente estabilizante, espesante y auxiliar útil en los procesamientos. Las principales aplicaciones de la goma xantana en alimentos se derivan del hecho de que cuando se dispersa en agua caliente o fría, las dispersiones acuosas resultantes son tixotrópicas (propiedad por la que algunos productos modifican su viscosidad haciéndose más fluidos al aplicarles una fuerza cortante constante, por ejemplo de agitación) y no cambian entre 0 y 100°C y 1 a 13 de pH. Las propiedades resultantes que brinda su aporte a ciertos productos alimenticios se pueden aprovechar para espesas muestras acuosas y estabilizar las emulsiones, espumas y suspensiones de partículas.',
+        'Su uso va desde productos de panificación, bebidas, lácteos, aderezos, jarabes, coberturas, condimentos, salsas hasta alimentos para mascotas2. Por ejemplo, la xantana al ser un potente agente que dará estabilidad a espumas, natas montadas y merengues. Es decir, que su presencia hace que se “bajen” más lentamente. En los helados, evita la aparición de cristales de hielo. Evita también la separación de las fases en una emulsión e incluso en puré donde se pretende evitar que se separe el líquido de la pulpa vegetal. Las salsas espesadas con xantana se pueden congelar sin problemas dado que no perderán sus cualidades una vez se descongelen.'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-goma-xantana-1-2026-11-30.webp'), alt: 'Salud', width: 294, height: 196 },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-goma-xantana-2-2026-11-30.webp'), alt: 'Salud', width: 315, height: 202 },
+      { t: 'img', src: IMG('blog/aditivos/beneficios-y-propiedades-de-la-goma-xantana-3-2026-11-30.webp'), alt: 'Salud', width: 232, height: 204 }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: 'Organismos nacionales e internacionales que regulan su uso', path: '/blog/organismos-nacionales-e-internacionales-que-regulan-su-uso/' },
+    { label: 'Clasificación según la función que cumplen', path: '/blog/clasificacion-segun-la-funcion-que-cumplen/' },
+    { label: '¿Realmente son malos para la salud?', path: '/blog/realmente-son-malos-para-la-salud/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_6: BlogArticle = {
+  slug: 'organismos-nacionales-e-internacionales-que-regulan-su-uso',
+  title: 'Aditivos nutrimentales: Organismos nacionales e internacionales que regulan su uso | Café Etrusca',
+  description: 'Organismos nacionales e internacionales que regulan su uso',
+  h1: 'Organismos nacionales e internacionales que regulan su uso',
+  kicker: 'Aditivos nutrimentales',
+  intro: 'Organismos nacionales e internacionales que regulan su uso',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-21T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (21 may 2022)', html: [
+        'Los aditivos alimentarios son sustancias seguras siempre y cuando se cumplan las recomendaciones de autoridades alimentarias tanto a nivel nacional como a nivel internacional, y son necesarios para que muchos alimentos sean accesibles, apetecibles y sanos.',
+        'Para que un aditivo alimentario pueda ser utilizado por la industria, requiere de una autorización establecida bajo condiciones de uso determinadas y con especificaciones precisas. Ante esto, existen distintos organismos que, a nivel internacional, vigilan por el cumplimiento de las garantías que conciernen a la seguridad de los aditivos, su continuo control y revisión. Dichos organismos internacionales son:',
+        '<ul><li>FDA (Food and Drug Administration): La Administración de Alimentos y Medicamentos, es una agencia del Departamento de Salud y Servicios Humanos de los Estados Unidos. Es responsable de establecer las reglas legales que especifican los niveles de tolerancia de aditivos alimentarios.</li><li>USDA (United States Department of Agriculture): El Departamento de Agricultura de los Estados Unidos, es responsable de asegurar junto con la FDA que las industrias elaboradoras de alimentos cumplan con la normativa a través de diversos programas de control e inspección.</li><li>JECFA (Joint FAO/WHO Expert Committee on Food Additives): El Comité Mixto FAO/OMS de Expertos en Aditivos Alimentarios es el encargado de evaluar la inocuidad de los aditivos alimentarios además de dictar los principios generales para el desarrollo de la legislación sobre los mismos. En alimentos comercializados internacionalmente, solo se pueden utilizar aditivos que, tras ser evaluados minuciosamente, hayan sido considerados inocuos por este comité. Dicha evaluación se basa en las dosis máximas establecidas por la Comisión del Codex Alimentarius (conjunto de normas, directrices y códigos de prácticas aprobadas que garantizan que los alimentos sean saludables y puedan comercializarse).</li><li>European Food Safety Authority (EFSA): La Autoridad Europea de Seguridad Alimentaria ofrece asesoramiento científico y comunica los riesgos existentes y emergentes asociados a la cadena alimentaria, incluyendo por supuesto, el análisis de cada uno de los aditivos alimentarios con base en su expediente presentado</li></ul>',
+        'Para el caso de México, la Comisión Federal para la Protección contra Riesgos Sanitarios (COFEPRIS) es el organismo encargado de regular las sustancias utilizadas como aditivos alimentarios. A través del Subcomité numero 10 llamado “Aditivos y Contaminantes de los Alimentos” que pertenece al Comité Mexicano para la Atención del Codex Alimentarius, se somete a legislación y normatividad a todos los productores e industrias fabricadoras de alimentos mediante los principales lineamientos establecidos en:',
+        '<ul><li>Codex Alimentarius (primordialmente mediante la Norma General del Codex para los aditivos alimentarios (GSFA) donde se establecen las condiciones en las que se pueden utilizar aditivos alimentarios autorizados en todos los alimentos)</li><li>Acuerdo por el que se determinan los aditivos y coadyuvantes en alimentos, bebidas y suplementos alimenticios, su uso y disposiciones sanitarias (Documento Oficial de la Federación -DOF- desarrollado como una medida de protección a la salud de la población al garantizar la condición idónea de los productos destinados al uso o consumo de las personas, mediante el adecuado control de aditivos que intervienen en su elaboración)</li><li>Norma Oficial Mexicana NOM 251 SSA1 2009. Prácticas de higiene para el proceso de alimentos, bebidas o suplementos alimenticios (establece los requisitos mínimos de buenas prácticas de higiene que deben observarse en el proceso de alimentos, bebidas o suplementos alimenticios y sus materias primas a fin de evitar su contaminación a lo largo de su proceso)</li><li>Los lineamientos en tema de aditivos alimentarios alrededor del mundo son muy variados, ante ello se sugiere identificar adecuadamente lo que se manifiesta en el Codex Alimentarius con el objetivo de homologar las prácticas y sin tratar de imponer el sistema de la Unión Europea. El Codex Alimentarius es el referente por excelencia para el correcto trabajo de la industria alimentaria pero específicamente en México, el Acuerdo por el que se determinan los aditivos y coadyuvantes en alimentos, bebidas y suplementos alimenticios, su uso y disposiciones sanitarias, será el Golden estándar de aditivos alimentarios.</li></ul>'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/organismos-nacionales-e-internacionales-que-regulan-su-uso-1-2026-11-30.webp'), alt: 'Salud', width: 182, height: 122 },
+      { t: 'img', src: IMG('blog/aditivos/organismos-nacionales-e-internacionales-que-regulan-su-uso-2-2026-11-30.webp'), alt: 'Salud', width: 183, height: 122 }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: 'Clasificación según la función que cumplen', path: '/blog/clasificacion-segun-la-funcion-que-cumplen/' },
+    { label: '¿Realmente son malos para la salud?', path: '/blog/realmente-son-malos-para-la-salud/' },
+    { label: 'Tipos de aditivos y su uso en alimentos ya producidos', path: '/blog/tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_7: BlogArticle = {
+  slug: 'clasificacion-segun-la-funcion-que-cumplen',
+  title: 'Aditivos nutrimentales: Clasificación según la función que cumplen | Café Etrusca',
+  description: 'Clasificación según la función que cumplen',
+  h1: 'Clasificación según la función que cumplen',
+  kicker: 'Aditivos nutrimentales',
+  intro: 'Clasificación según la función que cumplen',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-21T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (21 may 2022)', html: [
+        'El uso de aditivos ha posibilitado que sin que se pierdan las propiedades nutritivas, se produzcan alimentos más atractivos para el consumidor y que su vida de anaquel se prolongue por mucho más tiempo en condiciones favorables.',
+        'Independientemente de si su origen es natural o sintético, pueden ser clasificados acorde a la función que realizan en el alimento, sumando entonces 26 distintos tipos y en todos y cada uno de ellos, la industria alimentaria está obligada a mantener estándares de calidad altos y estrictos con el objetivo de favorecer los procesos de producción, no enmascarar materias primas inadecuadas o dañinas para el consumidor, asegurar que hayan aprobado todas las pautas de seguridad, que conserven las cualidades nutritivas del alimento, que mantengan los requerimientos nutricionales para la población a la cual está dirigido el producto y que su uso tenga ventajas tecnológicas hacia el fabricante además de beneficios al consumidor.',
+        'A continuación, se presentan distintos tipos de aditivos agrupados por clase funcional y el objetivo de incorporación al alimento, según el Reglamento (CE) 1331/2008 del Parlamento Europeo y del Consejo sobre aditivos alimentarios:',
+        'Comúnmente, en la lista de ingredientes de los productos industrializados, no se hace distinción respecto a cuál es el ingrediente y cuál el aditivo alimentario, razón por la cual se puede crear confusión y pensar que son iguales. Es importante entonces, que el consumidor identifique los principales aditivos alimentarios para conocer el objetivo de su uso, además, porque la mayoría de los alimentos que se ingieren a diario contienen aditivos.'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/clasificacion-segun-la-funcion-que-cumplen-1-2026-11-30.webp'), alt: 'Salud', width: 177, height: 117 },
+      { t: 'img', src: IMG('blog/aditivos/clasificacion-segun-la-funcion-que-cumplen-2-2026-11-30.webp'), alt: 'Salud', width: 183, height: 117 }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: '¿Realmente son malos para la salud?', path: '/blog/realmente-son-malos-para-la-salud/' },
+    { label: 'Tipos de aditivos y su uso en alimentos ya producidos', path: '/blog/tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos/' },
+    { label: '¿Qué son y por qué hay tanta controversia en su uso y consumo?', path: '/blog/que-son-los-aditivos/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_8: BlogArticle = {
+  slug: 'realmente-son-malos-para-la-salud',
+  title: 'Aditivos nutrimentales: ¿Realmente son malos para la salud? | Café Etrusca',
+  description: '¿Realmente son malos para la salud?',
+  h1: '¿Realmente son malos para la salud?',
+  kicker: 'Aditivos nutrimentales',
+  intro: '¿Realmente son malos para la salud?',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-23T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (23 may 2022)', html: [
+        'Los aditivos alimentarios están presentes en la mayor parte de los alimentos que se consumen. Se añaden no por su valor nutricional sino porque ayudan a mejorar o mantener las propiedades que hacen llamativo y seguro al alimento: su color, sabor, textura, olor, frescura, apariencia en general.',
+        'Químicamente pertenecen a grupos funcionales muy variados, entre los que destacan, sales inorgánicas, aminoácidos, hidratos de carbono y enzimas.',
+        'El principal inconveniente que se le atribuye a estas sustancias es la capacidad de producir reacciones adversas, e incluso alérgicas. A pesar del uso tan común, la tasa de reacciones adversas realmente atribuibles a su consumo es muy poco significativa. Por ejemplo, se estima que alrededor del mundo solo el 1% de los adultos manifiestan una reacción adversa mientras que solo el 2% de la población infantil puede llegar a manifestar una reacción. Esta prevalencia se intensifica hasta en un 7% solo si el menor cuenta con un diagnóstico previo de enfermedad alérgica. La principal relación para esta manifestación es contar con alergias alimentarias previas.',
+        'Los principales aditivos alimentarios asociados con reacciones de hipersensibilidad son los antioxidantes, colorantes y conservantes:',
+        '<h2>Antioxidantes</h2>',
+        'Los alimentos que contienen grasas vegetales o animales son candidatos a un proceso de oxidación (enranciamiento) y la velocidad para que esto ocurra depende de la cantidad de grasa que contengan. Los aditivos antioxidantes son sustancias que prolongan la vida de almacén de los productos, protegiéndolos justamente del deterioro ocasionado por la oxidación. Se utilizan primordialmente en productos horneados, cereales, grasas, aceites y aderezos de ensaladas. Según la Revista Alergia México, durante el año 2019, las principales reacciones reportadas en consumidores fueron urticaria crónica, dermatitis de contacto, vasculitis cutánea y dermatitis atópica, es decir, meramente problemas a nivel de la piel (inflamaciones, manchas, picor, sarpullido).',
+        '<h2>Colorantes</h2>',
+        'El objetivo de los colorantes es mejorar el aspecto visual de un alimento sin modificar su valor nutricional, el sabor o la seguridad del mismo. Los de mayor uso son la tartrazina, amarillo ocaso, azul índigo y rojo cochinilla al representar cerca del 90% de los colorantes utilizados en la industria alimentaria. Colorantes como carmina, annato, betacaroteno, paprika, azafrán, eritrosina e indigosina son los menos utilizados. Los colorantes sintéticos (tartrazina, amarillo naranja, rojo cochinilla) están asociados con reacciones de hipersensibilidad (no IgE) en su mayoría leves como urticaria crónica, angioedema y asma además de intensificación de la dermatitis atópica. En estos casos se involucra además de la piel, el sistema pulmonar. En el caso de los colorantes naturales, la afección puede ser severa (anafilaxia) al verse involucrado un alérgeno determinado.',
+        '<h2>Conservadores</h2>',
+        'Sustancias que previenen, retardan o detienen cualquier alteración causada por microorganismos. Se utilizan en embutidos, alimentos lácteos, bebidas carbonatadas, preparados farmacéuticos, enlatados, bebidas alcohólicas y frutas. Los benzoatos son los más relacionados con reacciones alérgicas. Tanto los parabenos, los sulfitos y el ácido benzoico se relacionan con dermatitis de contacto (inflamación en la piel), dermatosis (cualquier alteración en la piel), urticaria crónica y asma bronquial (que se potencializa con el diagnóstico previo de asma).',
+        'El tratamiento idóneo para una alergia a un aditivo alimentario es la exclusión del aditivo de la dieta del consumidor, es decir, del agente causal de dicha reacción. Como medida precautoria, se requiere brindar y reportar todos los nombres alternativos del aditivo alimentario y los productos conocidos que incluyan dicho aditivo.',
+        'Realmente son una causa poco frecuente de reacciones de hipersensibilidad, en la mayoría de los casos leves, pero, a pesar de su baja incidencia, la frecuencia de reacciones va en aumento debido al uso globalizado y universal de aditivos en la mayoría de los alimentos Ante esto, cobra mayor importancia la regulación y el control de su uso al respetar las concentraciones bien delimitadas por organismos nacionales e internacionales.'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/realmente-son-malos-para-la-salud-1-2026-11-30.webp'), alt: 'Salud', width: 187, height: 168 },
+      { t: 'img', src: IMG('blog/aditivos/realmente-son-malos-para-la-salud-2-2026-11-30.webp'), alt: 'Salud', width: 186, height: 124 },
+      { t: 'img', src: IMG('blog/aditivos/realmente-son-malos-para-la-salud-3-2026-11-30.webp'), alt: 'Salud', width: 112, height: 168 },
+      { t: 'img', src: IMG('blog/aditivos/realmente-son-malos-para-la-salud-4-2026-11-30.webp'), alt: 'Salud', width: 189, height: 126 }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: 'Tipos de aditivos y su uso en alimentos ya producidos', path: '/blog/tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos/' },
+    { label: '¿Qué son y por qué hay tanta controversia en su uso y consumo?', path: '/blog/que-son-los-aditivos/' },
+    { label: '¿Qué son y para que se usan las gomas en productos alimenticios?', path: '/blog/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
+
+const ADITIVOS_9: BlogArticle = {
+  slug: 'tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos',
+  title: 'Aditivos nutrimentales: Tipos de aditivos y su uso en alimentos ya producidos | Café Etrusca',
+  description: 'Tipos de aditivos y su uso en alimentos ya producidos',
+  h1: 'Tipos de aditivos y su uso en alimentos ya producidos',
+  kicker: 'Aditivos nutrimentales',
+  intro: 'Tipos de aditivos y su uso en alimentos ya producidos',
+  hero: {
+    src: IMG('blog/aditivos/aditivos-nutrimentales-2026-11-30.webp'),
+    alt: 'Aditivos nutrimentales',
+    width: 2406, height: 839
+  },
+  datePublished: '2022-05-21T09:00:00-06:00',
+  sections: [
+    { h2: '', blocks: [
+      { t: 'rescued', from: 'Aditivos Nutrimentales (21 may 2022)', html: [
+        'Los aditivos alimentarios cumplen con una función primordial en el actual abastecimiento de alimentos, al permitir que la población -urbana primordialmente- disfrute de alimentos seguros, saludables y deliciosos durante todo el año, sin que para ello deba comprarlos día con día. Dichas sustancias, en todos sus casos y forma, son reglamentadas por autoridades sanitarias nacionales e internacionales con el objetivo de certificar que los alimentos sean completamente seguros de consumir y poder ser etiquetados para su venta al público final con mayor exactitud.',
+        'A manera de resumen, los aditivos se utilizan en los alimentos ya producidos por varias razones principales:',
+        '<ol><li>Para conservar la forma del producto.</li><li>Para mejorar o mantener el valor nutritivo.</li><li>Para conservar al alimento en correctas condiciones (sano y con sabor agradable).</li><li>Para prevenir la fermentación o controlar la acidez/alcalinidad.</li><li>Para mejorar el sabor o dar el color deseado.</li></ol>',
+        'Los aditivos alimentarios, derivan de diferentes tipos de fuentes: de origen vegetal (sal, vinagre, vainilla, cúrcuma), animal o por producción sintética (glutamato monosódico, vainillina, sacarina, aspartame) La OMS y la FAO dividen estas sustancias en tres grandes categorías basándose en su función: aromatizantes, preparaciones de enzimas y otros aditivos.',
+        'En términos generales, los aditivos evitan que el alimento ya producido se estropeé fácilmente, además de brindarle una presentación mucho más agradable que permite la mayor aceptación del consumidor. La industria productora requiere un control estricto para el uso de dichas sustancias con el objetivo de que se ajusten a los requisitos marcados por la legislación vigente al ser compuestos sintéticos o de origen natural con un uso y aplicación específica destinada al consumo humano.',
+        '<h2>Aromatizantes</h2>',
+        'Se añaden a los alimentos para mejorar su sabor u olor. Son los aditivos más utilizados desde productos de confitería hasta pasteles y yogures. Pueden ser de origen natural provenientes de frutos (incluidos los secos), mezclas de especies y sustancias derivadas de las hortalizas y el vino o bien, de origen sintético que imita sabores naturales.',
+        '<h2>Preparaciones de enzimas</h2>',
+        'Pueden no estar presentes en el producto alimenticio final. Las enzimas son proteínas que catalizan (provocan reacciones) procesos bioquímicos, descomponiendo moléculas de gran tamaño en los elementos que las componen. Se obtienen de productos de origen animal o vegetal o de microorganismos como las bacterias, y se utilizan como alternativas a las técnicas químicas. Su principal uso se da en productos de pastelería (mejora de las materias primas), en la fabricación de jugos de frutas (aumento en su rendimiento), producción de vinos y cerveza (mejora en la fermentación) y en la fabricación de quesos (optimizar la formación de la cuajada).',
+        '<h2>Otros aditivos</h2>',
+        'Se añaden durante la preparación, envasado, transporte o almacenamiento del alimento y son un ingrediente del producto final. Se pueden subcategorizar en tres grupos distintos:',
+        '<ul><li>Conservantes. Pueden enlentecer el deterioro de los alimentos causado por contacto con aire, por presencia de mohos, bacterias y levaduras, aumentando así la calidad de los alimentos evitando además la proliferación de enfermedades de origen alimentario, algunas de ellas mortales como el botulismo.</li><li>Colorantes. Se agregan para restituir el color que se pierde durante la preparación o bien, para mejorar su aspecto.</li><li>Edulcorantes. Se utilizan a menudo como sustitutos del azúcar debido a que añaden pocas o nulas calorías a los alimentos</li></ul>',
+        'La utilización de aditivos alimentarios solamente está justificada si responde a una necesidad tecnológica, no induce a error al consumidor y se emplea con una función tecnológica bien definida, como la de conservar la calidad nutricional de los alimentos o mejorar su estabilidad. El punto de partida para determinar si un aditivo alimentario se puede utilizar sin causar efectos perjudiciales es el establecimiento de la ingesta diaria admisible (IDA), que es una estimación de la cantidad de la sustancia presente en los alimentos o en agua potable que una persona puede ingerir a diario durante toda la vida sin que llegue a representar un riesgo apreciable para su salud. Es preciso puntualizar que las investigaciones científicas evolucionan constantemente, por lo cual los organismos especializados revisan a menudo las decisiones anteriores para asegurar que la evaluación de la seguridad del aditivo permanezca al día. Cualquier cambio hecho en las aprobaciones previas debe reconocerse como una garantía de que se aplica el más reciente y mejor conocimiento científico para mejorar la seguridad del suministro de alimentos'
+      ] },
+      { t: 'img', src: IMG('blog/aditivos/tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos-1-2026-11-30.webp'), alt: 'Salud', width: 175, height: 110 },
+      { t: 'img', src: IMG('blog/aditivos/tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos-2-2026-11-30.webp'), alt: 'Salud', width: 177, height: 119 },
+      { t: 'img', src: IMG('blog/aditivos/tipos-de-aditivos-y-su-uso-en-alimentos-ya-producidos-3-2026-11-30.webp'), alt: 'Salud', width: 173, height: 116 }
+    ] }
+  ],
+  faq: [],
+  cta: {
+    text: 'Sigue leyendo la serie de aditivos nutrimentales o conoce los insumos para tu barra.',
+    links: [
+    { label: '¿Qué son y por qué hay tanta controversia en su uso y consumo?', path: '/blog/que-son-los-aditivos/' },
+    { label: '¿Qué son y para que se usan las gomas en productos alimenticios?', path: '/blog/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios/' },
+    { label: 'Beneficios y propiedades de la gelatina en productos alimenticios', path: '/blog/beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios/' },
+    { label: 'Insumos para cafeterías', path: '/insumos-para-cafeterias/' }
+    ]
+  }
+};
+
 export const BLOG_ARTICLES: BlogArticle[] = [
   PROCESO, ERRORES, FRAPPE, MUERTOS, BARISTA,
   METODOS, CHAI, MAQUINA, LIMPIEZA,
   PUMPS, COBRAR, VENDER, FILTRADO,
   BUBBLE, SIFON, PUMPKIN, TISANAS, ABRIR,
   MOLINOS,
-  PROVEEDORES, NAVIDAD
+  PROVEEDORES, NAVIDAD,
+  ADITIVOS_1, ADITIVOS_2, ADITIVOS_3, ADITIVOS_4, ADITIVOS_5, ADITIVOS_6, ADITIVOS_7, ADITIVOS_8, ADITIVOS_9
 ];
 
 export const BLOG_BY_SLUG: Record<string, BlogArticle> = Object.fromEntries(BLOG_ARTICLES.map((a) => [a.slug, a]));
