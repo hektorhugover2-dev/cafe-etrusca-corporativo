@@ -344,6 +344,46 @@
     return false;
   }
 
+  /** Android: intenta abrir la app (whatsapp://send) al tocar; si la pagina sigue visible a 1.5 s, abre wa.me. */
+  function androidWhatsAppLink(href) {
+    var m = /^https:\/\/wa\.me\/(\d+)\/?\?(.*)$/i.exec(String(href || ''));
+    if (!m) return null;
+    var query = m[2].split('#')[0].split('&');
+    for (var i = 0; i < query.length; i++) {
+      var eq = query[i].indexOf('=');
+      var key = eq === -1 ? query[i] : query[i].slice(0, eq);
+      if (key === 'text') return 'whatsapp://send?phone=' + m[1] + '&text=' + (eq === -1 ? '' : query[i].slice(eq + 1));
+    }
+    return null;
+  }
+
+  function bindAndroidWhatsApp(a, waLink) {
+    if (a.getAttribute('data-lucky-wa-bound') === '1') return;
+    if (!/Android/i.test(navigator.userAgent || '')) return;
+    var appLink = androidWhatsAppLink(waLink);
+    if (!appLink) return;
+    a.setAttribute('data-lucky-wa-bound', '1');
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var timer = null;
+      function cleanup() {
+        if (timer) { clearTimeout(timer); timer = null; }
+        document.removeEventListener('visibilitychange', onVis);
+        window.removeEventListener('pagehide', cleanup);
+      }
+      function onVis() { if (document.visibilityState === 'hidden') cleanup(); }
+      document.addEventListener('visibilitychange', onVis);
+      window.addEventListener('pagehide', cleanup);
+      timer = setTimeout(function () {
+        timer = null;
+        var visible = document.visibilityState === 'visible';
+        cleanup();
+        if (visible) window.open(waLink, '_blank', 'noopener');
+      }, 1500);
+      window.location.href = appLink;
+    });
+  }
+
   function isDevOnlyUrl(href) {
     try {
       var u = new URL(href, location && location.origin ? location.origin : 'https://cafeetrusca.com');
@@ -374,7 +414,10 @@
       a.setAttribute('href', href);
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener noreferrer');
-      if (isWhatsAppTextLink(href)) a.classList.add('lucky-wa-btn');
+      if (isWhatsAppTextLink(href)) {
+        a.classList.add('lucky-wa-btn');
+        bindAndroidWhatsApp(a, href);
+      }
     });
     root.querySelectorAll('img').forEach(function (img) { enhanceImage(img); });
   }
