@@ -68,6 +68,9 @@ const MANUAL_REDIRECTS: SeoRedirect[] = [
   // sucursales URLs (reviewed CSV said /contacto/). /sucursales itself is a page now (no 301).
   { from: "/Sucursales", to: "/sucursales/", source: "tarea 6: página /sucursales/ (antes /contacto/)", clicks: 1231 },
   { from: "/Blog/Detail/sucursal-etrusca-merida", to: "/sucursales/merida/", source: "SEO 2026-11-30: 301 a ficha /sucursales/merida/ (Google ignora #merida)", clicks: 280 },
+  { from: '/promociones', to: 'https://promos-insumos.cafeetrusca.com/', source: 'SEO 2026-12-01: boletín de promociones (externo)', clicks: 0 },
+  { from: '/Promociones', to: 'https://promos-insumos.cafeetrusca.com/', source: 'SEO 2026-12-01: boletín de promociones (externo)', clicks: 0 },
+  { from: '/PROMOCIONES', to: 'https://promos-insumos.cafeetrusca.com/', source: 'SEO 2026-12-01: boletín de promociones (externo)', clicks: 0 },
 ];
 
 /** D6 Blog (approved) + rescate 2026-10-20. Aditivos/gomas still in 410 are in GONE_PATHS. */
@@ -98,6 +101,8 @@ const BLOG_REDIRECTS: SeoRedirect[] = [
   { from: '/blog/detail/red-velvet-cereza-latte', to: '/recetas/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
   { from: '/Blog/Detail/Qué-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios', to: '/blog/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios/', source: 'rescate serie aditivos 2026-11-30' },
   { from: '/Blog/Detail/que-son-los-adictivos', to: '/blog/que-son-los-aditivos/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/Que-son-los-adictivos', to: '/blog/que-son-los-aditivos/', source: 'rescate serie aditivos 2026-11-30' },
+  { from: '/Blog/Detail/que-son-los-aditivos', to: '/blog/que-son-los-aditivos/', source: 'rescate serie aditivos 2026-11-30' },
   { from: '/Blog/Detail/Organismos-nacionales-e-internacionales-que-regulan-su-uso', to: '/blog/organismos-nacionales-e-internacionales-que-regulan-su-uso/', source: 'rescate serie aditivos 2026-11-30' },
   { from: '/Blog/Detail/Beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios', to: '/blog/beneficios-y-propiedades-de-la-gelatina-en-productos-alimenticios/', source: 'rescate serie aditivos 2026-11-30' },
   { from: '/Blog/Detail/Clasificación-según-la-función-que-cumplen', to: '/blog/clasificacion-segun-la-funcion-que-cumplen/', source: 'rescate serie aditivos 2026-11-30' },
@@ -256,7 +261,12 @@ function normalizeKey(path: string): string {
 }
 
 /** canonicalPath() for the path part; keeps a #fragment (e.g. /sucursales/#merida). */
+function isExternalTarget(to: string): boolean {
+  return /^https?:\/\//i.test(to);
+}
+
 function canonicalTarget(to: string): string {
+  if (isExternalTarget(to)) return to;
   const i = to.indexOf('#');
   return i < 0 ? canonicalPath(to) : canonicalPath(to.slice(0, i)) + to.slice(i);
 }
@@ -335,6 +345,7 @@ export function seoRedirectsFor(upcoming: ReadonlyArray<any> | null): SeoRedirec
   // 2) Chain collapse: a target that is itself a redirect key is resolved to the final URL; loops dropped.
   const byKey = new Map(base.map((r) => [r.from, r]));
   const fixTarget = (to: string): string => {
+    if (isExternalTarget(to)) return to;
     const hash = to.indexOf('#');
     const frag = hash < 0 ? '' : to.slice(hash);
     const path = canonicalPath(indexableTarget(to.split('#')[0], upcoming));

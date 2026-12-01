@@ -69,6 +69,7 @@ if (browserDir) {
   let missing = 0;
   for (const r of SEO_REDIRECTS) {
     const path = r.to.split('#')[0];
+    if (/^https?:\/\//i.test(path)) continue;
     if (!pages.has(path.replace(/\/+$/, '') || '/')) {
       missing++;
       console.warn('WARN target not in build:', r.from, '->', r.to);
