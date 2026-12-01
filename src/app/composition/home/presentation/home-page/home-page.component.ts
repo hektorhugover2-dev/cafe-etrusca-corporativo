@@ -177,6 +177,12 @@ export class HomePageComponent implements OnInit, OnDestroy {
   // cambie al recargar. En SSR/prerender se usa el primer elemento de cada lista.
   readonly ultimosTiktok: { url: string; image: string; title: string; alt: string }[] = [
     {
+      url: 'https://www.tiktok.com/@cafe_etrusca/video/7712939969999850760',
+      image: 'tiktok-llego-la-navidad-a-cafe-etrusca-2026-11-27.webp',
+      title: 'Llegó la navidad a Café Etrusca 🥰🌟🎄',
+      alt: 'Panel dorado con el logo de Café Etrusca, cajas de regalo y pinitos de papel en el piso, y el texto It\'s time en rojo'
+    },
+    {
       url: 'https://www.tiktok.com/@cafe_etrusca/video/7707789202460527880',
       image: 'tiktok-equilibrar-gastos-urnex-dezcal.webp',
       title: '¡Las promociones llegaron!',
@@ -200,28 +206,41 @@ export class HomePageComponent implements OnInit, OnDestroy {
       title: 'Ayer fue un sueño. Hoy es una bebida que cobra vida.',
       alt: 'Tres momentos de una bebida ChillOut Chocomenta: insumos, preparación y cata'
     },
-    {
-      url: 'https://www.tiktok.com/@cafe_etrusca/video/7695081146052300050',
-      image: 'tiktok-cuatro-propuestas-menu.webp',
-      title: 'Cuatro propuestas para renovar tu menú',
-      alt: 'Cuatro propuestas de menú sobre una mesa de madera: Dulce Matcha de calabaza frío, Otoñal de manzana dorada frío, Ancestral de cempasúchil frío y Choco spice frío'
-    },
-    {
-      url: 'https://www.tiktok.com/@cafe_etrusca/video/7694744678234623250',
-      image: 'tiktok-jarabe-calabaza-chai-chillout.webp',
-      title: 'Te compartimos una idea para aprovechar al máximo nuestros insumos',
-      alt: 'Primer plano de una botella de jarabe de agave ChillOut sabor calabaza chai'
-    },
-    {
-      url: 'https://www.tiktok.com/@cafe_etrusca/video/7694369906170629383',
-      image: 'tiktok-productos-en-descuento-catalogo.webp',
-      title: 'Esto y más productos en descuento, pregunta por nuestro catálogo',
-      alt: 'Mujer con cabello rosa sosteniendo dos latas ChillOut Mix de dulce de calabaza y chocomenta'
-    }
+    // Fuera del sorteo (8-10 oct 2026); se conservan para restaurar.
+    // {
+    //   url: 'https://www.tiktok.com/@cafe_etrusca/video/7695081146052300050',
+    //   image: 'tiktok-cuatro-propuestas-menu.webp',
+    //   title: 'Cuatro propuestas para renovar tu menú',
+    //   alt: 'Cuatro propuestas de menú sobre una mesa de madera: Dulce Matcha de calabaza frío, Otoñal de manzana dorada frío, Ancestral de cempasúchil frío y Choco spice frío'
+    // },
+    // {
+    //   url: 'https://www.tiktok.com/@cafe_etrusca/video/7694744678234623250',
+    //   image: 'tiktok-jarabe-calabaza-chai-chillout.webp',
+    //   title: 'Te compartimos una idea para aprovechar al máximo nuestros insumos',
+    //   alt: 'Primer plano de una botella de jarabe de agave ChillOut sabor calabaza chai'
+    // },
+    // {
+    //   url: 'https://www.tiktok.com/@cafe_etrusca/video/7694369906170629383',
+    //   image: 'tiktok-productos-en-descuento-catalogo.webp',
+    //   title: 'Esto y más productos en descuento, pregunta por nuestro catálogo',
+    //   alt: 'Mujer con cabello rosa sosteniendo dos latas ChillOut Mix de dulce de calabaza y chocomenta'
+    // }
   ];
-  // Facebook e Instagram: los 5 y 6 más recientes (Instagram omite el post fijado).
+  // Facebook e Instagram: los 7 y 6 más recientes (Instagram omite el post fijado).
   // barista-champ-global-coffee-awards-2026-silver.webp y taller-mixologia-cafe-etrusca.webp se conservan en R2; ya no entran en la rotación por no estar entre esos posts.
   readonly ultimosFacebook: { url: string; image: string; title: string; alt: string }[] = [
+    {
+      url: 'https://www.facebook.com/cafeetrusca/videos/2235746197345255/',
+      image: 'facebook-travesias-del-sabor-programa-de-cumplimiento-2026-11-26.webp',
+      title: 'EP. 27 | Travesías del sabor | ¿Qué es el programa de cumplimiento? (José Antonio Oloarte)',
+      alt: 'Arte del episodio 27 de Travesías del Sabor: un hombre de lentes y polo gris junto al logo de dos tazas y el título ¿Qué es el programa de cumplimiento?'
+    },
+    {
+      url: 'https://www.facebook.com/cafeetrusca/videos/1465920555707029/',
+      image: 'facebook-curso-barista-especializado-calidad-bebidas-2026-11-23.webp',
+      title: '¿Tus bebidas siempre tienen la calidad que buscas?',
+      alt: 'Mano con tatuajes, entre ellos un corazón en un dedo, junto a un molino o máquina de espresso en una barra poco iluminada'
+    },
     {
       url: 'https://www.facebook.com/cafeetrusca/posts/pfbid02ApK68K3udPZcwu5hjLh9n1onV2mUJNdneRFndgf8wFkkCNpmZPxb4xrEXnsn3a3Bl',
       image: 'facebook-taller-mixologia-7-tecnicas.webp',
