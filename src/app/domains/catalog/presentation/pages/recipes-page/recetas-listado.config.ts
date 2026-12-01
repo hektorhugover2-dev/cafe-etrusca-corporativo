@@ -173,7 +173,8 @@ export const RECETA_FILTROS: Record<string, RecetaFiltros> = {
   'smoothie-pina-durazno': { tipos: [], temperatura: 'frio', temporadas: ['primavera', 'verano'] },
   'margarita-mango': { tipos: ['cocteleria'], temperatura: 'frio', temporadas: ['verano'] },
   'tiramisu-latte': { tipos: ['cafe'], temperatura: 'frio', temporadas: ['otono'] },
-  'iced-coffee-coconut': { tipos: ['cafe'], temperatura: 'frio', temporadas: ['verano'] }
+  'iced-coffee-coconut': { tipos: ['cafe'], temperatura: 'frio', temporadas: ['verano'] },
+  'cafecito-de-olla': { tipos: ['cafe'], temperatura: 'caliente', temporadas: ['invierno'] }
 };
 
 export function filtrosDeReceta(slug: string): RecetaFiltros {

@@ -159,7 +159,7 @@ const RECETARIO_REDIRECTS: SeoRedirect[] = [
   { from: '/Blog/Detail/vainilla-espresso', to: '/recetas/vainilla-espresso/', source: 'rescate recetario 2026-11-30' },
   { from: '/Blog/Detail/vainilla-lavanda', to: '/recetas/vainilla-lavanda/', source: 'rescate recetario 2026-11-30' },
   { from: '/Blog/Detail/vainilla-matcha', to: '/recetas/vainilla-matcha/', source: 'rescate recetario 2026-11-30' },
-  { from: '/Blog/Detail/cafecito-de-olla', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/cafecito-de-olla', to: '/recetas/cafecito-de-olla/', source: 'rescate recetario 2026-12-01' },
   { from: '/Blog/Detail/tropical-ice-tea', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
   { from: '/Blog/Detail/mexico', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
   { from: '/Blog/Detail/pride', to: '/recetas/', source: 'rescate recetario 2026-11-30' },

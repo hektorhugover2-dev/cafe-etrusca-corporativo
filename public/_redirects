@@ -454,8 +454,10 @@
 /blog/detail/soda-rosa-molecular-480ml/ /recetas/ 301
 /blog/detail/red-velvet-cereza-latte /recetas/ 301
 /blog/detail/red-velvet-cereza-latte/ /recetas/ 301
-/Blog/Detail/cafecito-de-olla /recetas/ 301
-/Blog/Detail/cafecito-de-olla/ /recetas/ 301
+/Blog/Detail/cafecito-de-olla /recetas/cafecito-de-olla/ 301
+/blog/detail/cafecito-de-olla /recetas/cafecito-de-olla/ 301
+/Blog/Detail/cafecito-de-olla/ /recetas/cafecito-de-olla/ 301
+/blog/detail/cafecito-de-olla/ /recetas/cafecito-de-olla/ 301
 /Blog/Detail/tropical-ice-tea /recetas/ 301
 /Blog/Detail/tropical-ice-tea/ /recetas/ 301
 /Blog/Detail/mexico /recetas/ 301

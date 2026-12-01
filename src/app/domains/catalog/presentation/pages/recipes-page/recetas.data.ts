@@ -6450,7 +6450,45 @@ export const RECIPES: Recipe[] = [
     },
     breadcrumbJsonLd: true,
     published: true
+  },
+  {
+    /* Rescate recetario 2026-12-01: /Blog/Detail/cafecito-de-olla (foto v4 sin hielo + temporada invierno) */
+    slug: 'cafecito-de-olla',
+    title: 'Cafecito de Olla',
+    titleAccent: '360 ml',
+    kicker: 'Invierno · 2024',
+    category: 'Bebidas de temporada',
+    collection: 'invierno-2024',
+    origin: 'invierno-2024',
+    summary: 'Agrega al recipiente de tu elección el piloncillo, enseguida del agua caliente, mezcla hasta diluir el endulzante y finaliza con el jarabe. Extrae el par de espressos, viértelos sobre la mixtura y decora con canela.',
+    image: `${ASSETS_BASE_URL}/images/recetas/invierno/cafecito-de-olla-2026-12-01-v4.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/invierno/cafecito-de-olla-2026-12-01-v4.webp`,
+    tone: 'gold',
+    time: '15 min',
+    yield: '360 ml',
+    ingredients: [
+      '60 ml de espresso con café Etrusca® Mezcla especial 1 (SAP: CPM-003, CPM-005, CPM-001)',
+      '15 ml de jarabe Torani® Canela (SAP: IJA-007)',
+      '300 ml de agua caliente',
+      '7 g de piloncillo'
+    ],
+    steps: [
+      {
+        title: 'Preparación',
+        text: 'Agrega al recipiente de tu elección el piloncillo, enseguida del agua caliente, mezcla hasta diluir el endulzante y finaliza con el jarabe. Extrae el par de espressos, viértelos sobre la mixtura y decora con canela.',
+        tone: 'green',
+        icon: ICO.base
+      }
+    ],
+    seo: {
+      title: 'Receta Cafecito de Olla 360 ml | Café Etrusca',
+      description: 'Agrega al recipiente de tu elección el piloncillo, enseguida del agua caliente, mezcla hasta diluir el endulzante y finaliza con el jarabe. Extrae el par de espressos, viértelos sobre la mixtura y decora con canela.',
+      keywords: 'cafecito de olla, receta, Café Etrusca'
+    },
+    breadcrumbJsonLd: true,
+    published: true
   }
+
 
 ];
 
