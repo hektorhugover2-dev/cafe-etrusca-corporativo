@@ -127,7 +127,7 @@ export class RecipeDetailPageComponent implements OnInit, OnDestroy {
       if (!path) return '';
       return path.startsWith('http') ? path : origin + path;
     };
-    const images = [recipe.banner, recipe.image].filter(Boolean).map((p) => abs(p as string));
+    const images = [...new Set([recipe.banner, recipe.image].filter(Boolean).map((p) => abs(p as string)))];
     const prep = (() => {
       const m = String(recipe.time || '').match(/(\d+)\s*min/i);
       return m ? 'PT' + m[1] + 'M' : 'PT5M';

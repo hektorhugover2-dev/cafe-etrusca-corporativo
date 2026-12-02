@@ -97,7 +97,7 @@ const BLOG_REDIRECTS: SeoRedirect[] = [
   { from: '/Blog/Detail/Cómo fijar los precios para tu cafetería', to: '/blog/cuanto-cobrar-por-un-cafe/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
   { from: '/Blog/Detail/Cómo elegir la ubicación perfecta para  tu cafetería', to: '/blog/como-abrir-una-cafeteria-en-mexico/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
   { from: '/Blog/Detail/Cómo elegir la ubicación perfecta para tu cafetería', to: '/blog/como-abrir-una-cafeteria-en-mexico/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
-  { from: '/blog/detail/soda-rosa-molecular-480ml', to: '/recetas/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
+  { from: '/blog/detail/soda-rosa-molecular-480ml', to: '/recetas/soda-rosa-molecular-480ml/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
   { from: '/blog/detail/red-velvet-cereza-latte', to: '/recetas/', source: 'rescate blog viejo (redirecciones-final-2026-10-20.csv, OK Héctor)' },
   { from: '/Blog/Detail/Qué-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios', to: '/blog/que-son-y-para-que-se-usan-las-gomas-en-productos-alimenticios/', source: 'rescate serie aditivos 2026-11-30' },
   { from: '/Blog/Detail/que-son-los-adictivos', to: '/blog/que-son-los-aditivos/', source: 'rescate serie aditivos 2026-11-30' },
@@ -170,7 +170,7 @@ const RECETARIO_REDIRECTS: SeoRedirect[] = [
   { from: '/Blog/Detail/gin-rosa-300ml', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
   { from: '/Blog/Detail/tie-kuan-gin', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
   { from: '/Blog/Detail/tlaxcalli', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
-  { from: '/Blog/Detail/soda-rosa-molecular-480ml', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
+  { from: '/Blog/Detail/soda-rosa-molecular-480ml', to: '/recetas/soda-rosa-molecular-480ml/', source: 'rescate recetario 2026-12-02' },
   { from: '/Blog/Detail/red-velvet-cereza-latte', to: '/recetas/', source: 'rescate recetario 2026-11-30' },
 ];
 

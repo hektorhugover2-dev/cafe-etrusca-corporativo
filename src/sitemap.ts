@@ -227,7 +227,9 @@ export async function buildSitemapXml(options: SitemapOptions = {}): Promise<str
   for (const recipe of publishedRecipes()) {
     const lastmod = recipe.slug === 'cafecito-de-olla'
       ? '2026-12-01'
-      : recipe.collection === 'recetario'
+      : recipe.slug === 'soda-rosa-molecular-480ml'
+        ? '2026-12-02'
+        : recipe.collection === 'recetario'
         ? RESCATE_LASTMOD
         : today;
     push(`/recetas/${recipe.slug}`, 'weekly', '0.75', lastmod);
