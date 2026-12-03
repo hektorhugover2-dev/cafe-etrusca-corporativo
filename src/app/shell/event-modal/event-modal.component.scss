@@ -1,0 +1,156 @@
+// Modal de evento en vivo (webinar Etrusclass). Prefijo: etrw-
+$etrw-cream: #fff5f0;
+$etrw-wine: #8a1048;
+$etrw-wine-dark: #6e0c3a;
+$etrw-body: #3a3a44;
+
+.etrw-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: Poppins, sans-serif;
+  box-sizing: border-box;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.etrw-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 16, 28, 0.62);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.etrw-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: min(520px, calc((100vh - 32px) * 0.78));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: $etrw-cream;
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(35, 40, 79, 0.35);
+  padding: 52px 12px 16px;
+  text-align: center;
+}
+
+.etrw-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(138, 16, 72, 0.08);
+  color: $etrw-wine;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(138, 16, 72, 0.16);
+    outline: 2px solid $etrw-wine;
+    outline-offset: 2px;
+  }
+}
+
+.etrw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.etrw-art {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.etrw-cta-wrap {
+  margin: 14px 0 10px;
+}
+
+.etrw-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $etrw-wine;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 13px 26px;
+  line-height: 1.2;
+
+  &:hover,
+  &:focus-visible {
+    background: $etrw-wine-dark;
+    color: #fff;
+    outline: 2px solid $etrw-wine;
+    outline-offset: 2px;
+  }
+}
+
+.etrw-dismiss {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  cursor: pointer;
+  color: $etrw-body;
+  font-size: 13px;
+  line-height: 1.4;
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: $etrw-wine;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 600px) {
+  .etrw-dialog {
+    padding: 50px 10px 14px;
+    border-radius: 18px;
+  }
+  .etrw-cta {
+    width: 100%;
+  }
+}

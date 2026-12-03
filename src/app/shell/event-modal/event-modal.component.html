@@ -1,0 +1,25 @@
+@if (open()) {
+  <div class="etrw-root">
+    <button type="button" class="etrw-overlay" tabindex="-1" aria-label="Cerrar aviso" (click)="close()"></button>
+    <div class="etrw-dialog" role="dialog" aria-modal="true" aria-labelledby="etrw-title" tabindex="-1">
+      <button #closeBtn type="button" class="etrw-close" aria-label="Cerrar" (click)="close()">&times;</button>
+      <h2 class="etrw-sr" id="etrw-title">{{ ev.title }}</h2>
+      <a class="etrw-art" [href]="ev.url" target="_blank" rel="noopener" (click)="close()">
+        <img
+          [src]="ev.image"
+          [alt]="ev.alt"
+          [width]="ev.imageWidth"
+          [height]="ev.imageHeight"
+          decoding="async"
+        />
+      </a>
+      <div class="etrw-cta-wrap">
+        <a class="etrw-cta" [href]="ev.url" target="_blank" rel="noopener" (click)="close()">{{ ev.ctaLabel }}</a>
+      </div>
+      <label class="etrw-dismiss" for="etrw-dismiss-cb">
+        <input type="checkbox" id="etrw-dismiss-cb" [checked]="dontShowAgain" (change)="onDismissChange($event)" />
+        <span>No volver a mostrar</span>
+      </label>
+    </div>
+  </div>
+}

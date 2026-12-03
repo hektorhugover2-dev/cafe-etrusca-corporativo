@@ -6,10 +6,11 @@ import { TrackingService } from './shared/kernel/services/tracking.service';
 import { PromoAvisoService } from './shared/kernel/services/promo-aviso.service';
 import { BuyModalComponent } from './domains/catalog/presentation/components/buy-modal/buy-modal.component';
 import { BuyModalService } from './domains/catalog/presentation/components/buy-modal/buy-modal.service';
+import { EventModalComponent } from './shell/event-modal/event-modal.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, BuyModalComponent],
+  imports: [RouterOutlet, BuyModalComponent, EventModalComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
