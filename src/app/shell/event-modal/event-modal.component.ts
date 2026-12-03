@@ -15,7 +15,7 @@ import { assetUrl } from '../../shared/kernel/config/assets-url';
  */
 export const EVENT_MODAL = {
   /** Inclusive: se muestra durante todo este día (hora CDMX). */
-  lastDay: '2026-12-03',
+  lastDay: '2026-12-02',
   localStorageKey: 'etrusca_webinar_2026-12-03_dismissed',
   sessionStorageKey: 'etrusca_webinar_2026-12-03_shown',
   image: assetUrl('images/eventos/webinar-etrusclass-mas-alla-del-cafe-matcha-chai-julio-aguilar-3-diciembre-2026.webp'),
@@ -127,8 +127,8 @@ export class EventModalComponent implements OnInit, OnDestroy {
       }).format(new Date());
       return ymd > this.ev.lastDay;
     } catch {
-      // 2026-12-03 23:59:59.999 CDMX (UTC-6)
-      return Date.now() > Date.parse('2026-12-04T05:59:59.999Z');
+      // 2026-12-02 23:59:59.999 CDMX (UTC-6)
+      return Date.now() > Date.parse('2026-12-03T05:59:59.999Z');
     }
   }
 
