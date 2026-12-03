@@ -21,7 +21,20 @@ export type BlogBlock =
   /** Llamada a la acción con botón (componente reutilizable app-blog-link-cta). */
   | { t: 'linkCta'; text: string; label: string; path: string }
   /** Bloque destacado con varios botones (internos o externos en pestaña nueva) y nota opcional en HTML. */
-  | { t: 'ctaGroup'; text: string; buttons: Array<{ label: string; href: string; external?: boolean }>; note?: string; highlight?: boolean };
+  | { t: 'ctaGroup'; text: string; buttons: Array<{ label: string; href: string; external?: boolean }>; note?: string; highlight?: boolean }
+  /** Tarjetas de producto con foto (opcional), SKU, ficha opcional, «Comprar» (modal del sitio) y «Calcula tu precio». Sin precios. */
+  | { t: 'products'; items: BlogProduct[] };
+
+/** Producto de una guía: `name` = nombre de la API (clave del modal «Comprar»); sin precio, promo ni stock. */
+export interface BlogProduct {
+  sku: string;
+  name: string;
+  presentation: string;
+  /** /Producto/Detalle/<SKU>/<SLUG>/ (sólo si la ficha responde 200 y está en el sitemap). */
+  sheetPath?: string;
+  /** Foto oficial (path relativo a assets). Sin foto oficial: no poner nada (nunca la de otro SKU). */
+  img?: { src: string; alt: string; width: number; height: number };
+}
 
 export interface BlogSection {
   h2: string;
@@ -54,6 +67,8 @@ export interface BlogArticle {
   cta: { text: string; links: Array<{ label: string; path: string }>; todo?: string };
   /** Fecha real de publicación (artículos rescatados del blog anterior). */
   datePublished?: string;
+  /** Fecha de última modificación (si no se pone, el componente usa la de los rescatados o el placeholder). */
+  dateModified?: string;
   /** Avisos generales visibles al inicio (pendientes de Héctor). */
   notes?: string[];
   /** Invitación general a /recetas/ antes de las FAQ (guías de recetas o bebidas preparadas). */
@@ -1717,6 +1732,109 @@ const NAVIDAD: BlogArticle = {
 };
 
 
+/* ============================== GUÍA MATCHA AZUL (brief 2 dic 2026) ============================== */
+
+/** Ficha /Producto/Detalle/<SKU>/<SLUG>/ (mismo slug que product-sheets.data.ts). */
+const FICHA = (sku: string, slug: string) => `/Producto/Detalle/${sku}/${slug}/`;
+const MA_IMG = (f: string) => IMG(`blog/matcha-azul-para-cafeteria/${f}`);
+const MA_CHILLOUT = '/insumos-para-cafeterias/bases-en-polvo/chillout/';
+const MA_BASES = '/insumos-para-cafeterias/bases-en-polvo/';
+const MA_ING = 'azúcares añadidos (azúcar de caña), maltodextrina, saborizante artificial, flor de guisante de mariposa (Clitoria ternatea) y extracto de té negro';
+
+/** Las 4 recetas oficiales con IBP-184 (recetas.data.ts); dosis en g y ml tal cual el sitio. */
+const MATCHA_AZUL_RECETAS: Array<{ slug: string; name: string; vaso: string; detalle: string; img: string }> = [
+  { slug: 'matcha-azul-frappe-480ml', name: 'Matcha azul frappé', vaso: '480 ml',
+    detalle: '40 g de ChillOut Mix matcha azul, 30 g de ChillOut Jam mango, 20 ml de crema base vegetal, 150 ml de leche y un vaso de 480 ml lleno de hielo.',
+    img: IMG('recetas/otono/matcha-azul-frappe-480ml.webp') },
+  { slug: 'matcha-azul-frio-480ml', name: 'Matcha azul frío', vaso: '480 ml',
+    detalle: '50 g de ChillOut Mix matcha azul, 150 ml de leche, un vaso de 480 ml lleno de hielo y crema batida para decorar las paredes del vaso.',
+    img: IMG('recetas/otono/matcha-azul-frio-480ml.webp') },
+  { slug: 'matcha-azul-floral-360ml', name: 'Matcha azul floral', vaso: '360 ml, latte caliente',
+    detalle: '30 g de ChillOut Mix matcha azul, 15 ml de jarabe Torani rosas y 250 ml de leche espumada.',
+    img: IMG('recetas/otono/matcha-azul-floral-360ml.webp') },
+  { slug: 'matcha-colada', name: 'Matcha colada', vaso: '480 ml',
+    detalle: '25 g de ChillOut Mix matcha azul, 20 ml de jarabe Torani clásico piña, 40 g de cold foam elaborado con ChillOut Mix sabor coco, 130 ml de leche y un vaso de 480 ml con hielos.',
+    img: IMG('recetas/verano/matcha-colada.webp') }
+];
+
+const MATCHA_AZUL: BlogArticle = {
+  slug: 'matcha-azul-para-cafeteria',
+  title: 'Matcha azul ChillOut: qué es y recetas para cafetería',
+  description:
+    'Qué es el matcha azul, en qué se diferencia del matcha verde y recetas en gramos con ChillOut Mix. Presentaciones de 700 g, 800 g y 2 kg para tu cafetería.',
+  h1: 'Matcha azul para cafetería: qué es, en qué se diferencia del matcha verde y recetas',
+  kicker: 'Insumos',
+  intro:
+    'El matcha azul, también llamado blue matcha, no es té matcha verde. En ChillOut Mix el color lo aporta la flor de guisante de mariposa (Clitoria ternatea), dentro de una premezcla en polvo para preparar bebidas sabor matcha azul. En Café Etrusca está en bote de 700 g, 800 g y 2 kg, y en bolsa de 2 kg. No sustituye al matcha verde en sabor ni en preparación.',
+  hero: { src: IMG('recetas/otono/matcha-azul-frio-480ml.webp'), alt: 'Frappé de ChillOut Mix matcha azul en vaso de 480 ml, receta Café Etrusca', width: 1066, height: 1600 },
+  datePublished: '2026-12-03T10:00:00-06:00',
+  dateModified: '2026-12-03T10:00:00-06:00',
+  sections: [
+    { h2: 'Qué es el matcha azul (blue matcha)', blocks: [
+      { t: 'p', html: 'Es el nombre que se da a polvos y bebidas de color azul cuyo pigmento sale de la flor de guisante de mariposa (<em>Clitoria ternatea</em>), no de la planta del té. ChillOut Mix sabor matcha azul es una premezcla en polvo para preparar esa bebida, no un matcha verde.' },
+      { t: 'p', html: `ChillOut Mix no es esa flor sola. La ficha del producto declara: «Azúcares añadidos (azúcar de caña), maltodextrina, saborizante artificial, flor de guisante de mariposa (Clitoria ternatea) y extracto de té negro.» Es la misma fórmula en las cuatro presentaciones.` },
+      { t: 'p', html: 'En el empaque, el bote de 800 g dice «Polvo para preparar bebidas sabor matcha azul» y el de 2 kg dice «Premezcla para preparar bebidas sabor matcha azul». Ambos llevan los sellos de Exceso de calorías y Exceso de azúcares.' }
+    ] },
+    { h2: 'En qué se diferencia del matcha verde', blocks: [
+      { t: 'p', html: 'El matcha verde se elabora con hojas de té. El matcha azul de ChillOut Mix toma el color de la flor de guisante de mariposa, dentro de una premezcla con azúcar y otros ingredientes. Esta tabla compara solo lo que dicen las fichas de producto:' },
+      { t: 'table', caption: 'ChillOut Mix matcha azul frente a ChillOut Mix té matcha (datos de ficha)', head: ['', 'ChillOut Mix sabor matcha azul', 'ChillOut Mix sabor té matcha'], rows: [
+        ['Qué declara la ficha', 'Flor de guisante de mariposa (Clitoria ternatea), saborizante artificial y extracto de té negro, más azúcar de caña y maltodextrina', 'Matcha (5.5%), lácteos, azúcar de caña, maltodextrina y otros'],
+        ['Alérgenos', 'No declara', 'Lácteos'],
+        ['Vegetariano / vegano', 'Sí / Sí', 'Sí / No'],
+        ['Rol en la carta', 'Bebida de color azul con sabor «matcha azul»; no es el matcha verde de siempre', 'Bebida de matcha verde a partir de una base con 5.5% de matcha']
+      ] },
+      { t: 'p', html: 'No son sustitutos. Si un cliente pide un matcha latte, el azul no le va a saber a verde. En la carta, nómbralos aparte. Las dosis tampoco se intercambian: las recetas oficiales del azul usan de 25 a 50 g de premezcla por vaso, así que no uses las dosis de un matcha ceremonial.' }
+    ] },
+    { h2: 'ChillOut Mix sabor matcha azul: presentaciones', blocks: [
+      { t: 'p', html: 'El matcha azul ChillOut se vende en cuatro presentaciones: bote de 700 g, bote de 800 g, bote de 2 kg y bolsa de 2 kg. Las cuatro llevan la misma fórmula. Cada tarjeta tiene su botón para comprar y su enlace a la calculadora de precios.' },
+      { t: 'products', items: [
+        { sku: 'IBP-184', name: 'CHILLOUT MIX BASE EN POLVO SABOR MATCHA AZUL BOTE 800g', presentation: 'Bote 800 g',
+          sheetPath: FICHA('IBP-184', 'CHILLOUT-MIX-BASE-EN-POLVO-SABOR-MATCHA-AZUL-BOTE-800g'),
+          img: { src: MA_IMG('ibp-184-bote-800g.webp'), alt: 'Bote de 800 g de ChillOut Mix sabor matcha azul, vista de frente', width: 800, height: 800 } },
+        { sku: 'IBP-224', name: 'CHILLOUT MIX BASE EN POLVO SABOR MATCHA AZUL BOTE 2kg', presentation: 'Bote 2 kg',
+          sheetPath: FICHA('IBP-224', 'CHILLOUT-MIX-BASE-EN-POLVO-SABOR-MATCHA-AZUL-BOTE-2kg'),
+          img: { src: MA_IMG('ibp-224-bote-2kg.webp'), alt: 'Bote de 2 kg de ChillOut Mix sabor matcha azul, vista de frente', width: 800, height: 800 } },
+        { sku: 'IBP-263', name: 'CHILLOUT MIX BASE EN POLVO SABOR MATCHA AZUL BOLSA 2kg', presentation: 'Bolsa 2 kg',
+          sheetPath: FICHA('IBP-263', 'CHILLOUT-MIX-BASE-EN-POLVO-SABOR-MATCHA-AZUL-BOLSA-2kg') },
+        { sku: 'IBP-264', name: 'CHILLOUT MIX BASE EN POLVO SABOR MATCHA AZUL BOTE 700g', presentation: 'Bote 700 g',
+          sheetPath: FICHA('IBP-264', 'CHILLOUT-MIX-BASE-EN-POLVO-SABOR-MATCHA-AZUL-BOTE-700g') }
+      ] },
+      { t: 'p', html: `Conoce toda la línea en la página de ${A(MA_CHILLOUT, 'ChillOut')} y en ${A(MA_BASES, 'bases en polvo')}.` }
+    ] },
+    { h2: 'Recetas oficiales de matcha azul ChillOut en gramos', blocks: [
+      { t: 'p', html: 'Estas son las cuatro recetas con ChillOut Mix matcha azul que ya están publicadas en Café Etrusca. Todas van en gramos y mililitros, no en cucharadas: la dosis de premezcla va de 25 a 50 g por vaso. Cada receta completa trae sus pasos y su foto.' },
+      { t: 'ul', items: MATCHA_AZUL_RECETAS.map((r) => `<strong>${A(`/recetas/${r.slug}/`, r.name)}</strong> (${r.vaso}): ${r.detalle}`) },
+      { t: 'p', html: `Para saber cuántos vasos salen de cada presentación y cuánto cuesta cada uno, ${CALC_A('usa la calculadora de precios')} con los gramos de la receta que elijas.` }
+    ] },
+    { h2: 'Cómo pedirlo y mostrarlo en la carta', blocks: [
+      { t: 'p', html: 'Ponlo en la carta como una bebida distinta del matcha verde, con su propio nombre, por ejemplo «matcha azul» o «blue matcha latte». Así el cliente no espera el sabor del verde.' },
+      { t: 'p', html: `Un vaso transparente y una buena foto ayudan a que la bebida se vea bien en la barra y en redes. Es un consejo de barra, no una característica del producto. Para más ideas de bebidas frías, lee la guía de ${A('/blog/frappe-para-cafeteria/', 'frappé para cafetería')}.` },
+      { t: 'linkCta', text: 'Calcula el precio de tu bebida de matcha azul con los gramos de la receta oficial.', label: 'Calcula tu precio', path: CALC },
+      { t: 'ctaGroup', text: 'Para mayoreo y para armar tu menú de matcha azul, habla con un asesor de Etrusca Comercial.', buttons: [
+        { label: 'Escríbenos por WhatsApp', href: ASESORES_WHATSAPP, external: true },
+        { label: 'Ir a contacto', href: '/contacto/#contacto-form' }
+      ], note: `También puedes conocer Etrusca Comercial en ${EXT(ETRUSCA_BIZ, 'etrusca.biz')}.`, highlight: true }
+    ] }
+  ],
+  recipesCta: { text: 'Mira las cuatro recetas oficiales de matcha azul, con sus pasos y fotos.', label: 'Ver todas las recetas', path: '/recetas/',
+    cards: MATCHA_AZUL_RECETAS.map((r) => ({ name: r.name, path: `/recetas/${r.slug}/`, img: r.img })) },
+  faq: [
+    { q: '¿Qué es el matcha azul?', a: 'Es el nombre que se da a polvos y bebidas de color azul cuyo pigmento sale de la flor de guisante de mariposa (Clitoria ternatea), no de la planta del té. ChillOut Mix sabor matcha azul es una premezcla en polvo para preparar esa bebida, no un matcha verde.' },
+    { q: '¿El matcha azul es lo mismo que el matcha verde?', a: 'No. El matcha verde se elabora con hojas de té; el azul de ChillOut Mix toma el color de la flor de guisante de mariposa, dentro de una premezcla con azúcar y otros ingredientes. No se sustituyen en la carta ni en la receta.' },
+    { q: '¿ChillOut Mix matcha azul es solo flor de mariposa?', a: 'No. La ficha del producto declara azúcar de caña, maltodextrina, saborizante artificial, flor de guisante de mariposa y extracto de té negro, con la misma fórmula en las cuatro presentaciones.' },
+    { q: '¿Cuánto ChillOut Mix matcha azul lleva una bebida?', a: 'Depende de la receta oficial: 40 g en el frappé de 480 ml, 50 g en el matcha azul frío de 480 ml, 30 g en el latte floral de 360 ml y 25 g en la matcha colada de 480 ml. Las cantidades están en gramos, no en cucharadas.' },
+    { q: '¿En qué presentaciones está el ChillOut Mix sabor matcha azul?', a: 'En bote de 700 g, bote de 800 g, bote de 2 kg y bolsa de 2 kg.' },
+    { q: '¿Cómo lo pongo en la carta?', a: 'Como una bebida distinta del matcha verde, con su propio nombre (por ejemplo, «matcha azul» o «blue matcha latte»). Así el cliente no espera el sabor del verde.' },
+    { q: '¿Dónde veo el precio y las recetas?', a: 'Calcula el precio de venta en la calculadora de precios y sigue las recetas oficiales de matcha azul frappé, matcha azul frío, matcha azul floral y matcha colada, todas en gramos y mililitros.' },
+    { q: '¿Dónde lo compro?', a: 'En sucursales Café Etrusca, en la tienda en línea y con un asesor para negocios en etrusca.biz o en la página de contacto.' }
+  ],
+  cta: { text: '¿Quieres matcha azul ChillOut en tu cafetería? Calcula tu precio de venta o sigue las recetas oficiales en gramos.', links: [
+    { label: 'Calculadora de precios', path: CALC },
+    { label: 'Recetas', path: '/recetas/' },
+    { label: 'ChillOut', path: MA_CHILLOUT }
+  ] }
+};
+
 /* ============================== SERIE ADITIVOS (rescate 30 nov 2026) ============================== */
 
 const ADITIVOS_1: BlogArticle = {
@@ -2097,7 +2215,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   PUMPS, COBRAR, VENDER, FILTRADO,
   BUBBLE, SIFON, PUMPKIN, TISANAS, ABRIR,
   MOLINOS,
-  PROVEEDORES, NAVIDAD,
+  PROVEEDORES, NAVIDAD, MATCHA_AZUL,
   ADITIVOS_1, ADITIVOS_2, ADITIVOS_3, ADITIVOS_4, ADITIVOS_5, ADITIVOS_6, ADITIVOS_7, ADITIVOS_8, ADITIVOS_9
 ];
 

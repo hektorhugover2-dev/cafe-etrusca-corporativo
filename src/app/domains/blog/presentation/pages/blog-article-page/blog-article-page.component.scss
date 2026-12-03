@@ -96,6 +96,40 @@
 .blog-notes { max-width: 780px; margin: 0 auto 3rem; }
 .blog-hero-media .blog-todo { margin-top: 0.8rem; }
 
+/* Tarjetas de producto de la guía (bloque 'products'): foto oficial o bloque neutro, SKU, ficha, Comprar y Calcula tu precio. */
+.blog-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin: 0 0 1.8rem; }
+.blog-product {
+  display: flex; flex-direction: column;
+  border: 1px solid #e3e6f0; border-radius: 24px; background: #fff; overflow: hidden;
+}
+.blog-product-media {
+  position: relative; aspect-ratio: 1; display: grid; place-items: center;
+  background: #f3f5fb;
+  img { width: 78%; height: 78%; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 14px 18px rgba(7, 12, 59, 0.12)); }
+}
+.blog-product-nophoto {
+  font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(25, 41, 102, 0.28); text-align: center; padding: 0 1rem;
+}
+.blog-product-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.3rem 1.4rem 1.5rem; flex: 1; }
+.blog-section .blog-product-body {
+  p { margin: 0; line-height: 1.5; }
+  h3 { margin: 0.1rem 0 0.1rem; font-size: 1.35rem; font-weight: 800; color: #070c3b; line-height: 1.2; }
+}
+.blog-section .blog-product-line { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #192966; }
+.blog-section .blog-product-sku { font-size: 0.9rem; color: #5b6270; }
+.blog-product-sheet { font-size: 0.92rem; margin: 0.3rem 0 0.4rem; align-self: flex-start; }
+.blog-product-actions {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.9rem;
+  .blog-btn { border: 2px solid var(--etrusca-navy-900, #283039); padding: 0.65rem 1.2rem; font: 600 0.95rem/1.2 'Poppins', 'Poppins Fallback', sans-serif; cursor: pointer; text-align: center; }
+  .blog-btn--ghost { background: #fff; color: var(--etrusca-navy-900, #283039); }
+  .blog-btn:focus-visible { outline: 3px solid #8fa2ff; outline-offset: 3px; }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 640px) {
+  .blog-products { grid-template-columns: 1fr; }
+}
+
 .blog-table-wrap { overflow-x: auto; margin: 0 0 1.6rem; }
 table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
 caption { text-align: left; font-weight: 600; margin-bottom: 0.6rem; }

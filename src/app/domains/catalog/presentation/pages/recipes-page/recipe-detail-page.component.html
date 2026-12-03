@@ -116,6 +116,9 @@
           Comprar en Ecommerce
         </a>
       </div>
+      @if (hasMatchaAzulGuide(recipe)) {
+        <p class="co-guide"><a [routerLink]="matchaAzulGuidePath">Más sobre el matcha azul ChillOut <span aria-hidden="true">›</span></a></p>
+      }
     </div>
   </section>
 

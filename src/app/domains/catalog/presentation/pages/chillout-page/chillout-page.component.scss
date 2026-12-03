@@ -476,6 +476,12 @@
   a { font-weight: 800; color: var(--tor-navy-2); text-decoration: none; }
   a:hover { text-decoration: underline; }
 }
+/* Enlace discreto a la guía del matcha azul (debajo de «Ver todos los sabores»). */
+.tor-more.chl-guide-link {
+  margin-top: 0.7rem;
+  a { font-weight: 600; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(25, 41, 102, 0.35); }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+}
 
 /* ---------- Taller ---------- */
 .tor-course {

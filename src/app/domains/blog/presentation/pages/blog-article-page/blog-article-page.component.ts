@@ -2,8 +2,11 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SeoService } from '../../../../../shared/kernel/services/seo.service';
 import { absoluteAssetUrl, assetUrl } from '../../../../../shared/kernel/config/assets-url';
+import { accentCatalogName } from '../../../../../shared/ui/catalog-name.pipe';
+import { BuyModalService } from '../../../../catalog/presentation/components/buy-modal/buy-modal.service';
+import { STORE_BASE } from '../../../../catalog/presentation/services/store-links';
 import { BlogLinkCtaComponent } from '../../components/blog-link-cta/blog-link-cta.component';
-import { BLOG_BY_SLUG, BLOG_DATE_PUBLISHED, BlogArticle, PODCAST_URL, WEBINAR_URL } from './blog-articles.data';
+import { BLOG_BY_SLUG, BLOG_DATE_PUBLISHED, BlogArticle, BlogProduct, PODCAST_URL, WEBINAR_URL } from './blog-articles.data';
 
 /**
  * Guías /blog/<slug>/ (briefs SEO 20 oct 2026). Sin índice /blog/ y fuera de menú, home y footer.
@@ -43,6 +46,7 @@ export class BlogArticlePageComponent {
 
   readonly podcastUrl = PODCAST_URL;
   private seo = inject(SeoService);
+  private buyModal = inject(BuyModalService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
@@ -59,6 +63,25 @@ export class BlogArticlePageComponent {
       }
       this.applySeo(this.article);
     });
+  }
+
+  /** Bloque 'products' (tarjetas de producto): nombre de catálogo con acentos solo para mostrar. */
+  productName(p: BlogProduct): string { return accentCatalogName(p.name); }
+  /** "Calcula tu precio" → calculadora con el SKU preseleccionado (mismo patrón que la página ChillOut). */
+  calcHref(p: BlogProduct): string { return `/calculadora-de-precios/?producto=${encodeURIComponent(p.sku)}`; }
+  /** "Comprar" → el mismo modal de compra del sitio, con el SKU (igual que las fichas /Producto/Detalle/). */
+  buy(p: BlogProduct, ev: Event): void {
+    this.buyModal.open(
+      {
+        title: this.productName(p),
+        brand: 'ChillOut',
+        sku: p.sku,
+        lookup: { query: p.name.split(/\s+/).filter(Boolean).slice(0, 3).join(' '), code: p.sku },
+        fallbackUrl: STORE_BASE,
+        fallbackLabel: 'el inicio de la tienda'
+      },
+      ev
+    );
   }
 
   /** Enlaces internos dentro del HTML de los párrafos: navegación con el router. */
@@ -80,7 +103,8 @@ export class BlogArticlePageComponent {
     this.seo.set({
       title: a.title,
       description: a.description,
-      image: a.hero.src,
+      // og:image / twitter:image absolutos (antes iba el path relativo images/..., que daba 404 al compartir).
+      image: absoluteAssetUrl(a.hero.src),
       ogType: 'article',
       path,
       jsonLd: ({ origin, url }) => this.jsonLd(a, origin, url)
@@ -106,7 +130,7 @@ export class BlogArticlePageComponent {
         url,
         image: [absoluteAssetUrl(a.hero.src)],
         datePublished: a.datePublished || BLOG_DATE_PUBLISHED,
-        dateModified: a.datePublished ? '2026-11-30T16:00:00-06:00' : BLOG_DATE_PUBLISHED,
+        dateModified: a.dateModified || (a.datePublished ? '2026-11-30T16:00:00-06:00' : BLOG_DATE_PUBLISHED),
         author: org,
         publisher: org
       },

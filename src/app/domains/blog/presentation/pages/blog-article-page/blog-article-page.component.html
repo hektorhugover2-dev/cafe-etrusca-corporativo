@@ -75,6 +75,32 @@
                   @if ($any(b).note) { <p class="blog-cta-group-note" [innerHTML]="$any(b).note"></p> }
                 </aside>
               }
+              @case ('products') {
+                <div class="blog-products">
+                  @for (p of $any(b).items; track p.sku) {
+                    <article class="blog-product" [attr.data-sku]="p.sku">
+                      <div class="blog-product-media">
+                        @if (p.img) {
+                          <img [src]="img(p.img.src)" [alt]="p.img.alt" [attr.width]="p.img.width" [attr.height]="p.img.height" loading="lazy" decoding="async" />
+                        } @else {
+                          <!-- Sin foto oficial todavía: bloque neutro con la marca; nunca la foto de otro SKU. -->
+                          <span class="blog-product-nophoto" aria-hidden="true">ChillOut Mix</span>
+                        }
+                      </div>
+                      <div class="blog-product-body">
+                        <p class="blog-product-line">ChillOut Mix · sabor matcha azul</p>
+                        <h3>{{ p.presentation }}</h3>
+                        <p class="blog-product-sku">SKU {{ p.sku }}</p>
+                        @if (p.sheetPath) { <a class="blog-product-sheet" [href]="p.sheetPath">Ver ficha del producto ›</a> }
+                        <div class="blog-product-actions">
+                          <button type="button" class="blog-btn" aria-haspopup="dialog" (click)="buy(p, $event)">Comprar<span class="visually-hidden"> {{ productName(p) }}</span></button>
+                          <a class="blog-btn blog-btn--ghost" [href]="calcHref(p)">Calcula tu precio<span class="visually-hidden"> con {{ productName(p) }}</span></a>
+                        </div>
+                      </div>
+                    </article>
+                  }
+                </div>
+              }
               @case ('table') {
                 <div class="blog-table-wrap">
                   <table>

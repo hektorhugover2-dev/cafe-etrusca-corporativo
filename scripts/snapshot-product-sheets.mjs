@@ -188,6 +188,8 @@ const rows = (await res.json())?.data;
 if (!Array.isArray(rows) || rows.length < 100) throw new Error('lista_precio sin datos');
 
 const official = await brandPhotos();
+/** SKU que sí llevan ficha aunque aún no tengan foto (API sin image_thumbnail y sin foto oficial de marca): ficha sin foto, nunca con la de otro SKU. */
+const NO_PHOTO_OK = new Set(['IBP-263', 'IBP-264']);
 const failed = [];
 const candidates = [];
 const seen = new Set();
@@ -201,21 +203,21 @@ for (const r of rows) {
   if (!name) { failed.push({ codigo: code, nombre: '', motivo: 'sin nombre en la API' }); continue; }
   const thumb = clean(r.image_thumbnail);
   const img = thumb ? (thumb.startsWith('/') ? thumb : '/' + thumb) : official[code] || null;
-  if (!img) { failed.push({ codigo: code, nombre: name, motivo: 'sin foto (la API no trae image_thumbnail y el sitio no tiene foto oficial de la marca)' }); continue; }
+  if (!img && !NO_PHOTO_OK.has(code)) { failed.push({ codigo: code, nombre: name, motivo: 'sin foto (la API no trae image_thumbnail y el sitio no tiene foto oficial de la marca)' }); continue; }
   const slug = storeSlug(name);
   if (!slug) { failed.push({ codigo: code, nombre: name, motivo: 'nombre sin caracteres válidos para la URL' }); continue; }
   const prefix = code.split('-')[0];
   const cat = CAT[prefix];
   if (!cat) { failed.push({ codigo: code, nombre: name, motivo: `sin categoría conocida para el prefijo ${prefix}` }); continue; }
-  candidates.push({ r, code, name, linea, img, slug, prefix, cat, photo: thumb ? 'api' : 'marca' });
+  candidates.push({ r, code, name, linea, img, slug, prefix, cat, photo: thumb ? 'api' : img ? 'marca' : 'sin foto' });
 }
 
-const sizes = await pool(candidates, 12, (c) => probe(c.img.startsWith('/') ? IMG_ORIGIN + c.img : c.img));
+const sizes = await pool(candidates, 12, (c) => (c.img ? probe(c.img.startsWith('/') ? IMG_ORIGIN + c.img : c.img) : { w: 0, h: 0 }));
 const sheets = [];
 candidates.forEach((c, i) => {
   const s = sizes[i];
-  if (!s || s.error) { failed.push({ codigo: c.code, nombre: c.name, motivo: `la foto no responde (${s?.error || 'error'}): ${c.img}` }); return; }
-  const sheet = { c: c.code, s: c.slug, n: c.name, b: c.linea || '', cl: c.cat[0], cp: c.cat[1], img: c.img, w: s.w, h: s.h };
+  if (c.img && (!s || s.error)) { failed.push({ codigo: c.code, nombre: c.name, motivo: `la foto no responde (${s?.error || 'error'}): ${c.img}` }); return; }
+  const sheet = { c: c.code, s: c.slug, n: c.name, b: c.linea || '', cl: c.cat[0], cp: c.cat[1], ...(c.img ? { img: c.img, w: s.w, h: s.h } : {}) };
   const bp = c.linea ? brandPage(c.linea, c.prefix) : null;
   if (bp) sheet.bp = bp;
   const g = gtin(c.r.CodeBears);

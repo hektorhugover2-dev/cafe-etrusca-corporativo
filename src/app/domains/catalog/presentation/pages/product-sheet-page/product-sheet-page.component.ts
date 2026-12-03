@@ -70,7 +70,8 @@ export class ProductSheetPageComponent {
   private setSeo(p: ProductSheet): void {
     const path = productSheetPath(p);
     const url = siteUrl(path);
-    const image = siteAssetUrl(p.img);
+    // Sin foto (IBP-263 / IBP-264 hasta que haya una oficial): sin image en el Product ni og:image propia (queda la de marca).
+    const image = p.img ? siteAssetUrl(p.img) : undefined;
     const by = this.brand ? ` de ${this.brand}` : '';
     const description =
       `${this.name}${by}. SKU ${p.c}, categoría ${p.cl.toLocaleLowerCase('es-MX')}. ` +
@@ -82,7 +83,7 @@ export class ProductSheetPageComponent {
       name: this.name,
       sku: p.c,
       url,
-      image: [image],
+      ...(image ? { image: [image] } : {}),
       category: p.cl,
       description
     };
@@ -92,10 +93,7 @@ export class ProductSheetPageComponent {
       title: `${this.name} | Café Etrusca`,
       description,
       path,
-      image,
-      imageAlt: this.name,
-      imageWidth: p.w,
-      imageHeight: p.h,
+      ...(image ? { image, imageAlt: this.name, imageWidth: p.w, imageHeight: p.h } : {}),
       robots: 'index,follow',
       jsonLd: [
         product,

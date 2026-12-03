@@ -14,10 +14,13 @@ export interface ProductSheet {
   /** Categoría del sitio (por prefijo del código) y su página. */
   cl: string;
   cp: string;
-  /** Foto: /img/thumbnail/<CÓDIGO>.webp (API) o la foto oficial de la marca del sitio; medidas reales. */
-  img: string;
-  w: number;
-  h: number;
+  /**
+   * Foto: /img/thumbnail/<CÓDIGO>.webp (API) o la foto oficial de la marca del sitio; medidas reales.
+   * Opcionales sólo para los SKU de scripts/snapshot-product-sheets.mjs → NO_PHOTO_OK (ficha sin foto hasta que haya una oficial).
+   */
+  img?: string;
+  w?: number;
+  h?: number;
   /** Landing de la marca en el sitio (si existe). */
   bp?: string;
   /** GTIN (CodeBears de la API con dígito verificador válido). */

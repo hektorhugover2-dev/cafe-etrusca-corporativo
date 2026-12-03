@@ -382,6 +382,14 @@
   margin-top: 0.5rem;
 }
 
+/* Enlace discreto de regreso a la guía del matcha azul (solo recetas con ChillOut Mix matcha azul). */
+.co-guide {
+  margin: 1.1rem 0 0;
+  font-size: 0.95rem;
+  a { color: #192966; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b9bfd3; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+}
+
 .btn-yellow,
 .btn-outline {
   display: inline-flex;

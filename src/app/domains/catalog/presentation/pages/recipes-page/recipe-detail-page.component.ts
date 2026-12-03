@@ -15,6 +15,11 @@ import { ASSETS_BASE_URL, absoluteAssetUrl } from '../../../../../shared/kernel/
   styleUrl: './recipe-detail-page.component.scss'
 })
 export class RecipeDetailPageComponent implements OnInit, OnDestroy {
+  /** Recetas con ChillOut Mix matcha azul (IBP-184): enlazan de regreso a la guía /blog/matcha-azul-para-cafeteria/. */
+  private static readonly MATCHA_AZUL_GUIDE_RECIPES = new Set(['matcha-azul-frappe-480ml', 'matcha-azul-frio-480ml', 'matcha-azul-floral-360ml', 'matcha-colada']);
+  readonly matchaAzulGuidePath = '/blog/matcha-azul-para-cafeteria';
+  hasMatchaAzulGuide(recipe: Recipe): boolean { return RecipeDetailPageComponent.MATCHA_AZUL_GUIDE_RECIPES.has(recipe.slug); }
+
   /** Base de imágenes/videos (CDN R2 o /assets local). Ver assets-url.ts */
   protected readonly assetsBase = ASSETS_BASE_URL;
   private seo = inject(SeoService);

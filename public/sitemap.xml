@@ -1705,6 +1705,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cafeetrusca.com/blog/matcha-azul-para-cafeteria/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cafeetrusca.com/blog/que-son-los-aditivos/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -5523,6 +5529,18 @@
   <url>
     <loc>https://cafeetrusca.com/Producto/Detalle/IBP-262/COOL-CAPP-BASE-EN-POLVO-SABOR-MOKA-BOLSA-1-36kg/</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cafeetrusca.com/Producto/Detalle/IBP-263/CHILLOUT-MIX-BASE-EN-POLVO-SABOR-MATCHA-AZUL-BOLSA-2kg/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cafeetrusca.com/Producto/Detalle/IBP-264/CHILLOUT-MIX-BASE-EN-POLVO-SABOR-MATCHA-AZUL-BOTE-700g/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

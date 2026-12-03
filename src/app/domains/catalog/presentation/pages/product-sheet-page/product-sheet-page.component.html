@@ -11,8 +11,13 @@
     <section class="ps-hero">
       <div class="ps-media">
         <span class="ps-media__halo" aria-hidden="true"></span>
-        <img class="ps-media__img" [src]="p.img" [attr.width]="p.w" [attr.height]="p.h" [alt]="name"
-             [style.max-width.px]="p.w" [style.max-height.px]="p.h" fetchpriority="high" decoding="async" />
+        @if (p.img) {
+          <img class="ps-media__img" [src]="p.img" [attr.width]="p.w" [attr.height]="p.h" [alt]="name"
+               [style.max-width.px]="p.w" [style.max-height.px]="p.h" fetchpriority="high" decoding="async" />
+        } @else {
+          <!-- Sin foto oficial todavía: bloque neutro con la marca; nunca la foto de otro SKU. -->
+          <span class="ps-media__brand" aria-hidden="true">{{ brand }}</span>
+        }
       </div>
 
       <div class="ps-info">
