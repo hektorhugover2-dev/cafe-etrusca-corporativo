@@ -550,7 +550,7 @@ const CHAI: BlogArticle = {
   kicker: 'Insumos',
   intro:
     'David Rio nombra cada chai con un animal: Tigre es el chai tradicional, Elefante es vainilla, Tortuga es té verde, Flamingo es vainilla sin azúcar y Orca es tradicional sin azúcar. Todos son bases en polvo para chai latte caliente o frío; en Café Etrusca hay bote chico y grande.',
-  hero: { src: IMG('recetas/chillout/chai-caramel.webp'), alt: 'Chai latte con caramelo en taza de vidrio', width: 1066, height: 1600,
+  hero: { src: IMG('recetas/chillout/chai-caramel.webp?v=1.1'), alt: 'Chai latte con caramelo en taza de vidrio', width: 1066, height: 1600,
     provisional: 'PLACEHOLDER: no hay foto de los botes David Rio en el sitio. El brief pide los botes Tigre, Elefante, Tortuga, Flamingo y Orca juntos (1200×630).' },
   notes: [TODO('qué SKUs siguen activos (Tucán, tamaños) y si Tigre, Elefante y Tortuga llevan azúcar. Los precios no se publican.')],
   /* Rescate: el texto de “Chai verde, el producto más vendido” no se pudo recuperar (sección abajo). */
@@ -1650,7 +1650,7 @@ const NAVIDAD: BlogArticle = {
   kicker: 'Temporada',
   intro:
     'Las bebidas navideñas que mejor funcionan en cafetería usan sabores que el cliente ya relaciona con diciembre: menta, chocolate, canela y especias. Con pocos jarabes y bases en polvo puedes armar un menú corto de temporada, calientes y frías, sin cambiar tu operación.',
-  hero: { src: IMG('recetas/navidad/pan-de-jengibre-latte.webp'), alt: 'Pan de jengibre latte, bebida caliente navideña con espresso y Torani Gingerbread', width: 1066, height: 1600,
+  hero: { src: IMG('recetas/navidad/pan-de-jengibre-latte.webp?v=1.1'), alt: 'Pan de jengibre latte, bebida caliente navideña con espresso y Torani Gingerbread', width: 1066, height: 1600,
     provisional: 'Imagen de receta del sitio. El brief pide latte de menta, chocolate caliente y chai en barra con decoración navideña (1200×630).' },
   notes: [TODO('SKUs navideños disponibles (¿Torani menta, otros de temporada?) y que las 9 recetas de la tabla sean las que etiquetas como Navideña/Invierno.')],
   itemList: { name: 'Bebidas navideñas y de invierno', items: NAVIDAD_RECETAS.map((r) => ({ name: r.name, path: `/recetas/${r.slug}/` })) },
@@ -1699,7 +1699,7 @@ const NAVIDAD: BlogArticle = {
   recipesCta: { text: 'Encuentra más bebidas navideñas y de invierno en nuestras recetas.', label: 'Ver recetas de invierno', path: RECETAS_INVIERNO,
     cards: ['pan-de-jengibre-latte', 'copito-de-chocolate-blanco', 'tiramisu-menta', 'caramelo-navideno-frio'].map((s) => {
       const r = NAVIDAD_RECETAS.find((x) => x.slug === s)!;
-      return { name: r.name, path: `/recetas/${s}/`, img: IMG(`recetas/${s === 'copito-de-chocolate-blanco' ? 'invierno' : 'navidad'}/${s === 'copito-de-chocolate-blanco' ? 'copito-de-chocolate-blanco-v2' : s}.webp`) };
+      return { name: r.name, path: `/recetas/${s}/`, img: IMG(`recetas/${s === 'copito-de-chocolate-blanco' ? 'invierno' : 'navidad'}/${s === 'copito-de-chocolate-blanco' ? 'copito-de-chocolate-blanco-v2' : s}.webp${(s === 'pan-de-jengibre-latte' || s === 'tiramisu-menta') ? '?v=1.1' : ''}`) };
     }) },
   webinarCta: { text: 'Aprende con nuestros expertos en el webinar en vivo de los jueves.' },
   faq: [
