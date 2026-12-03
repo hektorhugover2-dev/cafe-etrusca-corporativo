@@ -28,12 +28,14 @@ const D = {
   basesChillout: { title: 'Bases en polvo ChillOut', link: '/insumos-para-cafeterias/bases-en-polvo/chillout', image: `${IMG}/bases-chillout.webp`, color: '#fce4c0' },
   toppings: { title: 'Bubble tea', link: '/insumos-para-cafeterias/toppings', image: `${IMG}/toppings.webp`, color: '#b4b4fa' },
   accTe: { title: 'Accesorios para té', link: '/accesorios-para-poner-una-cafeteria/te-servicio', image: `${IMG}/acc-te-servicio.webp`, color: '#ffc145' },
-  accFrias: { title: 'Accesorios para bebidas frías', link: '/accesorios-para-poner-una-cafeteria/bebidas-frias', image: `${IMG}/acc-bebidas-frias.webp`, color: '#ccaaff' }
+  accFrias: { title: 'Accesorios para bebidas frías', link: '/accesorios-para-poner-una-cafeteria/bebidas-frias', image: `${IMG}/acc-bebidas-frias.webp`, color: '#ccaaff' },
+  bienestar: { title: 'Jarabes y bases sin azúcar', link: '/insumos-para-cafeterias/bienestar', image: `${ASSETS_BASE_URL}/images/insumos/categorias/tisanas.webp`, color: '#fce4c0' },
+  pumps: { title: 'Cuántos pumps de jarabe lleva cada bebida', link: '/blog/cuantos-pumps-de-jarabe-por-bebida', image: `${ASSETS_BASE_URL}/images/insumos/line-defaults/jarabes-clasico.webp`, color: '#ffd4c8' }
 } satisfies Record<string, SeleccionCard>;
 
 /** Por slug de la categoría de insumos (página actual). */
 export const SELECCION_CARDS: Record<string, SeleccionCard[]> = {
-  jarabes: [D.torani, D.salsas, D.pures],
+  jarabes: [D.torani, D.salsas, D.pures, D.bienestar, D.pumps],
   salsas: [D.torani, D.jarabes, D.bases],
   pures: [D.jarabes, D.toppings, D.accFrias],
   te: [D.tisanas, D.accTe, D.toppings],

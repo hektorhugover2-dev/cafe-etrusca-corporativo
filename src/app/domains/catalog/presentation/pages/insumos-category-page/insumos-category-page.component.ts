@@ -10,6 +10,7 @@ import { InsumosNavComponent } from '../../components/insumos-nav/insumos-nav.co
 import { RecipeCardComponent } from '../../../../../shared/ui/recipe-card/recipe-card.component';
 import { InsumosCtaComponent } from '../../components/insumos-cta/insumos-cta.component';
 import { SeleccionCardsComponent } from '../../components/seleccion-cards/seleccion-cards.component';
+import { JARABES_SEO_TITLE, JARABES_SEO_DESCRIPTION, JARABES_SEO_IMAGE_ALT, JARABES_CALC_PATH, JARABES_FLAVOR_ROWS, JARABES_DRINKS, JARABES_FAQS, jarabesCollectionJsonLd, jarabesFaqJsonLd, flavorCellText } from '../../jarabes-seo.data';
 import { SELECCION_CARDS, SeleccionCard } from '../../seleccion-cards.data';
 import { ScrollWaveComponent } from '../../../../../shared/ui/scroll-wave/scroll-wave.component';
 import {
@@ -88,10 +89,16 @@ export class InsumosCategoryPageComponent implements OnInit, OnDestroy {
     return SELECCION_CARDS[this.cat?.slug ?? ''] ?? [];
   }
 
+  readonly calcPath = JARABES_CALC_PATH;
+  readonly jarabesFlavorRows = JARABES_FLAVOR_ROWS;
+  readonly jarabesDrinks = JARABES_DRINKS;
+  readonly jarabesFaqs = JARABES_FAQS;
+  flavorCellText = flavorCellText;
+
   jarabesLines = [
     {
       name: 'ChillOut',
-      brand: 'chillout',
+      brand: 'ChillOut',
       sub: '',
       description: 'Una marca mexicana con opciones para desarrollar, complementar y dar personalidad a bebidas frías y calientes.',
       sabores: '14 opciones',
@@ -863,13 +870,24 @@ export class InsumosCategoryPageComponent implements OnInit, OnDestroy {
         { label: found.label, path: '/insumos-para-cafeterias/' + found.slug }
       ];
       this.hydrateLines();
-      this.seo.set({
-        title: found.label + ' para cafeterías | Café Etrusca',
-        description: found.body && found.body.length <= 160 ? found.body : found.subtitle || found.body,
-        keywords: found.label + ', insumos para cafeterías, Café Etrusca',
-        image: found.heroImage,
-        jsonLd: () => [breadcrumbJsonLd(this.crumbs)]
-      });
+      if (found.slug === 'jarabes') {
+        this.seo.set({
+          title: JARABES_SEO_TITLE,
+          description: JARABES_SEO_DESCRIPTION,
+          keywords: found.label + ', insumos para cafeterías, Café Etrusca',
+          image: found.heroImage,
+          imageAlt: JARABES_SEO_IMAGE_ALT,
+          jsonLd: () => [breadcrumbJsonLd(this.crumbs), jarabesCollectionJsonLd(), jarabesFaqJsonLd()]
+        });
+      } else {
+        this.seo.set({
+          title: found.label + ' para cafeterías | Café Etrusca',
+          description: found.body && found.body.length <= 160 ? found.body : found.subtitle || found.body,
+          keywords: found.label + ', insumos para cafeterías, Café Etrusca',
+          image: found.heroImage,
+          jsonLd: () => [breadcrumbJsonLd(this.crumbs)]
+        });
+      }
     });
   }
 

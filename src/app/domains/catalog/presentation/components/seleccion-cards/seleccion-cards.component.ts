@@ -10,9 +10,9 @@ import { SeleccionCard } from '../../seleccion-cards.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ul class="sel-cards" role="list">
-      @for (c of cards(); track c.link) {
-        <li>
-          <a class="sel-card" [routerLink]="c.link" [style.--sel-bg]="c.color">
+      @for (c of cards(); track c.link; let i = $index) {
+        <li [class.sel-card-seo-hidden]="i >= 3">
+          <a class="sel-card" [routerLink]="c.link" [style.--sel-bg]="c.color" [attr.tabindex]="i >= 3 ? -1 : null">
             <span class="sel-card__media">
               <img [src]="c.image" alt="" loading="lazy" decoding="async">
             </span>
@@ -24,6 +24,15 @@ import { SeleccionCard } from '../../seleccion-cards.data';
   `,
   styles: [`
     :host { display: block; }
+    .sel-card-seo-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
     .sel-cards {
       list-style: none;
       margin: 0 auto;

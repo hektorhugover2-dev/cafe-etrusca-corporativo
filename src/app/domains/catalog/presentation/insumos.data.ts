@@ -117,10 +117,10 @@ export const INSUMOS_CATEGORIES: InsumosCategory[] = [
     ],
     extra: {
       compare: [
-        { linea: 'ChillOut', formulacion: 'Agave azul', caracteristica: 'Menor índice glucémico que el azúcar', aplicaciones: 'Cafés, coctelería y postres' },
-        { linea: 'Sugar Free', formulacion: 'Sucralosa', caracteristica: 'Sin azúcar', aplicaciones: 'Cafés, coctelería y postres' },
-        { linea: 'Puremade', formulacion: 'Ingredientes naturales', caracteristica: 'Sin conservadores ni colorantes artificiales', aplicaciones: 'Cafés, coctelería y postres' },
-        { linea: 'Clásico', formulacion: 'Azúcar de caña', caracteristica: 'Línea versátil para saborizar', aplicaciones: 'Cafés, coctelería y postres' }
+        { linea: 'ChillOut', formulacion: 'Agave azul', caracteristica: 'Menor índice glucémico que el azúcar', aplicaciones: 'Cafés, coctelería y postres', presentacion: '1 L' },
+        { linea: 'Sugar Free', formulacion: 'Sucralosa', caracteristica: 'Sin azúcar', aplicaciones: 'Cafés, coctelería y postres', presentacion: '750 ml' },
+        { linea: 'Puremade', formulacion: 'Ingredientes naturales', caracteristica: 'Sin conservadores ni colorantes artificiales', aplicaciones: 'Cafés, coctelería y postres', presentacion: '750 ml' },
+        { linea: 'Clásico', formulacion: 'Azúcar de caña', caracteristica: 'Línea versátil para saborizar', aplicaciones: 'Cafés, coctelería y postres', presentacion: '750 ml' }
       ],
       note: 'Gracias a su fácil integración, permiten desarrollar preparaciones consistentes, atractivas y adaptables a distintas temporadas, conceptos y perfiles de cliente.'
     }

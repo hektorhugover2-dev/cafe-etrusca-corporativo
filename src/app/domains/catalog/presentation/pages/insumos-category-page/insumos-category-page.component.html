@@ -5,10 +5,13 @@
     <img class="jar-hero-blob" src="{{ assetsBase }}/images/insumos/jarabes/blob-hero.webp" alt="" aria-hidden="true">
     <div class="jar-hero-copy">
       <app-hero-crumbs [items]="crumbs" />
-      <h1>JARABES</h1>
+      <h1>JARABES<span class="tor-h1-sub visually-hidden"> para café</span></h1>
       <p class="lead"><span class="accent">Sabor y versatilidad</span> para cada bebida</p>
-      <p class="body">{{ cat.body }}</p>
-      <a class="btn-jar" href="https://insumos.cafeetrusca.com/#page/20" target="_blank" rel="noopener">Explora el Catálogo</a>
+      <p class="body">{{ cat.body }}<span class="tor-h1-sub visually-hidden"> Los jarabes para café son saborizantes líquidos que se dosifican en la bebida para repetir el mismo sabor en cada vaso y ampliar el menú de tu cafetería. En Café Etrusca hay cuatro líneas: ChillOut (jarabe de agave azul, botella de 1 L) y Torani en versión Clásico, Sugar Free y Puremade (botella de 750 ml). Elige por sabor, línea y tipo de bebida, y calcula tu precio.</span></p>
+      <div class="jar-hero-ctas">
+        <a class="btn-jar" href="https://insumos.cafeetrusca.com/#page/20" target="_blank" rel="noopener">Explora el Catálogo</a>
+        <a class="btn-jar btn-jar--ghost" routerLink="/calculadora-de-precios">Calcula tu precio</a>
+      </div>
     </div>
     <div class="jar-hero-media">
       <img class="photo" src="{{ assetsBase }}/images/insumos/jarabes/hero-collage.webp" [alt]="cat.heroAlt">
@@ -20,7 +23,7 @@
 
   <section class="jar-lines">
     <div class="jar-head">
-      <h2 class="section-title-center">Líneas</h2>
+      <h2 class="section-title-center">Líneas de jarabes para café</h2>
       <div class="rule"></div>
     </div>
     <div class="jar-lines-grid">
@@ -33,10 +36,10 @@
           <h3 class="brand">{{ line.brand }}<span class="sub">{{ line.sub }}</span></h3>
           <p>{{ line.description }}</p>
           <div class="jar-feat">
-            <button type="button" class="jar-feat-sabores" aria-haspopup="dialog" (click)="openFlavors(line)">
+            <a class="jar-feat-sabores" href="#sabores-de-jarabe-para-cafe">
               <img [src]="line.icons.sabor" alt="">
               <span><strong>Sabores</strong>{{ line.sabores }}<em class="jar-feat-more">Ver sabores<i aria-hidden="true"> ›</i></em></span>
-            </button>
+            </a>
             <div>
               <img [src]="line.icons.pres" alt="">
               <span><strong>Presentación</strong>{{ line.presentacion }}</span>
@@ -49,6 +52,7 @@
           <div class="jar-actions">
             <a class="buy" [href]="storeSearchUrl(line)" target="_blank" rel="noopener" aria-haspopup="dialog" (click)="buyLine(line, $event)">Comprar<span class="visually-hidden"> {{ storeSearchTerm(line) }}</span></a>
             <a class="help" routerLink="/contacto">Asesoría</a>
+            <a class="calc" [routerLink]="calcPath">Calcula tu precio<span class="visually-hidden"> de {{ line.brand }} {{ line.name }}</span></a>
           </div>
         </article>
       }
@@ -70,12 +74,12 @@
       <strong>preparaciones consistentes, atractivas y adaptables a distintas temporadas, conceptos y perfiles de cliente.</strong>
     </p>
     <app-scroll-wave fillColor="#f6efe4" position="bottom"></app-scroll-wave>
-    
+
   </section>
 
   <section class="jar-choose">
     <div class="jar-head">
-      <h2 class="section-title-center">¿Qué jarabe elegir?</h2>
+      <h2 class="section-title-center">¿Qué jarabe elegir para tu café?</h2>
       <div class="rule"></div>
     </div>
     <div class="jar-compare">
@@ -84,13 +88,15 @@
         <span>Formulación</span>
         <span>Característica</span>
         <span>Aplicaciones</span>
+        <span>Presentación</span>
       </div>
       @for (col of asCompare(cat.extra); track col['linea']) {
         <article class="jar-col" [class]="compareTone(col['linea'])">
           <h3>{{ col['linea'] }}</h3>
-          <p>{{ col['formulacion'] }}</p>
-          <p>{{ col['caracteristica'] }}</p>
-          <p>{{ col['aplicaciones'] }}</p>
+          <p data-label="Formulación">{{ col['formulacion'] }}</p>
+          <p data-label="Característica">{{ col['caracteristica'] }}</p>
+          <p data-label="Aplicaciones">{{ col['aplicaciones'] }}</p>
+          <p data-label="Presentación">{{ col['presentacion'] }}</p>
         </article>
       }
     </div>
@@ -108,12 +114,116 @@
     </div>
   </section>
 
+  <section class="jar-faq" id="preguntas-frecuentes" aria-labelledby="jar-faq-title">
+    <div class="jar-head">
+      <h2 class="section-title-center" id="jar-faq-title">Preguntas frecuentes sobre jarabes para café</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="jar-faq-list">
+      @for (f of jarabesFaqs; track f.q; let first = $first) {
+        <details [attr.open]="first ? '' : null">
+          <summary>{{ f.q }}</summary>
+          <p [attr.id]="f.anchor || null">
+            @for (part of f.parts; track $index) {
+              @if (part.route) {
+                <a [routerLink]="part.route">{{ part.t }}</a>
+              } @else {
+                {{ part.t }}
+              }
+            }
+          </p>
+        </details>
+      }
+      <details class="jar-faq-block">
+        <summary>¿Cuáles son los sabores de jarabe para café más buscados?</summary>
+        <div class="jar-faq-block-body" id="sabores-de-jarabe-para-cafe">
+          <p class="jar-seo-lead">Estos son los sabores de jarabe para café que más se buscan en nuestro sitio, por línea. Cada código lleva a su ficha. Para ver todos los sabores Torani entra a la página de Torani.</p>
+          <p class="jar-seo-lead">Si buscas saborizantes o esencias para café, los jarabes son la forma de dosificar el sabor en cada bebida.</p>
+          <div class="jar-seo-table-wrap">
+            <table class="jar-seo-table">
+              <thead>
+                <tr>
+                  <th scope="col">Sabor</th>
+                  <th scope="col">ChillOut 1 L</th>
+                  <th scope="col">Torani Clásico 750 ml</th>
+                  <th scope="col">Torani Sugar Free 750 ml</th>
+                  <th scope="col">Torani Puremade 750 ml</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of jarabesFlavorRows; track row.sabor) {
+                  <tr>
+                    <th scope="row">{{ row.sabor }}</th>
+                    <td>
+                      @if (row.chillout; as cell) {
+                        <a [routerLink]="cell.href">{{ flavorCellText(cell) }}</a>
+                      } @else { — }
+                    </td>
+                    <td>
+                      @if (row.clasico; as cell) {
+                        <a [routerLink]="cell.href">{{ flavorCellText(cell) }}</a>
+                      } @else { — }
+                    </td>
+                    <td>
+                      @if (row.sugarFree; as cell) {
+                        <a [routerLink]="cell.href">{{ flavorCellText(cell) }}</a>
+                      } @else { — }
+                    </td>
+                    <td>
+                      @if (row.puremade; as cell) {
+                        <a [routerLink]="cell.href">{{ flavorCellText(cell) }}</a>
+                      } @else { — }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="jar-seo-note">ChillOut en botella de 1 L: amaretto, caramelo, crema de avellana, crema irlandesa, fresa, vainilla y vainilla francesa.</p>
+          <p class="jar-seo-more"><a routerLink="/insumos-para-cafeterias/jarabes/torani">Ver todos los jarabes Torani</a></p>
+        </div>
+      </details>
+
+      <details class="jar-faq-block">
+        <summary>¿Qué jarabes se usan para cada bebida?</summary>
+        <div class="jar-faq-block-body" id="jarabes-para-cada-bebida">
+          <p class="jar-seo-lead">Todas estas recetas están publicadas en Café Etrusca con la dosis de jarabe en mililitros.</p>
+          <div class="jar-seo-table-wrap">
+            <table class="jar-seo-table jar-seo-table--drinks">
+              <thead>
+                <tr>
+                  <th scope="col">Tipo de bebida</th>
+                  <th scope="col">Receta</th>
+                  <th scope="col">Jarabe en la receta</th>
+                  <th scope="col">Vaso</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (d of jarabesDrinks; track d.href) {
+                  <tr>
+                    <th scope="row">{{ d.tipo }}</th>
+                    <td><a [routerLink]="d.href">{{ d.receta }}</a></td>
+                    <td>{{ d.jarabe }}</td>
+                    <td>{{ d.vaso }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <section class="jar-cta">
     <app-scroll-wave position="top" fillColor="#9fe4ea"></app-scroll-wave>
     <div class="copy">
       <h2>¿No sabes qué necesitas?</h2>
       <p>Te acompañamos a elegir las mejores soluciones para tu negocio. Hablemos.</p>
-      <a href="https://wa.me/525541668777" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Café Etrusca por WhatsApp (se abre en otra pestaña)">Contactar a Café Etrusca</a>
+      <div class="jar-cta-actions">
+        <a href="https://wa.me/525541668777" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Café Etrusca por WhatsApp (se abre en otra pestaña)">Contactar a Café Etrusca</a>
+        <a class="jar-cta-calc" routerLink="/calculadora-de-precios">Calcula tu precio</a>
+      </div>
     </div>
     <img src="{{ assetsBase }}/images/productos/baristas.webp" alt="Asesores de Café Etrusca">
     <app-scroll-wave position="bottom" fillColor="#9fe4ea"></app-scroll-wave>

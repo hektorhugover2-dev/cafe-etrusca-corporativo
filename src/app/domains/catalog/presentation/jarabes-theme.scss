@@ -3592,7 +3592,7 @@
 }
 
 /* Cards LÍNEAS: bloque "Sabores" abre el modal de sabores (pedido de Héctor, 29-oct-2026). */
-.jar-feat > button.jar-feat-sabores {
+.jar-feat > button.jar-feat-sabores, .jar-feat > a.jar-feat-sabores {
   display: grid; grid-template-columns: 36px 1fr; gap: 0.55rem; align-items: center;
   width: 100%; margin: 0 -0.4rem; padding: 0.3rem 0.4rem; box-sizing: content-box;
   font: inherit; font-size: 0.86rem; line-height: 1.25; text-align: left; color: inherit;
@@ -3613,3 +3613,176 @@
 
 /* Móvil: la foto de la card siguiente (absolute, z-index 2) tapaba Comprar/Asesoría de la anterior. */
 .jar-actions { position: relative; z-index: 3; }
+
+/* --- Jarabes SEO 2026-12-03: hero CTAs, tablas, FAQ, calc --- */
+.jar-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.btn-jar--ghost {
+  background: #fff;
+  color: var(--jar-navy);
+  border: 2px solid var(--jar-navy);
+  &:hover { color: var(--jar-navy); filter: none; background: #f7f4ef; }
+}
+.layout-jarabes .jar-actions {
+  flex-wrap: wrap;
+  .calc {
+    flex: 1 1 100%;
+    margin-top: 0.15rem;
+    background: #fff;
+    color: #283039;
+    border: 1.5px solid rgba(40, 48, 57, 0.35);
+  }
+}
+.layout-jarabes .jar-card.coral .calc { color: #7a282c; border-color: var(--jar-coral); }
+.layout-jarabes .jar-card.yellow .calc { color: #8f7010; border-color: var(--jar-yellow); }
+.layout-jarabes .jar-card.cyan .calc { color: #157780; border-color: var(--jar-cyan); }
+.layout-jarabes .jar-card.lime .calc { color: #5a700c; border-color: var(--jar-lime); }
+
+.jar-feat > a.jar-feat-sabores { text-decoration: none; color: inherit; box-sizing: border-box; }
+
+.jar-sabores, .jar-bebidas, .jar-pumps, .jar-faq {
+  padding: 2.4rem clamp(1.2rem, 5vw, 5rem) 2.8rem;
+}
+.jar-seo-lead, .jar-seo-note, .jar-seo-more {
+  max-width: 860px;
+  margin: 0 auto 0.9rem;
+  line-height: 1.6;
+  color: #2b2b3a;
+}
+.jar-seo-more { font-weight: 800; }
+.jar-seo-more a, .jar-seo-lead a { color: var(--jar-navy, #283039); text-underline-offset: 3px; }
+
+.jar-seo-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin: 1rem auto 1.2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(7, 12, 59, 0.05);
+}
+.jar-seo-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  th, td {
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #f1ece8;
+  }
+  thead th {
+    background: #283039;
+    color: #fff;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  tbody th, tbody td:first-child {
+    position: sticky;
+    left: 0;
+    background: #fff8f3;
+    font-weight: 800;
+    color: #283039;
+    z-index: 1;
+  }
+  tbody tr:hover td, tbody tr:hover th { background: #fff3ea; }
+  a { color: var(--jar-navy, #283039); font-weight: 700; text-underline-offset: 2px; }
+}
+.jar-seo-table--drinks { min-width: 560px; }
+
+.ins-page.layout-jarabes:not(.layout-salsas):not(.layout-te):not(.layout-tisanas):not(.layout-bases):not(.layout-toppings) {
+  .jar-compare-labels,
+  .jar-col { grid-template-rows: 58px repeat(4, 1fr); }
+}
+@media (max-width: 1100px) {
+  .layout-jarabes .jar-col p[data-label] {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .layout-jarabes .jar-col p[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 800;
+    color: #8a5c14;
+    font-size: 0.78rem;
+    margin-bottom: 0;
+  }
+}
+
+.jar-faq-list .jar-faq-block-body {
+  padding: 0 0 1.15rem;
+}
+.jar-faq-list .jar-faq-block-body .jar-seo-lead,
+.jar-faq-list .jar-faq-block-body .jar-seo-note,
+.jar-faq-list .jar-faq-block-body .jar-seo-more {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+.jar-faq-list .jar-faq-block-body .jar-seo-table-wrap {
+  margin-left: 0;
+  margin-right: 0;
+}
+.jar-faq-list .jar-faq-block-body > :last-child {
+  margin-bottom: 0;
+}
+.jar-faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.9rem;
+  details {
+    border-radius: 20px;
+    background: #fff;
+    border: 1.5px solid #f1ece8;
+    box-shadow: 0 8px 22px rgba(7, 12, 59, 0.05);
+    padding: 0 1.4rem;
+  }
+  details[open] { border-color: var(--jar-coral, #e8a598); }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.1rem 2rem 1.1rem 0;
+    position: relative;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--jar-navy, #283039);
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: '+';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #ffe3dc;
+      color: #a83530;
+      font-weight: 900;
+    }
+  }
+  details[open] summary::after { content: '–'; background: var(--jar-yellow, #ffe566); color: var(--jar-navy, #283039); }
+  p { margin: 0 0 1.2rem; line-height: 1.6; color: #3a3a4a; }
+  a { color: var(--jar-navy, #283039); font-weight: 700; }
+}
+
+.jar-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  .jar-cta-calc {
+    background: #fff;
+    color: #163238;
+    border: 2px solid #163238;
+  }
+}
