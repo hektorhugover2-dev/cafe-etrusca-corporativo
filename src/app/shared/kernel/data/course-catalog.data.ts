@@ -53,7 +53,7 @@ export const COURSE_CATALOG: ReadonlyArray<CatalogCourse> = [
   { clave: 'TYC-037', name: 'Básico de bebidas frías', price: 2000, schedule: '10:00 a 15:00 h', hours: 5, days: 1, categoryIds: [38], courseSlugs: ['bebidas-frias'] },
   // Experiencias (3 h): inmersiona-té 21, coffee lovers 27, crear mezcla 37, servicio al cliente 31,
   // arte y creatividad mixología 34, oasis bebidas frías 23 (categoryIds of the old pages);
-  // 2026 experiences (BD event_category): coffee lover en invierno 40, inmersiona-té navidad 41, mixología 42.
+  // 2026-2027 experiences (BD event_category): coffee lover en invierno 40, inmersiona-té navidad 41, mixología 42, cold brew-lab 44.
   {
     clave: 'TYC-015',
     name: 'Experiencias',
@@ -61,8 +61,8 @@ export const COURSE_CATALOG: ReadonlyArray<CatalogCourse> = [
     schedule: '10:00 a 13:00 h',
     hours: 3,
     days: 1,
-    categoryIds: [21, 27, 37, 31, 34, 23, 40, 41, 42],
-    courseSlugs: ['inmersiona-te', 'arte-creatividad-mixologia', 'coffee-lover-en-invierno', 'experiencia-sensorial', 'crear-mezcla-de-cafe', 'oasis-bebidas-frias']
+    categoryIds: [21, 27, 37, 31, 34, 23, 40, 41, 42, 44],
+    courseSlugs: ['inmersiona-te', 'arte-creatividad-mixologia', 'coffee-lover-en-invierno', 'experiencia-sensorial', 'crear-mezcla-de-cafe', 'oasis-bebidas-frias', 'cold-brew-lab']
   }
 ];
 

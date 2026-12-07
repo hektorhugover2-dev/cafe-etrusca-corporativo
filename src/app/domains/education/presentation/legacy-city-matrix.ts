@@ -162,6 +162,8 @@ export const EVENT_SLUG_COURSES: ReadonlyArray<[RegExp, string]> = [
   [/barista|barismo/, 'taller-basico-para-baristas'],
   [/mixologia/, 'taller-de-mixologia-con-cafe-sin-alcohol'],
   [/bebidas-frias/, 'taller-de-bebidas-frias'],
+  // More specific than /cold-brew/: the experience (category 44) must not 301 to the taller.
+  [/experiencia-cold-brew/, 'cold-brew-lab'],
   [/cold-brew/, 'taller-de-cold-brew'],
   [/brew-bar|metodos/, 'taller-de-brew-bar'],
   [/tostado/, 'taller-basico-de-tostado-de-cafe'],
