@@ -49,32 +49,76 @@
   // Huella oficial de Lucky (public/assets/images/lucky/huellita.svg), 12px, color navy #192966.
 
   var SUCURSALES_MARKER = '[[SUCURSALES]]';
+  // Lucky modalidad 2026-12-09 (solo desarrollo): token del escenario "modo de compra". Dos tarjetas apiladas.
+  var MODALIDAD_MARKER = '[[MODALIDAD]]';
+  var BOT_MARKERS = [SUCURSALES_MARKER, MODALIDAD_MARKER];
+  var MODALIDAD_OPTIONS = [
+    { icon: 'store', title: 'Comprar en una sucursal', sub: 'Consulta precios y disponibilidad.', send: 'Quiero comprar en sucursal' },
+    { icon: 'cart', title: 'Comprar en e-commerce', sub: 'Agrega productos al carrito y realiza tu compra en línea.', send: 'Quiero comprar en la Tienda en línea' }
+  ];
+  var MODALIDAD_ICONS = {
+    store: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M3.5 9.5a2.83 2.83 0 0 0 5.67 0 2.83 2.83 0 0 0 5.66 0 2.83 2.83 0 0 0 5.67 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>',
+    cart: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.8 7H6"/></svg>',
+    chevron: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
+  };
   var SUCURSALES = [
     'Zona Rosa', 'Viaducto', 'Iztapalapa', 'Toluca', 'Guadalajara', 'Zapopan',
     'Puebla', 'Monterrey', 'Querétaro', 'Tijuana', 'Xalapa', 'León', 'Mérida', 'Tienda en línea'
   ];
+  // Lucky e-commerce 2026-12-09: "Tienda en línea" ya no va en la cuadrícula; se muestra aparte como "Comprar en e-commerce",
+  // pero envía exactamente lo mismo que enviaba ese botón.
+  var TIENDA_EN_LINEA = 'Tienda en línea';
+  var ECOMMERCE_SEND = 'Quiero comprar en la Tienda en línea';
+  // Lucky sin e-commerce 2026-12-09 (solo desarrollo): si la cuadrícula [[SUCURSALES]] llega como respuesta a
+  // "Quiero comprar en sucursal" (p. ej. la tarjeta "Comprar en una sucursal"), se muestra sin el botón rosa "🛒 E-commerce".
+  function normalizeUserText(t) {
+    var s = String(t == null ? '' : t).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s.replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').replace(/^ | $/g, '');
+  }
+  function isSucursalChoiceText(t) { return normalizeUserText(t) === 'quiero comprar en sucursal'; }
+  // Último mensaje del usuario antes del mensaje bot en botIndex (si botIndex es null, antes del final).
+  function lastUserTextBefore(history, botIndex) {
+    var end = botIndex == null ? history.length : botIndex;
+    for (var i = end - 1; i >= 0; i--) {
+      if (history[i] && history[i].role === 'user') return history[i].text;
+    }
+    return '';
+  }
+  // Decisión: guardada en el registro (sinEcommerce) o recalculada desde el mensaje de usuario anterior.
+  function sucursalesSinEcommerce(botIndex, stored) {
+    if (stored) return true;
+    return isSucursalChoiceText(lastUserTextBefore(state.history, botIndex));
+  }
+
+  function isTiendaEnLinea(name) { return /tienda en l[ií]nea/i.test(String(name || '')); }
 
   function stripSucursalesMarker(text) {
     var src = String(text == null ? '' : text);
     var hasMarker = src.indexOf(SUCURSALES_MARKER) !== -1;
-    var out = src.split(SUCURSALES_MARKER).join(' ');
+    var hasModalidad = src.indexOf(MODALIDAD_MARKER) !== -1;
+    var out = src.split(SUCURSALES_MARKER).join(' ').split(MODALIDAD_MARKER).join(' ');
     out = out.replace(/[ \t]{2,}/g, ' ');
     out = out.replace(/[ \t]*\n[ \t]*/g, '\n');
     out = out.replace(/\n{3,}/g, '\n\n');
     out = out.replace(/^\s+|\s+$/g, '');
-    return { text: out, hasMarker: hasMarker };
+    return { text: out, hasMarker: hasMarker, hasModalidad: hasModalidad };
   }
 
   function hideIncompleteMarker(text) {
     var out = String(text == null ? '' : text);
-    var marker = SUCURSALES_MARKER;
-    for (var i = marker.length - 1; i >= 1; i--) {
-      var prefix = marker.slice(0, i);
-      if (out.length >= prefix.length && out.slice(-prefix.length) === prefix) {
-        return out.slice(0, out.length - prefix.length);
+    // Oculta cualquier prefijo incompleto al final, de cualquiera de los tokens ([[SUCURSALES]] y [[MODALIDAD]]).
+    var best = 0;
+    BOT_MARKERS.forEach(function (marker) {
+      for (var i = marker.length - 1; i >= 1; i--) {
+        var prefix = marker.slice(0, i);
+        if (out.length >= prefix.length && out.slice(-prefix.length) === prefix) {
+          if (i > best) best = i;
+          break;
+        }
       }
-    }
-    return out;
+    });
+    return best ? out.slice(0, out.length - best) : out;
   }
 
   function visibleBotText(raw, streaming) {
@@ -83,7 +127,7 @@
     if (streaming) {
       text = text.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\s+$/g, '');
     }
-    return { text: text, hasMarker: parsed.hasMarker };
+    return { text: text, hasMarker: parsed.hasMarker, hasModalidad: parsed.hasModalidad };
   }
 
   var PAW_SVG = '<svg class="lucky-paw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="12" height="12" fill="#192966" focusable="false" aria-hidden="true"><path d="M32 34c-7.5 0-16 8.2-16 15.2 0 4.6 3.6 6.8 7.6 6.8 3.3 0 5.3-1.6 8.4-1.6s5.1 1.6 8.4 1.6c4 0 7.6-2.2 7.6-6.8C48 42.2 39.5 34 32 34z"/><ellipse cx="13" cy="27" rx="5.6" ry="7" transform="rotate(-20 13 27)"/><ellipse cx="24" cy="15" rx="5.8" ry="7.6" transform="rotate(-6 24 15)"/><ellipse cx="40" cy="15" rx="5.8" ry="7.6" transform="rotate(6 40 15)"/><ellipse cx="51" cy="27" rx="5.6" ry="7" transform="rotate(20 51 27)"/></svg>';
@@ -192,6 +236,9 @@
     var rec = { role: role, text: text, kind: kind || role };
     if (extra && extra.sucursales) rec.sucursales = true;
     if (extra && extra.sucursalesUsed) rec.sucursalesUsed = true;
+    if (extra && extra.modalidad) rec.modalidad = true;
+    if (extra && extra.modalidadUsed) rec.modalidadUsed = true;
+    if (extra && extra.sinEcommerce) rec.sinEcommerce = true;
     state.history.push(rec);
     persistHistory();
   }
@@ -283,12 +330,42 @@
       '}',
       '.lucky-img-link{display:inline-block;max-width:120px;vertical-align:top;}',
 
-      '.lucky-sucursales{align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:100%;padding:0 0 2px;box-sizing:border-box;}',
+      /* Lucky e-commerce 2026-12-09: arriba la cuadrícula de sucursales físicas; abajo, separado y a lo ancho, "Comprar en e-commerce". */
+      '.lucky-sucursales{--lucky-suc-cols:3;--lucky-suc-gap:8px;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:100%;padding:0 0 2px;box-sizing:border-box;}',
+      /* Mérida centrada (Héctor, 2026-12-09): flex-wrap con justify-content:center centra la última fila incompleta (cualquier cantidad),
+         y cada botón conserva el ancho de columna: (100% - huecos) / columnas. */
+      '.lucky-sucursales-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--lucky-suc-gap);width:100%;box-sizing:border-box;}',
+      '.lucky-sucursales-grid>.lucky-sucursal-btn{flex:0 0 calc((100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));max-width:calc((100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));box-sizing:border-box;}',
+      /* Botón e-commerce (Héctor, 2026-12-10): fondo navy #070C3B con texto blanco (contraste 18.7:1),
+         casi igual que los botones azules pero ligeramente más grande: ≈ 1.13 botones azules de ancho y 42px de alto. */
+      '.lucky-ecommerce-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(1.13 * (100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));max-width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;color:#fff;background:#070C3B;border:0;border-radius:10px;padding:8px 12px;min-height:42px;cursor:pointer;text-align:center;transition:background .2s ease,opacity .2s ease;}',
+      '.lucky-ecommerce-btn:hover:not(:disabled){background:#1E3078;}',
+      '.lucky-ecommerce-btn:focus-visible{outline:3px solid #070C3B;outline-offset:3px;box-shadow:0 0 0 3px #fff;}',
+      '.lucky-ecommerce-btn:disabled{opacity:.45;cursor:not-allowed;}',
+      '.lucky-ecommerce-btn__icon{font-size:18px;line-height:1;}',
+      /* Icono 🛒 en blanco sobre el fondo navy (Héctor, 2026-12-10). */
+      '.lucky-ecommerce-btn__icon{filter:brightness(0) invert(1);}',
       '.lucky-sucursal-btn{font-family:inherit;font-size:12px;font-weight:600;line-height:1.25;color:#fff;background:#192966;border:0;border-radius:10px;padding:8px 8px;min-height:40px;cursor:pointer;text-align:center;transition:background .2s ease,opacity .2s ease,transform .15s ease;}',
       '.lucky-sucursal-btn:hover:not(:disabled){background:#070C3B;}',
       '.lucky-sucursal-btn:focus-visible{outline:2px solid #070C3B;outline-offset:2px;}',
       '.lucky-sucursal-btn:disabled{opacity:.45;cursor:not-allowed;}',
-      '@media (max-width:540px){.lucky-sucursales{grid-template-columns:repeat(2,minmax(0,1fr));}}',
+      '@media (max-width:540px){.lucky-sucursales{--lucky-suc-cols:2;}',
+      '.lucky-ecommerce-btn{width:calc(1.13 * (100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));}}',
+      '@media (prefers-reduced-motion:reduce){.lucky-sucursal-btn,.lucky-ecommerce-btn{transition:none;}}',
+
+      /* Lucky modalidad 2026-12-09: tarjetas "modo de compra" bajo la burbuja con [[MODALIDAD]]. */
+      '.lucky-modalidad{align-self:stretch;display:flex;flex-direction:column;gap:10px;width:100%;max-width:100%;box-sizing:border-box;padding:0 0 2px;}',
+      '.lucky-modalidad-card{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;font-family:inherit;text-align:left;background:#fff;border:1px solid #D9DEEA;border-radius:12px;padding:12px 14px;min-height:64px;cursor:pointer;color:#192966;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease;}',
+      '.lucky-modalidad-card:hover:not(:disabled){background:#F5F7FC;border-color:#B9C2DA;box-shadow:0 1px 4px rgba(7,12,59,.08);}',
+      '.lucky-modalidad-card:focus-visible{outline:3px solid #070C3B;outline-offset:2px;}',
+      '.lucky-modalidad-card:disabled{opacity:.5;cursor:not-allowed;}',
+      '.lucky-modalidad-card__icon{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#192966;}',
+      '.lucky-modalidad-card__text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}',
+      '.lucky-modalidad-card__title{display:block;font-size:14px;font-weight:700;line-height:1.3;color:#192966;}',
+      '.lucky-modalidad-card__sub{display:block;font-size:12px;font-weight:400;line-height:1.35;color:#6B7280;}',
+      '.lucky-modalidad-card__chev{flex:0 0 auto;display:flex;align-items:center;color:#192966;}',
+      '@media (max-width:540px){.lucky-modalidad-card{gap:10px;padding:11px 12px;}.lucky-modalidad-card__title{font-size:13.5px;}}',
+      '@media (prefers-reduced-motion:reduce){.lucky-modalidad-card{transition:none;}}',
       '.lucky-wa-btn{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:10px 16px;background:#25D366;color:#fff!important;border-radius:999px;font-weight:600;text-decoration:none!important}',
       '.lucky-wa-btn:hover{background:#1EBE5A}',
       '.lucky-wa-btn:focus-visible{outline:2px solid #070C3B;outline-offset:3px}',
@@ -681,6 +758,9 @@
       var rec = { role: m.role, text: p.text, kind: m.kind };
       if (m.sucursales || p.hasMarker) rec.sucursales = true;
       if (m.sucursalesUsed) rec.sucursalesUsed = true;
+      if (m.modalidad || p.hasModalidad) rec.modalidad = true;
+      if (m.modalidadUsed) rec.modalidadUsed = true;
+      if (m.sinEcommerce) rec.sinEcommerce = true;
       return rec;
     });
     saved.forEach(function (m, i) {
@@ -692,7 +772,13 @@
           var ut = String(nxt.text || '');
           if (ut.indexOf('Mi sucursal es ') === 0 || ut === 'Quiero comprar en la Tienda en línea') used = true;
         }
-        appendBot(m.text, { kind: m.kind, skipPersist: true, sucursales: m.sucursales, sucursalesUsed: used, historyIndex: i });
+        var modUsed = !!m.modalidadUsed;
+        if (!modUsed && m.modalidad && nxt && nxt.role === 'user') {
+          var mt = String(nxt.text || '');
+          if (MODALIDAD_OPTIONS.some(function (o) { return o.send === mt; })) modUsed = true;
+        }
+        appendBot(m.text, { kind: m.kind, skipPersist: true, sucursales: m.sucursales, sucursalesUsed: used, modalidad: m.modalidad, modalidadUsed: modUsed, historyIndex: i,
+          sinEcommerce: !!m.sucursales && (m.sinEcommerce || isSucursalChoiceText(lastUserTextBefore(saved, i))) });
       }
     });
     state.skipPersist = false;
@@ -741,10 +827,15 @@
     if (opts.kind === 'idle') msg.setAttribute('data-lucky-idle', '1');
     ui.messages.appendChild(msg);
     if (!opts.skipPersist) {
-      recordMessage('bot', parsed.text, opts.kind || 'bot', parsed.hasMarker ? { sucursales: true, sucursalesUsed: !!opts.sucursalesUsed } : null);
+      var sinEcoNew = parsed.hasMarker && sucursalesSinEcommerce(null, false);
+      recordMessage('bot', parsed.text, opts.kind || 'bot', (parsed.hasMarker || parsed.hasModalidad) ? { sucursales: parsed.hasMarker, sucursalesUsed: !!opts.sucursalesUsed, modalidad: parsed.hasModalidad, modalidadUsed: !!opts.modalidadUsed, sinEcommerce: sinEcoNew } : null);
       opts.historyIndex = state.history.length - 1;
+      if (opts.sinEcommerce == null) opts.sinEcommerce = sinEcoNew;
+    } else if (opts.sinEcommerce == null && opts.historyIndex != null) {
+      opts.sinEcommerce = sucursalesSinEcommerce(opts.historyIndex, false);
     }
     syncSucursalesUi(msg, parsed, opts);
+    syncModalidadUi(msg, parsed, opts);
     ui.messages.scrollTop = ui.messages.scrollHeight;
     return msg;
   }
@@ -771,30 +862,55 @@
       if (last && last.role === 'bot') {
         last.text = parsed.text;
         if (parsed.hasMarker) last.sucursales = true;
+        if (parsed.hasModalidad) last.modalidad = true;
       }
       if (opts.historyIndex == null && last && last.role === 'bot') opts.historyIndex = state.history.length - 1;
+      if (parsed.hasMarker && last && last.role === 'bot' && !last.sinEcommerce && sucursalesSinEcommerce(opts.historyIndex, false)) last.sinEcommerce = true;
       persistHistory();
     }
+    if (opts.historyIndex != null) {
+      var recU = state.history[opts.historyIndex];
+      if (!opts.sinEcommerce) opts.sinEcommerce = sucursalesSinEcommerce(opts.historyIndex, !!(recU && recU.sinEcommerce));
+    }
     syncSucursalesUi(msg, parsed, opts);
+    syncModalidadUi(msg, parsed, opts);
     ui.messages.scrollTop = ui.messages.scrollHeight;
   }
 
-  function buildSucursalesGrid(used, historyIndex) {
-    var grid = el('div', {
+  function buildSucursalesGrid(used, historyIndex, sinEcommerce) {
+    var wrap = el('div', {
       class: 'lucky-sucursales',
       role: 'group',
-      'aria-label': 'Sucursales'
+      'aria-label': 'Sucursales y compra en línea'
     });
-    if (historyIndex != null) grid.setAttribute('data-hist', String(historyIndex));
+    if (historyIndex != null) wrap.setAttribute('data-hist', String(historyIndex));
+    var grid = el('div', { class: 'lucky-sucursales-grid', role: 'group', 'aria-label': 'Sucursales' });
     SUCURSALES.forEach(function (name) {
+      if (isTiendaEnLinea(name)) return;
       var btn = el('button', { type: 'button', class: 'lucky-sucursal-btn' });
       btn.textContent = name;
       if (used) btn.disabled = true;
-      btn.addEventListener('click', function () { onSucursalClick(name, grid); });
+      btn.addEventListener('click', function () { onSucursalClick(name, wrap); });
       grid.appendChild(btn);
     });
-    if (used) grid.setAttribute('data-used', '1');
-    return grid;
+    wrap.appendChild(grid);
+    if (sinEcommerce) {
+      wrap.setAttribute('data-sin-ecommerce', '1');
+      if (used) wrap.setAttribute('data-used', '1');
+      return wrap;
+    }
+    var eco = el('button', { type: 'button', class: 'lucky-ecommerce-btn' });
+    eco.appendChild(el('span', { class: 'lucky-ecommerce-btn__icon', 'aria-hidden': 'true' }, '🛒'));
+    var ecoLabel = el('span', { class: 'lucky-ecommerce-btn__label' });
+    // Héctor (2026-12-09): visible solo "E-commerce" con su icono; el nombre accesible conserva "Comprar en e-commerce".
+    ecoLabel.textContent = 'E-commerce';
+    eco.setAttribute('aria-label', 'Comprar en e-commerce');
+    eco.appendChild(ecoLabel);
+    if (used) eco.disabled = true;
+    eco.addEventListener('click', function () { onSucursalClick(TIENDA_EN_LINEA, wrap); });
+    wrap.appendChild(eco);
+    if (used) wrap.setAttribute('data-used', '1');
+    return wrap;
   }
 
   function disableSucursalesGrid(grid) {
@@ -811,29 +927,102 @@
 
   function syncSucursalesUi(msg, parsed, opts) {
     opts = opts || {};
-    var next = msg.nextElementSibling;
-    var grid = (next && next.classList && next.classList.contains('lucky-sucursales')) ? next : null;
+    var grid = findBlocksAfter(msg).sucursales;
     var show = !!(parsed && parsed.hasMarker) || !!opts.sucursales;
     if (!show) {
       if (grid) grid.remove();
       return;
     }
     if (!grid) {
-      grid = buildSucursalesGrid(!!opts.sucursalesUsed, opts.historyIndex);
+      grid = buildSucursalesGrid(!!opts.sucursalesUsed, opts.historyIndex, !!opts.sinEcommerce);
       if (msg.nextSibling) ui.messages.insertBefore(grid, msg.nextSibling);
       else ui.messages.appendChild(grid);
     } else {
       if (opts.historyIndex != null) grid.setAttribute('data-hist', String(opts.historyIndex));
       if (opts.sucursalesUsed) disableSucursalesGrid(grid);
+      if (opts.sinEcommerce) {
+        var ecoBtn = grid.querySelector('.lucky-ecommerce-btn');
+        if (ecoBtn) ecoBtn.remove();
+        grid.setAttribute('data-sin-ecommerce', '1');
+      }
     }
   }
 
   function onSucursalClick(name, grid) {
     if (state.waiting) return;
     disableSucursalesGrid(grid);
-    var text = (name === 'Tienda en línea') ? 'Quiero comprar en la Tienda en línea' : ('Mi sucursal es ' + name);
+    var text = isTiendaEnLinea(name) ? ECOMMERCE_SEND : ('Mi sucursal es ' + name);
     appendUser(text);
     sendToN8n(text);
+  }
+
+  // Lucky modalidad 2026-12-09.
+  function buildModalidadCards(used, historyIndex) {
+    var wrap = el('div', { class: 'lucky-modalidad', role: 'group', 'aria-label': 'Opciones de compra' });
+    if (historyIndex != null) wrap.setAttribute('data-hist', String(historyIndex));
+    MODALIDAD_OPTIONS.forEach(function (opt) {
+      var btn = el('button', { type: 'button', class: 'lucky-modalidad-card' });
+      btn.innerHTML = '<span class="lucky-modalidad-card__icon" aria-hidden="true">' + MODALIDAD_ICONS[opt.icon] + '</span>' +
+        '<span class="lucky-modalidad-card__text"><span class="lucky-modalidad-card__title">' + escapeHtml(opt.title) + '</span> ' +
+        '<span class="lucky-modalidad-card__sub">' + escapeHtml(opt.sub) + '</span></span>' +
+        '<span class="lucky-modalidad-card__chev" aria-hidden="true">' + MODALIDAD_ICONS.chevron + '</span>';
+      if (used) btn.disabled = true;
+      btn.addEventListener('click', function () { onModalidadClick(opt.send, wrap); });
+      wrap.appendChild(btn);
+    });
+    if (used) wrap.setAttribute('data-used', '1');
+    return wrap;
+  }
+
+  function disableModalidadCards(wrap) {
+    if (!wrap) return;
+    wrap.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    wrap.setAttribute('data-used', '1');
+    var idx = parseInt(wrap.getAttribute('data-hist'), 10);
+    if (!isNaN(idx) && state.history[idx] && state.history[idx].role === 'bot') {
+      state.history[idx].modalidadUsed = true;
+      state.history[idx].modalidad = true;
+      persistHistory();
+    }
+  }
+
+  // Bloques que siguen a la burbuja (sucursales / modalidad), sin pasar a otro mensaje.
+  function findBlocksAfter(msg) {
+    var res = { sucursales: null, modalidad: null, last: msg };
+    var n = msg.nextElementSibling;
+    while (n && n.classList && (n.classList.contains('lucky-sucursales') || n.classList.contains('lucky-modalidad'))) {
+      if (n.classList.contains('lucky-sucursales')) res.sucursales = n; else res.modalidad = n;
+      res.last = n;
+      n = n.nextElementSibling;
+    }
+    return res;
+  }
+
+  function syncModalidadUi(msg, parsed, opts) {
+    opts = opts || {};
+    var blocks = findBlocksAfter(msg);
+    var wrap = blocks.modalidad;
+    var show = !!(parsed && parsed.hasModalidad) || !!opts.modalidad;
+    if (!show) {
+      if (wrap) wrap.remove();
+      return;
+    }
+    if (!wrap) {
+      wrap = buildModalidadCards(!!opts.modalidadUsed, opts.historyIndex);
+      var anchor = blocks.sucursales || msg;
+      if (anchor.nextSibling) ui.messages.insertBefore(wrap, anchor.nextSibling);
+      else ui.messages.appendChild(wrap);
+    } else {
+      if (opts.historyIndex != null) wrap.setAttribute('data-hist', String(opts.historyIndex));
+      if (opts.modalidadUsed) disableModalidadCards(wrap);
+    }
+  }
+
+  function onModalidadClick(send, wrap) {
+    if (state.waiting) return;
+    disableModalidadCards(wrap);
+    appendUser(send);
+    sendToN8n(send);
   }
 
   function setWaiting(on, phase) {

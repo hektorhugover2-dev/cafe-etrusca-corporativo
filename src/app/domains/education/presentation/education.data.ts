@@ -367,7 +367,7 @@ const RAW_COURSES: Course[] = [
     }
   },
   {
-    id: 42, // categoryId BD (event_category 42, slug BD experiencia-mixologia): fechas desde /api/Event?categoryId=42; las fechas estáticas de abajo son fallback
+    id: 42, // categoryId BD (event_category 42, slug BD experiencia-mixologia): fechas desde /api/Event?categoryId=42 (ids 2277-2280, 29 marzo 2027); las fechas estáticas de abajo son fallback
     slug: 'arte-creatividad-mixologia',
     kind: 'experiencias',
     kicker: 'Experiencia',
@@ -376,8 +376,8 @@ const RAW_COURSES: Course[] = [
     duration: '1 día',
     hours: '3 horas',
     schedule: '10:00 a.m. - 1:00 p.m.',
-    image: `${ASSETS_BASE_URL}/images/educacion/exp-arte-creatividad-mixologia.webp`,
-    banner: `${ASSETS_BASE_URL}/images/educacion/exp-arte-creatividad-mixologia.webp`,
+    image: `${ASSETS_BASE_URL}/images/educacion/exp-arte-creatividad-mixologia-2026-12-07.webp`,
+    banner: `${ASSETS_BASE_URL}/images/educacion/exp-arte-creatividad-mixologia-2026-12-07.webp`,
     ideal: 'Ideal si quieres potenciar tu menú con coctelería y bebidas creativas.',
     highlights: [
       { title: 'Técnica', text: 'Balance, texturas y ensamble de vaso.' },
@@ -393,10 +393,15 @@ const RAW_COURSES: Course[] = [
     learn: ['Mixología', 'Presentación', 'Menú de barra', 'Servicio'],
     audience: ['Baristas.', 'Dueños de cafetería.', 'Equipos de barra.'],
     includes: INCLUDES_EXPERIENCIAS,
-    dates: [...sesionGdl('12', 'Octubre'), ...sesionMty('12', 'Octubre'), ...sesionQro('12', 'Octubre')],
+    dates: [
+      { days: '29', month: 'Marzo', branch: 'Mérida', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-arte-y-creatividad-de-preparar-mixologia-en-merida-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'León', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-arte-y-creatividad-de-preparar-mixologia-en-leon-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Tijuana', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-arte-y-creatividad-de-preparar-mixologia-en-tijuana-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Iztapalapa', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-arte-y-creatividad-de-preparar-mixologia-en-iztapalapa-cdmx-marzo-2027' }
+    ],
     seo: {
       title: 'Mixología | Experiencia Café Etrusca',
-      description: 'Experiencia de mixología el 12 de octubre 2026 en sucursales Etrusca.',
+      description: 'Experiencia de mixología el 29 de marzo 2027 en sucursales Etrusca.',
       keywords: 'mixología,experiencias,Café Etrusca'
     }
   },
@@ -520,7 +525,7 @@ const RAW_COURSES: Course[] = [
   },
 
   {
-    id: null,
+    id: 37, // categoryId BD (event_category 37, slug BD experiencia-aprende-a-crear-tu-propia-mezcla-de-cafe): fechas desde /api/Event?categoryId=37 (ids 2269-2276, 29 marzo 2027); las fechas estáticas de abajo son fallback
     slug: 'crear-mezcla-de-cafe',
     kind: 'experiencias',
     kicker: 'Experiencia',
@@ -529,8 +534,8 @@ const RAW_COURSES: Course[] = [
     duration: '1 día',
     hours: '3 horas',
     schedule: '10:00 a.m. - 1:00 p.m.',
-    image: `${ASSETS_BASE_URL}/images/educacion/exp-mezcla-cafe.webp`,
-    banner: `${ASSETS_BASE_URL}/images/educacion/exp-mezcla-cafe.webp`,
+    image: `${ASSETS_BASE_URL}/images/educacion/exp-crear-mezcla-de-cafe-2026-12-07.webp`,
+    banner: `${ASSETS_BASE_URL}/images/educacion/exp-crear-mezcla-de-cafe-2026-12-07.webp`,
     ideal: 'Ideal si quieres entender origen y tueste para armar una mezcla que identifique tu cafetería.',
     highlights: [
       { title: 'ABC del sabor', text: 'Origen, proceso y tueste: cómo se construye el perfil en taza.' },
@@ -556,10 +561,19 @@ const RAW_COURSES: Course[] = [
       'Equipos que compran café de especialidad.'
     ],
     includes: INCLUDES_EXPERIENCIAS,
-    dates: [],
+    dates: [
+      { days: '29', month: 'Marzo', branch: 'Querétaro', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-queretaro-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Zona Rosa', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-zona-rosa-cdmx-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Guadalajara', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-guadalajara-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Monterrey', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-monterrey-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Puebla', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-puebla-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Xalapa', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-xalapa-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Toluca', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-toluca-marzo-2027' },
+      { days: '29', month: 'Marzo', branch: 'Viaducto', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-03-29T10:00:00', end: '2027-03-29T13:00:00', eventPath: '/cursos-y-talleres/experiencia-crear-mezcla-de-cafe-viaducto-cdmx-marzo-2027' }
+    ],
     seo: {
       title: 'Experiencia ¡Aprende a crear tu propia mezcla de café!',
-      description: 'Adquiere las habilidades para evaluar, describir y diferenciar las características de un café de especialidad, y crea tu propia mezcla.',
+      description: 'Adquiere las habilidades para evaluar, describir y diferenciar las características de un café de especialidad, y crea tu propia mezcla. Experiencia el 29 de marzo 2027 en sucursales Etrusca.',
       keywords: 'mezcla de café,café de especialidad,cata sensorial,tueste,Café Etrusca'
     }
   },
@@ -605,6 +619,51 @@ const RAW_COURSES: Course[] = [
       title: 'Experiencia el oasis del sabor con bebidas frías',
       description: 'En esta experiencia aprenderás sobre la elaboración de bebidas frías con y sin café, integrando técnicas actuales, ingredientes de calidad, tendencias de mercado y creatividad para la oferta del menú.',
       keywords: 'oasis del sabor,bebidas frías,cold brew,frappés,mocktails,Café Etrusca'
+    }
+  },
+  {
+    id: 44, // categoryId BD (event_category 44, slug BD experiencia-cold-brew): fechas desde /api/Event?categoryId=44 (ids 2281-2292, 15 febrero 2027); las fechas estáticas de abajo son fallback
+    slug: 'cold-brew-lab',
+    kind: 'experiencias',
+    kicker: 'Experiencia',
+    title: 'Cold Brew-Lab, la ciencia de la extracción en frío',
+    summary: 'Experiencia Cold Brew-Lab, la ciencia de la extracción en frío.',
+    duration: '1 día',
+    hours: '3 horas',
+    schedule: '10:00 a.m. - 1:00 p.m.',
+    image: `${ASSETS_BASE_URL}/images/educacion/exp-cold-brew-lab-2026-12-07.webp`,
+    banner: `${ASSETS_BASE_URL}/images/educacion/exp-cold-brew-lab-2026-12-07.webp`,
+    highlights: [
+      { title: 'Cold Brew-Lab', text: 'La ciencia de la extracción en frío.' }
+    ],
+    synopsis: 'Experiencia Cold Brew-Lab, la ciencia de la extracción en frío.',
+    syllabus: [
+      { title: 'Cold Brew-Lab', text: 'La ciencia de la extracción en frío.' }
+    ],
+    learn: [
+      'Cold brew',
+      'Extracción en frío'
+    ],
+    audience: [],
+    includes: INCLUDES_EXPERIENCIAS,
+    dates: [
+      { days: '15', month: 'Febrero', branch: 'Querétaro', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-queretaro-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Zona Rosa', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-zona-rosa-cdmx-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Guadalajara', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-guadalajara-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Monterrey', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-monterrey-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Mérida', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-merida-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Puebla', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-puebla-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'León', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-leon-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Xalapa', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-xalapa-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Tijuana', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-tijuana-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Toluca', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-toluca-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Viaducto', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-viaducto-cdmx-febrero-2027' },
+      { days: '15', month: 'Febrero', branch: 'Iztapalapa', duration: '1 día', hours: '10:00 am a 1:00 pm', start: '2027-02-15T10:00:00', end: '2027-02-15T13:00:00', eventPath: '/cursos-y-talleres/experiencia-cold-brew-en-iztapalapa-cdmx-febrero-2027' }
+    ],
+    seo: {
+      title: 'Cold Brew-Lab, la ciencia de la extracción en frío | Experiencia Café Etrusca',
+      description: 'Experiencia Cold Brew-Lab, la ciencia de la extracción en frío, el 15 de febrero 2027 en sucursales Etrusca.',
+      keywords: 'cold brew,cold brew-lab,extracción en frío,experiencias,Café Etrusca'
     }
   },
 

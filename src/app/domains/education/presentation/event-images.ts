@@ -33,7 +33,8 @@ const CATEGORY_IMAGES: Readonly<Record<number, string>> = {
   12: `${ASSETS_BASE_URL}/images/eventos/categorias/bubbletea.webp`,
   16: `${ASSETS_BASE_URL}/images/eventos/categorias/barista-especializado.webp`,
   26: `${ASSETS_BASE_URL}/images/eventos/curso-avanzado-de-arte-latte.webp`,
-  38: `${ASSETS_BASE_URL}/images/eventos/categorias/brewcoldbrew.webp`
+  38: `${ASSETS_BASE_URL}/images/eventos/categorias/brewcoldbrew.webp`,
+  44: `${ASSETS_BASE_URL}/images/eventos/categorias/brewcoldbrew.webp`
 };
 
 function localPath(path: string | null | undefined): string | null {
