@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnDestroy, OnInit, PLATFORM_ID, ViewChild, inject, signal } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { assetUrl } from '../../shared/kernel/config/assets-url';
 
 /**
@@ -22,7 +23,7 @@ export const EVENT_MODAL = {
   imageHeight: 944,
   alt: 'Webinar Etrusclass Más allá del café: matcha, chai y productos saludables con Julio Aguilar, jueves 3 de diciembre de 2026 de 2:00 a 2:30 p. m. en Facebook Live de Café Etrusca',
   title: 'Más allá del café: matcha, chai y productos saludables con Julio Aguilar',
-  url: 'https://www.facebook.com/cafeetrusca/',
+  url: 'https://www.facebook.com/100064779993987/videos/1470757561811504',
   ctaLabel: 'Nos vemos en Facebook →'
 } as const;
 
@@ -35,13 +36,24 @@ export const EVENT_MODAL = {
 export class EventModalComponent implements OnInit, OnDestroy {
   readonly ev = EVENT_MODAL;
   readonly open = signal(false);
+  readonly showVideo = signal(false);
+  readonly embedSrc: SafeResourceUrl;
   dontShowAgain = false;
 
   @ViewChild('closeBtn') private closeBtn?: ElementRef<HTMLButtonElement>;
 
+  constructor() {
+    const sanitizer = inject(DomSanitizer);
+    const href = encodeURIComponent(EVENT_MODAL.url);
+    this.embedSrc = sanitizer.bypassSecurityTrustResourceUrl(
+      `https://www.facebook.com/plugins/video.php?href=${href}&show_text=false&autoplay=true&mute=1`
+    );
+  }
+
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private timer: ReturnType<typeof setTimeout> | null = null;
+  private videoTimer: ReturnType<typeof setTimeout> | null = null;
   private lastFocus: HTMLElement | null = null;
   private preview = false;
   private readonly onKey = (e: KeyboardEvent) => this.handleKey(e);
@@ -60,6 +72,7 @@ export class EventModalComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.timer) clearTimeout(this.timer);
+    if (this.videoTimer) clearTimeout(this.videoTimer);
     this.document.removeEventListener('keydown', this.onKey);
   }
 
@@ -77,6 +90,11 @@ export class EventModalComponent implements OnInit, OnDestroy {
       /* modo privado */
     }
     this.open.set(false);
+    this.showVideo.set(false);
+    if (this.videoTimer) {
+      clearTimeout(this.videoTimer);
+      this.videoTimer = null;
+    }
     this.document.removeEventListener('keydown', this.onKey);
     try {
       this.lastFocus?.focus();
@@ -123,6 +141,9 @@ export class EventModalComponent implements OnInit, OnDestroy {
     }
     this.lastFocus = this.document.activeElement as HTMLElement | null;
     this.open.set(true);
+    this.showVideo.set(false);
+    if (this.videoTimer) clearTimeout(this.videoTimer);
+    this.videoTimer = setTimeout(() => this.showVideo.set(true), 1000);
     this.document.addEventListener('keydown', this.onKey);
     setTimeout(() => this.closeBtn?.nativeElement.focus(), 0);
   }

@@ -4,15 +4,30 @@
     <div class="etrw-dialog" role="dialog" aria-modal="true" aria-labelledby="etrw-title" tabindex="-1">
       <button #closeBtn type="button" class="etrw-close" aria-label="Cerrar" (click)="close()">&times;</button>
       <h2 class="etrw-sr" id="etrw-title">{{ ev.title }}</h2>
-      <a class="etrw-art" [href]="ev.url" target="_blank" rel="noopener" (click)="close()">
+      <div class="etrw-art">
         <img
           [src]="ev.image"
           [alt]="ev.alt"
           [width]="ev.imageWidth"
           [height]="ev.imageHeight"
           decoding="async"
+          [class.etrw-art-gone]="showVideo()"
         />
-      </a>
+        <iframe
+          class="etrw-video"
+          [src]="embedSrc"
+          title="Video en vivo de Facebook: Más allá del café, matcha y chai con Julio Aguilar"
+          allow="autoplay; encrypted-media; picture-in-picture"
+        ></iframe>
+        <a
+          class="etrw-art-hit"
+          [href]="ev.url"
+          target="_blank"
+          rel="noopener"
+          (click)="close()"
+          aria-label="Abrir el video en Facebook"
+        ></a>
+      </div>
       <div class="etrw-cta-wrap">
         <a class="etrw-cta" [href]="ev.url" target="_blank" rel="noopener" (click)="close()">{{ ev.ctaLabel }}</a>
       </div>

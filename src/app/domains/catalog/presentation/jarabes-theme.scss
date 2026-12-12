@@ -3642,6 +3642,21 @@
 .layout-jarabes .jar-card.cyan .calc { color: #157780; border-color: var(--jar-cyan); }
 .layout-jarabes .jar-card.lime .calc { color: #5a700c; border-color: var(--jar-lime); }
 
+/* Cards de lineas de jarabes: el boton Calcula tu precio se oculta en pantalla y se conserva en el HTML. */
+.layout-jarabes .jar-actions .calc.jar-calc-seo-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .jar-feat > a.jar-feat-sabores { text-decoration: none; color: inherit; box-sizing: border-box; }
 
 .jar-sabores, .jar-bebidas, .jar-pumps, .jar-faq {

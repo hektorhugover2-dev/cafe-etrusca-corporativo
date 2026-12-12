@@ -52,7 +52,7 @@
           <div class="jar-actions">
             <a class="buy" [href]="storeSearchUrl(line)" target="_blank" rel="noopener" aria-haspopup="dialog" (click)="buyLine(line, $event)">Comprar<span class="visually-hidden"> {{ storeSearchTerm(line) }}</span></a>
             <a class="help" routerLink="/contacto">Asesoría</a>
-            <a class="calc" [routerLink]="calcPath">Calcula tu precio<span class="visually-hidden"> de {{ line.brand }} {{ line.name }}</span></a>
+            <a class="calc jar-calc-seo-hidden" [routerLink]="calcPath" tabindex="-1">Calcula tu precio<span class="visually-hidden"> de {{ line.brand }} {{ line.name }}</span></a>
           </div>
         </article>
       }
