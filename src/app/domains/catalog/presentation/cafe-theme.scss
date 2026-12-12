@@ -1165,6 +1165,13 @@ $white: #ffffff;
       top: auto;
       bottom: 0;
     }
+    // La ola superior entra 8vh en la sección: con 6 datos la columna de texto sube hasta arriba.
+    // En escritorio se le da padding-top a esa columna para que la ola no tape «Destacada» ni el título.
+    @media (min-width: 992px) {
+      .cp-grid-2 > div:last-child {
+        padding-top: calc(8vh + 2rem);
+      }
+    }
   }
 
   .cp-blend-media,
@@ -1425,6 +1432,13 @@ $white: #ffffff;
 
 
 
+
+
+
+    // 10 datos (folleto + ficha): en escritorio, 2 columnas para que el bloque no quede demasiado alto.
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
 

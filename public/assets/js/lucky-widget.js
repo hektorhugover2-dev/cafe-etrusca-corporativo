@@ -69,6 +69,28 @@
   // pero envía exactamente lo mismo que enviaba ese botón.
   var TIENDA_EN_LINEA = 'Tienda en línea';
   var ECOMMERCE_SEND = 'Quiero comprar en la Tienda en línea';
+  // Lucky sin e-commerce 2026-12-09 (solo desarrollo): si la cuadrícula [[SUCURSALES]] llega como respuesta a
+  // "Quiero comprar en sucursal" (p. ej. la tarjeta "Comprar en una sucursal"), se muestra sin el botón rosa "🛒 E-commerce".
+  function normalizeUserText(t) {
+    var s = String(t == null ? '' : t).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s.replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').replace(/^ | $/g, '');
+  }
+  function isSucursalChoiceText(t) { return normalizeUserText(t) === 'quiero comprar en sucursal'; }
+  // Último mensaje del usuario antes del mensaje bot en botIndex (si botIndex es null, antes del final).
+  function lastUserTextBefore(history, botIndex) {
+    var end = botIndex == null ? history.length : botIndex;
+    for (var i = end - 1; i >= 0; i--) {
+      if (history[i] && history[i].role === 'user') return history[i].text;
+    }
+    return '';
+  }
+  // Decisión: guardada en el registro (sinEcommerce) o recalculada desde el mensaje de usuario anterior.
+  function sucursalesSinEcommerce(botIndex, stored) {
+    if (stored) return true;
+    return isSucursalChoiceText(lastUserTextBefore(state.history, botIndex));
+  }
+
   function isTiendaEnLinea(name) { return /tienda en l[ií]nea/i.test(String(name || '')); }
 
   function stripSucursalesMarker(text) {
@@ -216,6 +238,7 @@
     if (extra && extra.sucursalesUsed) rec.sucursalesUsed = true;
     if (extra && extra.modalidad) rec.modalidad = true;
     if (extra && extra.modalidadUsed) rec.modalidadUsed = true;
+    if (extra && extra.sinEcommerce) rec.sinEcommerce = true;
     state.history.push(rec);
     persistHistory();
   }
@@ -313,19 +336,21 @@
          y cada botón conserva el ancho de columna: (100% - huecos) / columnas. */
       '.lucky-sucursales-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--lucky-suc-gap);width:100%;box-sizing:border-box;}',
       '.lucky-sucursales-grid>.lucky-sucursal-btn{flex:0 0 calc((100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));max-width:calc((100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));box-sizing:border-box;}',
-      /* Botón e-commerce centrado (Héctor, 2026-12-09): rosa de marca --etrusca-pink-100 #FFA9AB (texto navy #070C3B, contraste 10.2:1),
-         ≈ 1.5 botones azules de ancho y 44px de alto; sigue siendo más grande que los azules. */
-      '.lucky-ecommerce-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(1.5 * (100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));max-width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;color:#070C3B;background:#FFA9AB;border:2px solid #070C3B;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;text-align:center;transition:background .2s ease,opacity .2s ease;}',
-      '.lucky-ecommerce-btn:hover:not(:disabled){background:#FF9496;box-shadow:inset 0 0 0 2px #070C3B;}',
-      '.lucky-ecommerce-btn:focus-visible{outline:3px solid #070C3B;outline-offset:3px;}',
+      /* Botón e-commerce (Héctor, 2026-12-10): fondo navy #070C3B con texto blanco (contraste 18.7:1),
+         casi igual que los botones azules pero ligeramente más grande: ≈ 1.13 botones azules de ancho y 42px de alto. */
+      '.lucky-ecommerce-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(1.13 * (100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));max-width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;color:#fff;background:#070C3B;border:0;border-radius:10px;padding:8px 12px;min-height:42px;cursor:pointer;text-align:center;transition:background .2s ease,opacity .2s ease;}',
+      '.lucky-ecommerce-btn:hover:not(:disabled){background:#1E3078;}',
+      '.lucky-ecommerce-btn:focus-visible{outline:3px solid #070C3B;outline-offset:3px;box-shadow:0 0 0 3px #fff;}',
       '.lucky-ecommerce-btn:disabled{opacity:.45;cursor:not-allowed;}',
       '.lucky-ecommerce-btn__icon{font-size:18px;line-height:1;}',
+      /* Icono 🛒 en blanco sobre el fondo navy (Héctor, 2026-12-10). */
+      '.lucky-ecommerce-btn__icon{filter:brightness(0) invert(1);}',
       '.lucky-sucursal-btn{font-family:inherit;font-size:12px;font-weight:600;line-height:1.25;color:#fff;background:#192966;border:0;border-radius:10px;padding:8px 8px;min-height:40px;cursor:pointer;text-align:center;transition:background .2s ease,opacity .2s ease,transform .15s ease;}',
       '.lucky-sucursal-btn:hover:not(:disabled){background:#070C3B;}',
       '.lucky-sucursal-btn:focus-visible{outline:2px solid #070C3B;outline-offset:2px;}',
       '.lucky-sucursal-btn:disabled{opacity:.45;cursor:not-allowed;}',
       '@media (max-width:540px){.lucky-sucursales{--lucky-suc-cols:2;}',
-      '.lucky-ecommerce-btn{width:calc(1.5 * (100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));}}',
+      '.lucky-ecommerce-btn{width:calc(1.13 * (100% - (var(--lucky-suc-cols) - 1) * var(--lucky-suc-gap)) / var(--lucky-suc-cols));}}',
       '@media (prefers-reduced-motion:reduce){.lucky-sucursal-btn,.lucky-ecommerce-btn{transition:none;}}',
 
       /* Lucky modalidad 2026-12-09: tarjetas "modo de compra" bajo la burbuja con [[MODALIDAD]]. */
@@ -735,6 +760,7 @@
       if (m.sucursalesUsed) rec.sucursalesUsed = true;
       if (m.modalidad || p.hasModalidad) rec.modalidad = true;
       if (m.modalidadUsed) rec.modalidadUsed = true;
+      if (m.sinEcommerce) rec.sinEcommerce = true;
       return rec;
     });
     saved.forEach(function (m, i) {
@@ -751,7 +777,8 @@
           var mt = String(nxt.text || '');
           if (MODALIDAD_OPTIONS.some(function (o) { return o.send === mt; })) modUsed = true;
         }
-        appendBot(m.text, { kind: m.kind, skipPersist: true, sucursales: m.sucursales, sucursalesUsed: used, modalidad: m.modalidad, modalidadUsed: modUsed, historyIndex: i });
+        appendBot(m.text, { kind: m.kind, skipPersist: true, sucursales: m.sucursales, sucursalesUsed: used, modalidad: m.modalidad, modalidadUsed: modUsed, historyIndex: i,
+          sinEcommerce: !!m.sucursales && (m.sinEcommerce || isSucursalChoiceText(lastUserTextBefore(saved, i))) });
       }
     });
     state.skipPersist = false;
@@ -800,8 +827,12 @@
     if (opts.kind === 'idle') msg.setAttribute('data-lucky-idle', '1');
     ui.messages.appendChild(msg);
     if (!opts.skipPersist) {
-      recordMessage('bot', parsed.text, opts.kind || 'bot', (parsed.hasMarker || parsed.hasModalidad) ? { sucursales: parsed.hasMarker, sucursalesUsed: !!opts.sucursalesUsed, modalidad: parsed.hasModalidad, modalidadUsed: !!opts.modalidadUsed } : null);
+      var sinEcoNew = parsed.hasMarker && sucursalesSinEcommerce(null, false);
+      recordMessage('bot', parsed.text, opts.kind || 'bot', (parsed.hasMarker || parsed.hasModalidad) ? { sucursales: parsed.hasMarker, sucursalesUsed: !!opts.sucursalesUsed, modalidad: parsed.hasModalidad, modalidadUsed: !!opts.modalidadUsed, sinEcommerce: sinEcoNew } : null);
       opts.historyIndex = state.history.length - 1;
+      if (opts.sinEcommerce == null) opts.sinEcommerce = sinEcoNew;
+    } else if (opts.sinEcommerce == null && opts.historyIndex != null) {
+      opts.sinEcommerce = sucursalesSinEcommerce(opts.historyIndex, false);
     }
     syncSucursalesUi(msg, parsed, opts);
     syncModalidadUi(msg, parsed, opts);
@@ -834,14 +865,19 @@
         if (parsed.hasModalidad) last.modalidad = true;
       }
       if (opts.historyIndex == null && last && last.role === 'bot') opts.historyIndex = state.history.length - 1;
+      if (parsed.hasMarker && last && last.role === 'bot' && !last.sinEcommerce && sucursalesSinEcommerce(opts.historyIndex, false)) last.sinEcommerce = true;
       persistHistory();
+    }
+    if (opts.historyIndex != null) {
+      var recU = state.history[opts.historyIndex];
+      if (!opts.sinEcommerce) opts.sinEcommerce = sucursalesSinEcommerce(opts.historyIndex, !!(recU && recU.sinEcommerce));
     }
     syncSucursalesUi(msg, parsed, opts);
     syncModalidadUi(msg, parsed, opts);
     ui.messages.scrollTop = ui.messages.scrollHeight;
   }
 
-  function buildSucursalesGrid(used, historyIndex) {
+  function buildSucursalesGrid(used, historyIndex, sinEcommerce) {
     var wrap = el('div', {
       class: 'lucky-sucursales',
       role: 'group',
@@ -858,6 +894,11 @@
       grid.appendChild(btn);
     });
     wrap.appendChild(grid);
+    if (sinEcommerce) {
+      wrap.setAttribute('data-sin-ecommerce', '1');
+      if (used) wrap.setAttribute('data-used', '1');
+      return wrap;
+    }
     var eco = el('button', { type: 'button', class: 'lucky-ecommerce-btn' });
     eco.appendChild(el('span', { class: 'lucky-ecommerce-btn__icon', 'aria-hidden': 'true' }, '🛒'));
     var ecoLabel = el('span', { class: 'lucky-ecommerce-btn__label' });
@@ -893,12 +934,17 @@
       return;
     }
     if (!grid) {
-      grid = buildSucursalesGrid(!!opts.sucursalesUsed, opts.historyIndex);
+      grid = buildSucursalesGrid(!!opts.sucursalesUsed, opts.historyIndex, !!opts.sinEcommerce);
       if (msg.nextSibling) ui.messages.insertBefore(grid, msg.nextSibling);
       else ui.messages.appendChild(grid);
     } else {
       if (opts.historyIndex != null) grid.setAttribute('data-hist', String(opts.historyIndex));
       if (opts.sucursalesUsed) disableSucursalesGrid(grid);
+      if (opts.sinEcommerce) {
+        var ecoBtn = grid.querySelector('.lucky-ecommerce-btn');
+        if (ecoBtn) ecoBtn.remove();
+        grid.setAttribute('data-sin-ecommerce', '1');
+      }
     }
   }
 
