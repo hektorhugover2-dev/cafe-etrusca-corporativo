@@ -36,13 +36,13 @@ export class HomeHelpFormComponent {
   shake = false;
   submitting = false;
 
-  newsletter = { name: '', email: '', privacy: false };
+  newsletter = { name: '', email: '', privacy: true };
   contact = {
     subject: '',
     name: '',
     email: '',
     message: '',
-    privacy: false
+    privacy: true
   };
 
   readonly subjects = [
@@ -143,8 +143,8 @@ export class HomeHelpFormComponent {
     this.animDir = 'forward';
     this.shake = false;
     this.submitting = false;
-    this.newsletter = { name: '', email: '', privacy: false };
-    this.contact = { subject: '', name: '', email: '', message: '', privacy: false };
+    this.newsletter = { name: '', email: '', privacy: true };
+    this.contact = { subject: '', name: '', email: '', message: '', privacy: true };
     this.emitState();
   }
 

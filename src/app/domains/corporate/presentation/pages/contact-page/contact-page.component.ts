@@ -54,7 +54,7 @@ export class ContactPageComponent implements OnInit {
   message = '';
   ocupacion = '0';
   nickname = '';
-  privacy = false;
+  privacy = true;
   submitting = false;
   successMessage = '';
   errorMessage = '';
@@ -183,9 +183,9 @@ onSubmit(form: NgForm) {
 
 // Método auxiliar para evitar repetir código al reiniciar
 private limpiarFormulario(form: NgForm) {
-  form.resetForm({ ocupacion: '0', privacy: false, nickname: '' });
+  form.resetForm({ ocupacion: '0', privacy: true, nickname: '' });
   this.ocupacion = '0';
-  this.privacy = false;
+  this.privacy = true;
 }
 
   
