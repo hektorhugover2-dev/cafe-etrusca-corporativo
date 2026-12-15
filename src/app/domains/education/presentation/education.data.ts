@@ -629,20 +629,29 @@ const RAW_COURSES: Course[] = [
     title: 'Cold Brew-Lab, la ciencia de la extracción en frío',
     summary: 'Experiencia Cold Brew-Lab, la ciencia de la extracción en frío.',
     duration: '1 día',
-    hours: '3 horas',
+    hours: '3 horas efectivas',
     schedule: '10:00 a.m. - 1:00 p.m.',
     image: `${ASSETS_BASE_URL}/images/educacion/exp-cold-brew-lab-2026-12-07.webp`,
     banner: `${ASSETS_BASE_URL}/images/educacion/exp-cold-brew-lab-2026-12-07.webp`,
     highlights: [
       { title: 'Cold Brew-Lab', text: 'La ciencia de la extracción en frío.' }
     ],
-    synopsis: 'Experiencia Cold Brew-Lab, la ciencia de la extracción en frío.',
+    synopsis: 'Es una experiencia 100% práctica diseñada para dominar el café en frío desde el laboratorio sensorial hasta las tendencias de consumo 2027. Con el café frío consolidado como un consumo de todo el año y la personalización liderando el mercado, este taller combina teoría aplicada, un estudio a fondo del sistema Toddy y Mizudashi, y práctica en barra para que aprendas a extraer, calibrar diluciones y crear bebidas de autor rentables y memorables.',
     syllabus: [
-      { title: 'Cold Brew-Lab', text: 'La ciencia de la extracción en frío.' }
+      { title: 'Panorama 2027 y tendencias de consumo', text: 'Breve introducción estratégica sobre hacia dónde va el café frío en 2027. Consumo de acuerdo a las tendencias actuales, personalización práctica, perfiles funcionales y bebidas listas para sorprender, para entender cómo diseñar una propuesta relevante hoy.' },
+      { title: 'Cata a ciegas de extracciones en frío', text: 'Evaluarás sin prejuicios tres perfiles distintos.' },
+      { title: 'Estudio y preparación desde 0', text: 'Profundizar en el funcionamiento, molienda, tiempos y extracción del método, montando tus propias recetas.' },
+      { title: 'Calibración y el arte de la dilución', text: 'Probarás lotes previamente reposados de ambos métodos y experimentarás con el concentrado de Toddy en distintas recetas para dominar la consistencia y controlar la dilución, y así encontrar el balance ideal según tu perfil de gusto.' },
+      { title: 'Recetario Cold Brew', text: 'Prepararás bebidas base y de tendencia pensadas para la barra moderna.' },
+      { title: 'Creación de bebida de autor', text: 'Pondrás a prueba tu creatividad combinando los insumos disponibles en el curso para diseñar, nombrar y presentar tu propia creación original alineada a las tendencias actuales.' }
     ],
     learn: [
-      'Cold brew',
-      'Extracción en frío'
+      'Panorama 2027 y tendencias de consumo',
+      'Cata a ciegas de extracciones en frío',
+      'Estudio y preparación desde 0',
+      'Calibración y el arte de la dilución',
+      'Recetario Cold Brew',
+      'Creación de bebida de autor'
     ],
     audience: [],
     includes: INCLUDES_EXPERIENCIAS,
