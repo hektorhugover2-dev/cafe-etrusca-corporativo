@@ -8,6 +8,7 @@ import { EduNavComponent } from '../../components/edu-nav/edu-nav.component';
 import { CourseInterestModalComponent } from '../../components/course-interest-modal/course-interest-modal.component';
 import { PriceDisclaimerComponent } from '../../components/price-disclaimer/price-disclaimer.component';
 import { ReviewsSliderComponent } from '../../components/reviews-slider/reviews-slider.component';
+import { CalendarAnchorDirective } from '../../calendar-anchor.directive';
 import { Course, CourseDate, courseBySlug } from '../../education.data';
 import { educationCrumbs, breadcrumbJsonLd } from '../../edu-breadcrumb';
 import { EDUCATION_HUB_PATH } from '../../course-public-paths';
@@ -32,7 +33,7 @@ import { SedeBacklinkComponent } from '../../../../../shared/ui/sede-backlink/se
 @Component({
   selector: 'app-course-branch-page',
   standalone: true,
-  imports: [RouterLink, FormsModule, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, SedeBacklinkComponent],
+  imports: [RouterLink, FormsModule, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, SedeBacklinkComponent, CalendarAnchorDirective],
   templateUrl: './course-branch-page.component.html',
   styleUrls: ['../../edu-theme.scss']
 })

@@ -33,7 +33,7 @@
       @if (combo) { <p class="edu-combo">{{ combo }}</p> }
       @if (heroPrice || combo) { <app-price-disclaimer></app-price-disclaimer> }
       <div class="edu-actions">
-        <a class="btn-pink" href="#calendario">Ver fechas disponibles</a>
+        <a class="btn-pink" [routerLink]="[]" fragment="calendario">Ver fechas disponibles</a>
         <a class="btn-navy" routerLink="/contacto">Hablar con un asesor</a>
       </div>
     </div>
@@ -83,7 +83,7 @@
       @if (combo) { <p class="edu-combo lc-combo">{{ combo }}</p> }
       @if (heroPrice || combo) { <app-price-disclaimer></app-price-disclaimer> }
       <div class="edu-actions">
-        <a class="btn-pink" href="#calendario">Ver fechas disponibles</a>
+        <a class="btn-pink" [routerLink]="[]" fragment="calendario">Ver fechas disponibles</a>
         <a class="btn-navy" routerLink="/contacto">Hablar con un asesor</a>
       </div>
     </div>
@@ -119,7 +119,7 @@
       } @else {
         @let s = item.section;
         @if (s.calendar) {
-          <section class="lc-section lc-calendar" id="calendario">
+          <section class="lc-section lc-calendar" id="calendario" appCalendarAnchor>
             <h2 class="section-title-center">{{ s.heading }}</h2>
             @for (b of s.blocks; track $index) {
               @if (b.type === 'p') { <p class="lc-p" [innerHTML]="b.html"></p> }

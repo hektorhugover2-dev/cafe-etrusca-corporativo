@@ -23,7 +23,7 @@
       @if (combo) { <p class="edu-combo">{{ combo }}</p> }
       @if (priceLabel || combo) { <app-price-disclaimer></app-price-disclaimer> }
       <div class="edu-actions">
-        <a class="btn-pink" href="#calendario">Ver fechas disponibles</a>
+        <a class="btn-pink" [routerLink]="[]" fragment="calendario">Ver fechas disponibles</a>
         <a class="btn-navy" routerLink="/contacto">Hablar con un asesor</a>
       </div>
     </div>
@@ -109,7 +109,7 @@
     </section>
   }
 
-  <section class="edu-section" id="calendario">
+  <section class="edu-section" id="calendario" appCalendarAnchor>
     <h2 class="section-title-center">Calendario</h2>
     <div class="edu-filters">
       <label>

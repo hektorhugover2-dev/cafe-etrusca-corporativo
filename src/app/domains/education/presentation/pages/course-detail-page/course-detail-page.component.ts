@@ -7,6 +7,7 @@ import { EduNavComponent } from '../../components/edu-nav/edu-nav.component';
 import { CourseInterestModalComponent } from '../../components/course-interest-modal/course-interest-modal.component';
 import { PriceDisclaimerComponent } from '../../components/price-disclaimer/price-disclaimer.component';
 import { ReviewsSliderComponent } from '../../components/reviews-slider/reviews-slider.component';
+import { CalendarAnchorDirective } from '../../calendar-anchor.directive';
 import { Course, CourseDate, courseBySlug, COURSES, upcomingCourseDates } from '../../education.data';
 import { coursePublicPath, EDUCATION_HUB_PATH } from '../../course-public-paths';
 import { educationCrumbs, breadcrumbJsonLd } from '../../edu-breadcrumb';
@@ -24,7 +25,7 @@ import {
 @Component({
   selector: 'app-course-detail-page',
   standalone: true,
-  imports: [RouterLink, FormsModule, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent],
+  imports: [RouterLink, FormsModule, EduNavComponent, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, CalendarAnchorDirective],
   templateUrl: './course-detail-page.component.html',
   styleUrls: ['../../edu-theme.scss']
 })

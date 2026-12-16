@@ -659,3 +659,8 @@ $sand: #efe6d6;
   color: var(--etrusca-navy-900);
   margin: 0 0 0.4rem;
 }
+
+/* Ancla #calendario (boton "Ver fechas disponibles" del hero): deja el titulo bajo el header fijo. */
+#calendario {
+  scroll-margin-top: 120px;
+}

@@ -6,6 +6,7 @@ import { EventService } from '../../../../../shared/kernel/services/event.servic
 import { CourseInterestModalComponent } from '../../components/course-interest-modal/course-interest-modal.component';
 import { PriceDisclaimerComponent } from '../../components/price-disclaimer/price-disclaimer.component';
 import { ReviewsSliderComponent } from '../../components/reviews-slider/reviews-slider.component';
+import { CalendarAnchorDirective } from '../../calendar-anchor.directive';
 import { CourseDate, courseBySlug } from '../../education.data';
 import { COURSE_PUBLIC_PATH_BY_SLUG } from '../../course-public-paths';
 import { EduCrumb, EDUCATION_HUB_PATH, educationCrumbs, breadcrumbJsonLd } from '../../edu-breadcrumb';
@@ -72,7 +73,7 @@ type RenderItem =
 @Component({
   selector: 'app-legacy-course-page',
   standalone: true,
-  imports: [RouterLink, FormsModule, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, SedeBacklinkComponent],
+  imports: [RouterLink, FormsModule, CourseInterestModalComponent, PriceDisclaimerComponent, ReviewsSliderComponent, SedeBacklinkComponent, CalendarAnchorDirective],
   templateUrl: './legacy-course-page.component.html',
   styleUrls: ['../../edu-theme.scss', './legacy-course-page.component.scss']
 })
