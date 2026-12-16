@@ -27,9 +27,9 @@ export class HomePageComponent implements OnInit, OnDestroy {
   protected readonly heroShowAllSlides = true; // LOCAL TEST slider 1x1 2026-11-09
   /** Desarrollo 2026-11-10: oculta del carrusel hero los slides de kits (La Fenice, Barista básico, Bubble Tea, Toddy 1 y 2) y, a petición de Héctor (t690u), también Hario. Poner true para reactivarlos. */
   protected readonly heroShowKitSlides = false;
-  /** Índices de indicadores solo para slides visibles. Con kits y Hario ocultos: Cursos 10% (1.º desde 2026-12-09, 10 s), Lucky, Calculadora de precios, Promociones, Aromas de invierno, CAFÉ ETRUSCA (6). Si heroShowKitSlides=true, son 12. */
+  /** Índices de indicadores solo para slides visibles. Con kits y Hario ocultos: Cursos 10% (1.º desde 2026-12-09, 10 s), Sabores de navidad David Rio (2.º, 2026-12-15), Lucky, Calculadora de precios, Promociones, Aromas de invierno, CAFÉ ETRUSCA (7). Si heroShowKitSlides=true, son 13. */
   protected get heroIndicatorIndexes(): number[] {
-    return this.heroShowKitSlides ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [0, 1, 2, 3, 4, 5];
+    return this.heroShowKitSlides ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [0, 1, 2, 3, 4, 5, 6];
   }
 
   /** Abre el chat de Lucky (widget en public/assets/js/lucky-widget.js). */
