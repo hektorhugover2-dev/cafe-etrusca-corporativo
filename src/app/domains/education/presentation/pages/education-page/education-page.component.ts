@@ -18,6 +18,7 @@ import {
   Barista
 } from '../../education.data';
 import { ReviewsSliderComponent } from '../../components/reviews-slider/reviews-slider.component';
+import { EduNavComponent } from '../../components/edu-nav/edu-nav.component';
 import { PATH_QUIZ, PATH_QUIZ_RESULTS, PATH_QUIZ_RESULTS_EXPERIENCIA, PathProfile, PathQuizResult } from '../../path-quiz.data';
 import { coursePublicPath } from '../../course-public-paths';
 import { ASSETS_BASE_URL } from '../../../../../shared/kernel/config/assets-url';
@@ -38,7 +39,7 @@ const KIND_ICONS: Record<string, string> = {
 @Component({
   selector: 'app-education-page',
   standalone: true,
-  imports: [RouterLink, CompromisoComponent, ScrollWaveComponent, CourseInterestModalComponent, ReviewsSliderComponent],
+  imports: [RouterLink, EduNavComponent, CompromisoComponent, ScrollWaveComponent, CourseInterestModalComponent, ReviewsSliderComponent],
   templateUrl: './education-page.component.html',
   styleUrls: ['../../edu-theme.scss', './education-page.component.scss']
 })

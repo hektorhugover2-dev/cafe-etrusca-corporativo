@@ -15,20 +15,35 @@
     <app-scroll-wave position="bottom" fillColor="#ffffff" [compact]="true"></app-scroll-wave>
   </section>
 
-  <section class="edu-section edu-offer-sec" id="oferta">
-    <p class="offer-intro">En Café Etrusca, nuestro compromiso es ofrecerte una amplia gama de <strong>opciones formativas</strong>. Contamos con <strong>Cursos, Talleres, Experiencias y Sesiones Sabatinas</strong>, cada uno diseñado para brindarte conocimiento de una manera única.</p>
-    <div class="edu-offer-wrap">
-      <div class="edu-offer">
-        @for (c of cats; track c.slug) {
-          <a class="edu-cat" [class]="c.slug" [routerLink]="['/educacion', c.slug]">
-            <span class="ico"><img [src]="c.icon" alt="Café con arte latte"></span>
-            <h2>{{ c.label }}</h2>
-          </a>
-        }
-      </div>
-      <div class="edu-offer-phone">
-        <img src="{{ assetsBase }}/images/educacion/quiz-phone-julio.webp" alt="Formación Café Etrusca">
-      </div>
+  <app-edu-nav></app-edu-nav>
+
+  <section class="edu-section edu-month-sec">
+    <header class="edu-heading">
+      <h2 class="section-title-center">Cursos recomendados</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sub">Descubre las opciones formativas que te recomendamos para ti.</p>
+    </header>
+    <div class="edu-cards">
+      @for (c of month; track c.slug; let i = $index) {
+        <article class="edu-card" [class]="'tone-' + c.kind">
+          <div class="media">
+            <span class="stripe" aria-hidden="true"></span>
+            <img [src]="c.image" [alt]="c.title">
+            <span class="ico"><img [src]="iconFor(c.kind)" alt=""></span>
+            <span class="kind">{{ c.kicker }}</span>
+          </div>
+          <div class="body">
+            <h3>{{ c.title }}</h3>
+            @if (c.clave) { <p class="edu-clave">Clave: {{ c.clave }}</p> }
+            <span class="rule" aria-hidden="true"></span>
+            <div class="meta">
+              <span>{{ c.duration }}</span>
+              <span>{{ c.hours }}</span>
+            </div>
+            <button type="button" class="btn-interest" (click)="openInterest(c)">Me interesa</button>
+          </div>
+        </article>
+      }
     </div>
   </section>
 
@@ -69,36 +84,6 @@
   </section>
 
   <app-compromiso></app-compromiso>
-
-  <section class="edu-section edu-month-sec">
-    <header class="edu-heading">
-      <h2 class="section-title-center">Este mes</h2>
-      <span class="rule" aria-hidden="true"></span>
-      <p class="sub">Descubre qué opciones formativas tenemos este mes para ti.</p>
-    </header>
-    <div class="edu-cards">
-      @for (c of month; track c.slug; let i = $index) {
-        <article class="edu-card" [class]="'tone-' + c.kind">
-          <div class="media">
-            <span class="stripe" aria-hidden="true"></span>
-            <img [src]="c.image" [alt]="c.title">
-            <span class="ico"><img [src]="iconFor(c.kind)" alt=""></span>
-            <span class="kind">{{ c.kicker }}</span>
-          </div>
-          <div class="body">
-            <h3>{{ c.title }}</h3>
-            @if (c.clave) { <p class="edu-clave">Clave: {{ c.clave }}</p> }
-            <span class="rule" aria-hidden="true"></span>
-            <div class="meta">
-              <span>{{ c.duration }}</span>
-              <span>{{ c.hours }}</span>
-            </div>
-            <button type="button" class="btn-interest" (click)="openInterest(c)">Me interesa</button>
-          </div>
-        </article>
-      }
-    </div>
-  </section>
 
   <section class="edu-section edu-quiz-sec">
     <header class="edu-heading">

@@ -226,7 +226,7 @@
 
 
 
-          <li class="nav-item dropdown custom-hover-dropdown mega-dropdown">
+          <li class="nav-item dropdown custom-hover-dropdown mega-dropdown" (mouseleave)="onEduMenuLeave()" (focusout)="onEduMenuFocusOut($event)">
 
             <a class="nav-link dropdown-toggle text-uppercase fw-bold text-white" href="#" id="navbarDropdownEducacion" role="button"
                routerLink="/cursos-para-baristas-y-talleres-para-cafeterias"
@@ -252,7 +252,7 @@
                     </a>
                   @for (c of eduCats; track c.id) {
                     <a class="mega-cat" [class.active]="eduPanel === c.id" [attr.data-tone]="c.tone"
-                       [routerLink]="c.link" (mouseenter)="eduPanel = c.id" (click)="eduPanel = c.id">
+                       [routerLink]="c.link" (mouseenter)="onEduCatEnter(c.id)" (focus)="onEduCatEnter(c.id)" (click)="eduPanel = c.id">
                       <span class="mega-bar"></span>
                       <span class="mega-cup" aria-hidden="true">
                         @if (c.icon) {
@@ -268,7 +268,7 @@
 
 
                 <div class="mega-main mega-main--edu">
-                  @if (!isEduSection) {
+                  @if (!showEduPanels) {
                                         <h3 class="mega-panel-title te-recomendamos-title">
                       <span class="mega-bottle" aria-hidden="true">
                         <img class="mega-cup-ico" src="/assets/images/educacion/nav-linea/cat-recomendados-negro.webp" alt="Te recomendamos" width="40" height="40">
@@ -314,8 +314,8 @@
                   }
                 </div>
 
-                <aside class="mega-side" [class.mega-side-edu]="isEduSection">
-                  @if (!isEduSection) {
+                <aside class="mega-side" [class.mega-side-edu]="showEduPanels">
+                  @if (!showEduPanels) {
                     <h3 class="mega-gold">Producto destacado</h3>
                     <div class="mega-feat">
                       <div class="mega-feat-img">

@@ -52,6 +52,43 @@ export class HeaderComponent implements OnDestroy {
   eduPanel = 'cursos';
   /** true when URL is /educacion/:kind (or deeper). Hub uses the recommend layout. */
   isEduSection = false;
+  /**
+   * Desktop: true cuando el cursor o el foco pasa por Cursos/Talleres/Experiencias/Sesiones.
+   * Fuera de /educacion/:kind permite mostrar el panel de esa categoría (como en Productos)
+   * en lugar de "Te recomendamos"; se reinicia al salir del mega menú de Educación.
+   */
+  eduPreview = false;
+
+  /** Panel de categoría visible: siempre en /educacion/:kind; en el resto, al pasar por el submenú. */
+  get showEduPanels(): boolean {
+    return this.isEduSection || this.eduPreview;
+  }
+
+  /** Desktop: al pasar el cursor o el foco por una categoría de Educación se abre su panel. */
+  onEduCatEnter(id: string) {
+    if (typeof window !== 'undefined' && window.innerWidth < 992) return;
+    this.eduPanel = id;
+    this.eduPreview = true;
+  }
+
+  /** Al salir con el cursor del mega menú de Educación se vuelve al estado según la URL. */
+  onEduMenuLeave() {
+    this.resetEduPreview();
+  }
+
+  /** Al salir el foco (Tab) del mega menú de Educación se vuelve al estado según la URL. */
+  onEduMenuFocusOut(ev: FocusEvent) {
+    const host = ev.currentTarget as HTMLElement | null;
+    const next = ev.relatedTarget as Node | null;
+    if (host && next && host.contains(next)) return;
+    this.resetEduPreview();
+  }
+
+  private resetEduPreview() {
+    if (!this.eduPreview) return;
+    this.eduPreview = false;
+    this.syncEduFromUrl(this.router.url);
+  }
   private sub: Subscription;
 
   
@@ -272,6 +309,7 @@ export class HeaderComponent implements OnDestroy {
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
       this.syncProductPanelFromUrl(this.router.url);
+        this.eduPreview = false;
         this.syncEduFromUrl(this.router.url);
         this.isHome = this.isHomeUrl(e.urlAfterRedirects);
         this.insumoHighlight = null;
