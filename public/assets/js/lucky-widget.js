@@ -20,7 +20,7 @@
   var SESSION_KEY = 'lucky-chat-session-id';
   var HISTORY_KEY = 'lucky-chat-history';
   var NAVY = '#070C3B';
-  var ASSET_AVATAR = '/assets/images/chat/lucky.jpg';
+  var ASSET_AVATAR = 'https://imagenes.cafeetrusca.com/corporativo/assets/images/chat/lucky-chat-navideno-2026-12-17.webp';
   var VIDEOS = [
     'https://imagenes.cafeetrusca.com/corporativo/assets/videos/elia/elia-1.mp4',
     'https://intranet.cafeetrusca.com/video/elia-2.mp4?v=1.2',
