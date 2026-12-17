@@ -240,7 +240,7 @@ export class HomePageComponent implements OnInit, OnDestroy {
     //   alt: 'Mujer con cabello rosa sosteniendo dos latas ChillOut Mix de dulce de calabaza y chocomenta'
     // }
   ];
-  // Facebook e Instagram: los 7 y 6 más recientes (Instagram omite los posts fijados). Actualizado 2026-12-17.
+  // Facebook e Instagram: los 7 más recientes de Facebook y los 6 más recientes de Instagram + el post fijado de Mejores Empresas Mexicanas (priorizado). Actualizado 2026-12-17.
   // Las imágenes nuevas (2026-12-17) ya están en R2 y se cargan desde assetsBase como las demás.
   // barista-champ-global-coffee-awards-2026-silver.webp y taller-mixologia-cafe-etrusca.webp se conservan en R2; ya no entran en la rotación por no estar entre esos posts.
   readonly ultimosFacebook: { url: string; image: string; title: string; alt: string; group?: string }[] = [
@@ -292,7 +292,15 @@ export class HomePageComponent implements OnInit, OnDestroy {
       group: 'barista-champ'
     }
   ];
-  readonly ultimosInstagram: { url: string; image: string; title: string; alt: string; group?: string }[] = [
+  readonly ultimosInstagram: { url: string; image: string; title: string; alt: string; group?: string; weight?: number; featured?: boolean }[] = [
+    {
+      url: 'https://www.instagram.com/cafe.etrusca/p/DgiMN-rn5iu/',
+      image: 'instagram-mejores-empresas-mexicanas-2026-12-17.webp',
+      title: 'Reconocimiento como parte de Mejores Empresas Mexicanas',
+      alt: 'El director de Café Etrusca con traje oscuro sosteniendo el trofeo de Mejores Empresas Mexicanas frente al escenario de Café Etrusca',
+      weight: 6,
+      featured: true
+    },
     {
       url: 'https://www.instagram.com/reel/DhBO-XikxGx/',
       image: 'instagram-tapioca-chillout-40-descuento-2026-12-17.webp',
@@ -351,7 +359,18 @@ export class HomePageComponent implements OnInit, OnDestroy {
         a.title.trim().toLowerCase() === b.title.trim().toLowerCase() ||
         // Mismo grupo visual (p. ej. cursos con el mismo barista, promos de tapioca 40%).
         Boolean(a.group && b.group && a.group === b.group);
-      const pick = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)];
+      const pickWeighted = <T extends { weight?: number }>(
+        items: T[],
+        weightOf: (item: T) => number = (item) => Math.max(1, item.weight ?? 1)
+      ): T => {
+        const total = items.reduce((sum, item) => sum + weightOf(item), 0);
+        let r = Math.random() * total;
+        for (const item of items) {
+          r -= weightOf(item);
+          if (r < 0) return item;
+        }
+        return items[items.length - 1];
+      };
       // Recuerda en sessionStorage lo mostrado en la visita anterior para no repetirlo
       // en la misma red al recargar. Si no hay storage (SSR, modo privado), sigue sin memoria.
       const storageKey = 'etrusca-home-ultimos-videos';
@@ -364,21 +383,32 @@ export class HomePageComponent implements OnInit, OnDestroy {
       } catch {
         previous = {};
       }
-      const pickAvoiding = <T extends { url: string; image: string; title: string; group?: string }>(
+      const pickAvoiding = <T extends { url: string; image: string; title: string; group?: string; weight?: number; featured?: boolean }>(
         items: T[],
         taken: T[],
         previousUrl?: string
       ): T => {
         const free = items.filter((item) => !taken.some((t) => sameContent(item, t)));
-        const fresh = previousUrl ? free.filter((item) => item.url !== previousUrl) : free;
+        // En la primera visita de la sesión priorizamos el post destacado (p. ej. premio MEM).
+        if (!previousUrl) {
+          const featured = free.find((item) => item.featured);
+          if (featured) return featured;
+        }
+        // Los posts destacados siguen elegibles al recargar (con peso reducido si acaban de salir)
+        // para aparecer con mayor frecuencia sin congelar la rotación de los demás posts.
+        const fresh = previousUrl ? free.filter((item) => item.featured || item.url !== previousUrl) : free;
         const prevItem = previousUrl ? items.find((item) => item.url === previousUrl) : undefined;
-        const freshGroup = prevItem && prevItem.group ? fresh.filter((item) => item.group !== prevItem.group) : fresh;
+        const freshGroup = prevItem && prevItem.group ? fresh.filter((item) => item.featured || item.group !== prevItem.group) : fresh;
+        const weightOf = (item: T) => {
+          const base = Math.max(1, item.weight ?? 1);
+          return item.featured && previousUrl === item.url ? Math.max(1, Math.floor(base / 2)) : base;
+        };
         // Prioridad: no repetir tema entre redes; luego no repetir lo de la recarga anterior
         // (ni otro post del mismo grupo visual); si no queda opción, se permite repetir.
-        if (freshGroup.length) return pick(freshGroup);
-        if (fresh.length) return pick(fresh);
-        if (free.length) return pick(free);
-        return pick(items);
+        if (freshGroup.length) return pickWeighted(freshGroup, weightOf);
+        if (fresh.length) return pickWeighted(fresh, weightOf);
+        if (free.length) return pickWeighted(free, weightOf);
+        return pickWeighted(items, weightOf);
       };
       this.selectedInstagram = pickAvoiding(this.ultimosInstagram, [], previous.instagram);
       this.selectedFacebook = pickAvoiding(this.ultimosFacebook, [this.selectedInstagram], previous.facebook);
