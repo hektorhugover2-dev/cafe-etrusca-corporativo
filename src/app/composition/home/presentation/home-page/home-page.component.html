@@ -435,7 +435,7 @@
         <div class="col-6 col-md-3">
           <a [href]="selectedTiktok.url" target="_blank" class="video-card d-block text-decoration-none">
             <div class="video-thumb position-relative">
-              <img [src]="assetsBase + '/images/' + selectedTiktok.image" [alt]="selectedTiktok.alt" class="w-100 h-100 object-fit-cover rounded-3" 
+              <img [src]="socialImage(selectedTiktok.image)" [alt]="selectedTiktok.alt" class="w-100 h-100 object-fit-cover rounded-3" 
                    onerror="this.src='https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=500&fit=crop'">
               <div class="play-overlay">
                 <div class="play-btn">
@@ -453,7 +453,7 @@
         <div class="col-6 col-md-3">
           <a [href]="selectedInstagram.url" target="_blank" class="video-card d-block text-decoration-none">
             <div class="video-thumb position-relative">
-              <img [src]="assetsBase + '/images/' + selectedInstagram.image" [alt]="selectedInstagram.alt" class="w-100 h-100 object-fit-cover rounded-3" 
+              <img [src]="socialImage(selectedInstagram.image)" [alt]="selectedInstagram.alt" class="w-100 h-100 object-fit-cover rounded-3" 
                    onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=500&fit=crop'">
               <div class="play-overlay">
                 <div class="play-btn">
@@ -468,7 +468,7 @@
         <div class="col-6 col-md-3">
           <a [href]="selectedFacebook.url" target="_blank" class="video-card d-block text-decoration-none">
             <div class="video-thumb position-relative">
-              <img [src]="assetsBase + '/images/' + selectedFacebook.image" [alt]="selectedFacebook.alt" class="w-100 h-100 object-fit-cover rounded-3"
+              <img [src]="socialImage(selectedFacebook.image)" [alt]="selectedFacebook.alt" class="w-100 h-100 object-fit-cover rounded-3"
                    onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=500&fit=crop'">
               <div class="play-overlay">
                 <div class="play-btn">

@@ -23,6 +23,13 @@ import { Recipe, publishedRecipes } from '../../../../domains/catalog/presentati
 export class HomePageComponent implements OnInit, OnDestroy {
   /** Base de imágenes/videos (CDN R2 o /assets local). Ver assets-url.ts */
   protected readonly assetsBase = ASSETS_BASE_URL;
+  /**
+   * Imagen de las tarjetas de Últimos videos. Las nuevas (2026-12-17) guardan la ruta local
+   * completa (/assets/images/...) porque aún no se suben a R2; las anteriores siguen en el CDN.
+   */
+  protected socialImage(image: string): string {
+    return image.startsWith('/') ? image : `${this.assetsBase}/images/${image}`;
+  }
   /** Hero: false = solo el slide "CAFE ETRUSCA" (sin dots/flechas/autoplay). true = reactiva los 7 slides. */
   protected readonly heroShowAllSlides = true; // LOCAL TEST slider 1x1 2026-11-09
   /** Desarrollo 2026-11-10: oculta del carrusel hero los slides de kits (La Fenice, Barista básico, Bubble Tea, Toddy 1 y 2) y, a petición de Héctor (t690u), también Hario. Poner true para reactivarlos. */
@@ -175,7 +182,14 @@ export class HomePageComponent implements OnInit, OnDestroy {
 
   // Últimos videos: el sorteo corre en el navegador (afterNextRender) para que
   // cambie al recargar. En SSR/prerender se usa el primer elemento de cada lista.
-  readonly ultimosTiktok: { url: string; image: string; title: string; alt: string }[] = [
+  readonly ultimosTiktok: { url: string; image: string; title: string; alt: string; group?: string }[] = [
+    {
+      url: 'https://www.tiktok.com/@cafe_etrusca/video/7719989012454214964',
+      image: 'tiktok-tapioca-chillout-40-descuento-2026-12-17.webp',
+      title: 'Tapioca ChillOut al 40% de descuento',
+      alt: 'Bebida con tapioca ChillOut mientras se vierte leche desde una jarra, con el texto 40% de descuento Tapioca de ChillOut',
+      group: 'tapioca-40'
+    },
     {
       url: 'https://www.tiktok.com/@cafe_etrusca/video/7712939969999850760',
       image: 'tiktok-llego-la-navidad-a-cafe-etrusca-2026-11-27.webp',
@@ -226,88 +240,99 @@ export class HomePageComponent implements OnInit, OnDestroy {
     //   alt: 'Mujer con cabello rosa sosteniendo dos latas ChillOut Mix de dulce de calabaza y chocomenta'
     // }
   ];
-  // Facebook e Instagram: los 7 y 6 más recientes (Instagram omite el post fijado).
+  // Facebook e Instagram: los 7 y 6 más recientes (Instagram omite los posts fijados). Actualizado 2026-12-17.
+  // Las imágenes nuevas (2026-12-17) ya están en R2 y se cargan desde assetsBase como las demás.
   // barista-champ-global-coffee-awards-2026-silver.webp y taller-mixologia-cafe-etrusca.webp se conservan en R2; ya no entran en la rotación por no estar entre esos posts.
-  readonly ultimosFacebook: { url: string; image: string; title: string; alt: string }[] = [
+  readonly ultimosFacebook: { url: string; image: string; title: string; alt: string; group?: string }[] = [
     {
-      url: 'https://www.facebook.com/cafeetrusca/videos/2235746197345255/',
-      image: 'facebook-travesias-del-sabor-programa-de-cumplimiento-2026-11-26.webp',
-      title: 'EP. 27 | Travesías del sabor | ¿Qué es el programa de cumplimiento? (José Antonio Oloarte)',
-      alt: 'Arte del episodio 27 de Travesías del Sabor: un hombre de lentes y polo gris junto al logo de dos tazas y el título ¿Qué es el programa de cumplimiento?'
+      url: 'https://www.facebook.com/reel/2296172007915966/',
+      image: 'facebook-tapioca-chillout-40-descuento-2026-12-17.webp',
+      title: '¡Una bebida con tapioca siempre es una buena idea!',
+      alt: 'Tapioca en un vaso de doble pared junto a una botella de jarabe Torani Maple y un vaso con agua',
+      group: 'tapioca-40'
     },
     {
-      url: 'https://www.facebook.com/cafeetrusca/videos/1465920555707029/',
-      image: 'facebook-curso-barista-especializado-calidad-bebidas-2026-11-23.webp',
-      title: '¿Tus bebidas siempre tienen la calidad que buscas?',
-      alt: 'Mano con tatuajes, entre ellos un corazón en un dedo, junto a un molino o máquina de espresso en una barra poco iluminada'
+      url: 'https://www.facebook.com/cafeetrusca/posts/pfbid0J5zHQ2jL3KWUH41Vgp2JZgqfQbuZmEDCvH5se7CiGVmi2CANnmxanWne3TzHVg79l',
+      image: 'facebook-innovacion-economia-industria-cafe-2026-12-17.webp',
+      title: '¿Cómo influye la innovación en la economía de la industria del café?',
+      alt: 'Cartel de Etrus Class: Protege tu inversión, servicio y mantenimiento, con Osmar Ramírez, 17 de diciembre, 2:00 a 2:30 p. m., en vivo por Facebook'
     },
     {
-      url: 'https://www.facebook.com/cafeetrusca/posts/pfbid02ApK68K3udPZcwu5hjLh9n1onV2mUJNdneRFndgf8wFkkCNpmZPxb4xrEXnsn3a3Bl',
-      image: 'facebook-taller-mixologia-7-tecnicas.webp',
-      title: '7 técnicas. Nuevas combinaciones.',
-      alt: 'Mano sirviendo un cóctel rojo en copa, taller de mixología de Café Etrusca'
+      url: 'https://www.facebook.com/cafeetrusca/posts/pfbid0Hxztu4Rkd7mqPPJyuam7rtik7dophwgjqWe2PfgvyFMbpvgrNe2Ugwgr1voRKzssl',
+      image: 'facebook-compromiso-promociones-2026-12-17.webp',
+      title: 'No puedo, tengo un compromiso… ¡con las promociones de Café Etrusca!',
+      alt: 'Jarabe Torani Maple, jarabe de frambuesa, matcha kiwi y bolsa ChillOut Cookies & cream sobre nieve, con el texto No puedo, tengo un compromiso: promociones Café Etrusca'
     },
     {
-      url: 'https://www.facebook.com/cafeetrusca/videos/1194390896354141/',
-      image: 'facebook-programa-24-marca-negocios-eventos.webp',
-      title: 'Programa 24 | Tu marca en negocios o eventos corporativos',
-      alt: 'Hombre en un escritorio de madera durante una transmisión de Café Etrusca'
+      url: 'https://www.facebook.com/reel/1667383994874648/',
+      image: 'facebook-cursos-10-descuento-2026-12-17.webp',
+      title: '¡Es momento de invertir en lo que te apasiona!',
+      alt: 'Barista con chaleco de Café Etrusca preparando matcha junto a una jarra dorada y el texto Curso de mixología',
+      group: 'cursos-barista'
     },
     {
-      url: 'https://www.facebook.com/reel/2051234655566314/',
-      image: 'instagram-todo-lo-que-tu-negocio-necesita.webp',
-      title: '¡Todo lo que tu negocio necesita está a un clic de distancia!',
-      alt: 'Mujer de cabello rosa junto a un anaquel de productos en una sucursal de Café Etrusca'
+      url: 'https://www.facebook.com/reel/1520704809988784/',
+      // Miniatura: portada oficial de Instagram del mismo reel (ya en R2); el fotograma de Facebook salía oscuro y movido.
+      image: 'instagram-curso-brew-bar-extraccion-2026-12-17.webp',
+      title: 'Cada detalle cuenta para conseguir una buena extracción',
+      alt: 'Barista con chaleco de Café Etrusca abriendo una bolsa amarilla de café y el texto Curso Brew Bar',
+      group: 'cursos-barista'
     },
     {
-      url: 'https://www.facebook.com/cafeetrusca/posts/pfbid0AdHNVq5jTGYezQsMtjJ1fg9aihZKbr9b67zkNe1VfAhAviFeVk5Vby3PTJjW6Ewrl',
-      image: 'facebook-etrusclass-haz-que-tu-marca-llegue.webp',
-      title: '¡Haz que tu marca llegue más lejos!',
-      alt: 'Cartel del webinar Etrusclass con Fernando Cruz, 19 de noviembre, de 2:00 a 2:30 p.m.'
+      url: 'https://www.facebook.com/reel/2340759683440597/',
+      image: 'facebook-programa-28-gradios-cafe-erika-chagoya-2026-12-17.webp',
+      title: 'Programa 28 | Gradios Café con Erika Chagoya León',
+      alt: 'Dos mujeres conversando frente a un micrófono durante el programa 28 con Gradios Café'
     },
     {
-      url: 'https://www.facebook.com/reel/1167640925608344/',
-      image: 'instagram-etrusca-comercial-asesoria.webp',
-      title: 'Desde café e insumos hasta equipos, accesorios, capacitación y asesoría',
-      alt: 'Hombre con chaqueta del 30 aniversario de Café Etrusca y el texto Con Etrusca Comercial, no vayas a ciegas'
+      url: 'https://www.facebook.com/reel/1190690616944946/',
+      image: 'facebook-barista-champ-cafe-mexicano-2026-12-17.webp',
+      title: 'Barista Champ, café mexicano',
+      alt: 'Bolsa de café Barista Champ con el texto Barista Champ nace con el compromiso',
+      group: 'barista-champ'
     }
   ];
-  readonly ultimosInstagram: { url: string; image: string; title: string; alt: string }[] = [
+  readonly ultimosInstagram: { url: string; image: string; title: string; alt: string; group?: string }[] = [
     {
-      url: 'https://www.instagram.com/p/Df-scoVCOTm/',
-      image: 'instagram-limpieza-equipo-urnex.webp',
-      title: '¿Sientes que tu café ya no sabe igual?',
-      alt: 'Logo Urnex y texto sobre la limpieza del equipo de café, con un producto Urnex a la derecha'
+      url: 'https://www.instagram.com/reel/DhBO-XikxGx/',
+      image: 'instagram-tapioca-chillout-40-descuento-2026-12-17.webp',
+      title: '¡Una bebida con tapioca siempre es una buena idea!',
+      alt: 'Bebida con tapioca ChillOut mientras se vierte leche desde una jarra, con el texto 40% de descuento Tapioca de ChillOut',
+      group: 'tapioca-40'
     },
     {
-      url: 'https://www.instagram.com/p/Df8lCe9FATq/',
-      image: 'instagram-taller-mixologia-7-tecnicas.webp',
-      title: '7 técnicas. Nuevas combinaciones.',
-      alt: 'Mano con tatuaje de flor vertiendo de un shaker, arte del taller de mixología'
+      url: 'https://www.instagram.com/p/Dg8Qv5hCdSj/',
+      image: 'instagram-david-rio-sabores-de-navidad-2026-12-17.webp',
+      title: 'Pequeños detalles que llenan de sabor la temporada',
+      alt: 'Latas de David Rio con moños rosas sobre un fondo nevado y el texto Sabores de navidad'
     },
     {
-      url: 'https://www.instagram.com/reel/Df5_VdYk13V/',
-      image: 'instagram-todo-lo-que-tu-negocio-necesita.webp',
-      title: '¡Todo lo que tu negocio necesita está a un clic de distancia!',
-      alt: 'Mujer de cabello rosa junto a un anaquel de productos en una sucursal de Café Etrusca'
+      url: 'https://www.instagram.com/reel/Dg6IwR8GfZO/',
+      image: 'instagram-cursos-10-descuento-2026-12-17.webp',
+      title: 'Es momento de invertir en lo que te apasiona',
+      alt: 'Barista con chaleco de Café Etrusca preparando matcha y el texto Curso de mixología',
+      group: 'cursos-barista'
     },
     {
-      url: 'https://www.instagram.com/reel/Df3S0PPnH4N/',
-      image: 'instagram-etrusca-comercial-asesoria.webp',
-      title: 'Desde café e insumos hasta equipos, accesorios, capacitación y asesoría',
-      alt: 'Hombre con chaqueta del 30 aniversario de Café Etrusca y el texto Con Etrusca Comercial, no vayas a ciegas'
+      url: 'https://www.instagram.com/reel/Dg3qnOXDjyr/',
+      image: 'instagram-curso-brew-bar-extraccion-2026-12-17.webp',
+      title: 'Cada detalle cuenta para conseguir una buena extracción',
+      alt: 'Barista con chaleco de Café Etrusca abriendo una bolsa amarilla de café y el texto Curso Brew Bar',
+      group: 'cursos-barista'
     },
     {
-      url: 'https://www.instagram.com/p/Df2obVdFMuX/',
-      image: 'instagram-si-tuvieras-que-elegir-uno.webp',
-      title: 'Si tuvieras que elegir uno…',
-      alt: 'Mujer bebiendo de un vaso junto a un empaque ChillOut Mix cúrcuma latte'
+      url: 'https://www.instagram.com/p/Dgx9kOgnFnL/',
+      image: 'instagram-antojo-con-descuento-chillout-tapioca-2026-12-17.webp',
+      title: 'Un antojo con descuento sabe mejor',
+      alt: 'Perlas de tapioca cayendo en una bebida con el texto ChillOut Tapioca 40% de descuento',
+      group: 'tapioca-40'
     },
     {
-      url: 'https://www.instagram.com/p/DfyNFt4CVKk/',
-      image: 'instagram-interes-por-el-cafe-conocimientos.webp',
-      title: '¿Te gustaría convertir tu interés por el café en nuevos conocimientos?',
-      alt: 'Vertido de leche sobre un latte art de Café Etrusca'
+      url: 'https://www.instagram.com/reel/DgwK9hpnDjW/',
+      image: 'instagram-barista-champ-cafe-mexicano-2026-12-17.webp',
+      title: 'Barista Champ y el café mexicano',
+      alt: 'Medalla dorada Monde Selection Gold 2026',
+      group: 'barista-champ'
     }
   ];
   selectedTiktok = this.ultimosTiktok[0];
@@ -316,28 +341,61 @@ export class HomePageComponent implements OnInit, OnDestroy {
 
   constructor() {
     afterNextRender(() => {
-      const stem = (image: string) => image.replace(/^(tiktok|instagram|facebook)-/i, "").toLowerCase();
+      const stem = (image: string) => image.replace(/^.*\//, "").replace(/^(tiktok|instagram|facebook)-/i, "").toLowerCase();
       const sameContent = (
-        a: { image: string; title: string },
-        b: { image: string; title: string }
+        a: { image: string; title: string; group?: string },
+        b: { image: string; title: string; group?: string }
       ) =>
         a.image === b.image ||
         stem(a.image) === stem(b.image) ||
-        a.title.trim().toLowerCase() === b.title.trim().toLowerCase();
+        a.title.trim().toLowerCase() === b.title.trim().toLowerCase() ||
+        // Mismo grupo visual (p. ej. cursos con el mismo barista, promos de tapioca 40%).
+        Boolean(a.group && b.group && a.group === b.group);
       const pick = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)];
-      const pickAvoiding = <T extends { image: string; title: string }>(
+      // Recuerda en sessionStorage lo mostrado en la visita anterior para no repetirlo
+      // en la misma red al recargar. Si no hay storage (SSR, modo privado), sigue sin memoria.
+      const storageKey = 'etrusca-home-ultimos-videos';
+      type Shown = { tiktok?: string; instagram?: string; facebook?: string };
+      let previous: Shown = {};
+      try {
+        const raw = sessionStorage.getItem(storageKey);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === 'object') previous = parsed as Shown;
+      } catch {
+        previous = {};
+      }
+      const pickAvoiding = <T extends { url: string; image: string; title: string; group?: string }>(
         items: T[],
-        taken: T[]
+        taken: T[],
+        previousUrl?: string
       ): T => {
-        const available = items.filter((item) => !taken.some((t) => sameContent(item, t)));
-        return pick(available.length ? available : items);
+        const free = items.filter((item) => !taken.some((t) => sameContent(item, t)));
+        const fresh = previousUrl ? free.filter((item) => item.url !== previousUrl) : free;
+        const prevItem = previousUrl ? items.find((item) => item.url === previousUrl) : undefined;
+        const freshGroup = prevItem && prevItem.group ? fresh.filter((item) => item.group !== prevItem.group) : fresh;
+        // Prioridad: no repetir tema entre redes; luego no repetir lo de la recarga anterior
+        // (ni otro post del mismo grupo visual); si no queda opción, se permite repetir.
+        if (freshGroup.length) return pick(freshGroup);
+        if (fresh.length) return pick(fresh);
+        if (free.length) return pick(free);
+        return pick(items);
       };
-      this.selectedInstagram = pick(this.ultimosInstagram);
-      this.selectedFacebook = pickAvoiding(this.ultimosFacebook, [this.selectedInstagram]);
+      this.selectedInstagram = pickAvoiding(this.ultimosInstagram, [], previous.instagram);
+      this.selectedFacebook = pickAvoiding(this.ultimosFacebook, [this.selectedInstagram], previous.facebook);
       this.selectedTiktok = pickAvoiding(this.ultimosTiktok, [
         this.selectedInstagram,
         this.selectedFacebook
-      ]);
+      ], previous.tiktok);
+      try {
+        const shown: Shown = {
+          tiktok: this.selectedTiktok.url,
+          instagram: this.selectedInstagram.url,
+          facebook: this.selectedFacebook.url
+        };
+        sessionStorage.setItem(storageKey, JSON.stringify(shown));
+      } catch {
+        // Sin sessionStorage: la rotación sigue funcionando sin memoria.
+      }
     });
   }
 
