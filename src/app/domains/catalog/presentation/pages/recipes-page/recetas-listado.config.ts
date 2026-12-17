@@ -168,6 +168,13 @@ export const RECETA_FILTROS: Record<string, RecetaFiltros> = {
   'cappuccino-sin-culpa': { tipos: ['cafe'], temperatura: 'frio', temporadas: ['primavera', 'verano'] },
   'horchata-coco-fria': { tipos: [], temperatura: 'frio', temporadas: ['verano'] },
   'te-helado-fresco': { tipos: ['te'], temperatura: 'frio', temporadas: ['primavera', 'verano'] },
+  /* Recetario ChillOut leche condensada (14-dic-2026; el PDF no indica temporada) */
+  'pistache-condensado-latte-360ml': { tipos: [], temperatura: 'caliente', temporadas: [] },
+  'beso-de-angel-360ml': { tipos: ['bubble-tea'], temperatura: 'frio', temporadas: [] },
+  'bomboncito-300ml': { tipos: ['cafe'], temperatura: 'caliente', temporadas: [] },
+  'bubble-blue-matcha-480ml': { tipos: ['matcha', 'bubble-tea'], temperatura: 'frio', temporadas: [] },
+  'matcha-coco-diamond-480ml': { tipos: ['matcha'], temperatura: 'frio', temporadas: [] },
+  'tirami-foam-latte-360ml': { tipos: ['cafe'], temperatura: 'caliente', temporadas: [] },
 
   /* Otras */
   'smoothie-pina-durazno': { tipos: [], temperatura: 'frio', temporadas: ['primavera', 'verano'] },

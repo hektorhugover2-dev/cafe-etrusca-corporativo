@@ -245,6 +245,34 @@ export class PriceCalculatorPageComponent implements OnInit {
         rows.push({ name: parsed[3], sap: null, qty: parseFloat(parsed[1].replace(',', '.')), unit: u.startsWith('p') ? 'pza' : u === 'gr' ? 'g' : u, manualCost: 0 });
       }
     }
+    // Bubble Blue matcha: sus ingredientes llevan el prefijo «Frappé 1:» / «Frappé 2:» (texto del PDF),
+    // por eso la leche y los hielos sin código no se reconocían. Solo en esta receta se leen sin el prefijo
+    // y se insertan en el mismo orden de la receta. No afecta a otras recetas.
+    if (r.slug === 'bubble-blue-matcha-480ml') {
+      const list = r.ingredients || [];
+      const rebuilt: IngRow[] = [];
+      let k = 0;
+      for (const ing of list) {
+        const s = sap.find((x) => x.ingredient === ing);
+        const plain = /^\s*[\d.,]+\s*(ml|g|gr|piezas?|pzas?)?\s*(?:de\s+)?/i.test(ing);
+        if (s || plain) {
+          if (k < rows.length) rebuilt.push(rows[k++]);
+          continue;
+        }
+        const pre = ing.match(/^\s*Frapp[eé]\s*[12]\s*:\s*(.+)$/i);
+        if (!pre) continue;
+        const p = pre[1].match(/^\s*([\d.,]+)\s*(ml|g|gr|piezas?|pzas?)\s*(?:de\s+)?(.*)$/i);
+        if (p) {
+          const u = p[2].toLowerCase();
+          rebuilt.push({ name: p[3], sap: null, qty: parseFloat(p[1].replace(',', '.')), unit: u.startsWith('p') ? 'pza' : u === 'gr' ? 'g' : u, manualCost: 0 });
+        } else if (/hielos?\b/i.test(pre[1])) {
+          rebuilt.push({ name: ing, sap: null, qty: 0, unit: 'pza', manualCost: 0 });
+        }
+      }
+      while (k < rows.length) rebuilt.push(rows[k++]);
+      rows.length = 0;
+      rows.push(...rebuilt);
+    }
     this.rows = rows;
     if (scroll && this.isBrowser) {
       this.router.navigate([], { queryParams: { receta: r.slug }, queryParamsHandling: 'merge', replaceUrl: true });

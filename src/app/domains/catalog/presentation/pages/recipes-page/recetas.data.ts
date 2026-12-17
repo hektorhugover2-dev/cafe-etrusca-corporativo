@@ -4738,6 +4738,353 @@ export const RECIPES: Recipe[] = [
     published: true
   },
   {
+    slug: 'pistache-condensado-latte-360ml',
+    // Recetario ChillOut leche condensada (PDF de Héctor, 14-dic-2026).
+    sapIngredients: [
+      { ingredient: "30 g de ChillOut Mix leche condensada", sap: "IBP-253", qty: 30, unit: "g", confidence: "alta" },
+      { ingredient: "20 g de ChillOut Mix pistache", sap: "IBP-247", qty: 20, unit: "g" }
+    ],
+    title: 'Pistache',
+    titleAccent: 'condensado latte',
+    kicker: 'Recetas ChillOut',
+    category: 'Bebidas calientes',
+    collection: 'chillout',
+    origin: 'calabaza',
+    summary: 'Latte 360 ml con ChillOut Mix leche condensada, ChillOut Mix pistache y leche espumada.',
+    image: `${ASSETS_BASE_URL}/images/recetas/chillout/pistache-condensado-latte-leche-condensada-chillout.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/chillout/pistache-condensado-latte-leche-condensada-chillout.webp`,
+    tone: 'lime',
+    brand: 'ChillOut',
+    yield: '360 ml',
+    time: '3-5 minutos',
+    difficulty: 'Fácil',
+    bubble: 'Recetario ChillOut',
+    ingredients: [
+      '30 g de ChillOut Mix leche condensada',
+      '20 g de ChillOut Mix pistache',
+      '250 ml de leche',
+      '60 ml de agua caliente (para diluir el pistache)'
+    ],
+    steps: [
+      {
+        title: 'Diluye',
+        text: 'Diluye los 20 g del polvo sabor pistache con 60 ml de agua caliente y reserva.',
+        tone: 'yellow',
+        icon: ICO.base
+      },
+      {
+        title: 'Espuma',
+        text: 'Espuma la leche junto con el polvo sabor leche condensada hasta obtener la temperatura deseada.',
+        tone: 'pink',
+        icon: ICO.blend
+      },
+      {
+        title: 'Sirve',
+        text: 'En el vaso de tu preferencia agrega la dilución de pistache y después la leche espumada.',
+        tone: 'blue',
+        icon: ICO.finish
+      }
+    ],
+    seo: {
+      title: 'Receta Pistache condensado latte 360 ml | ChillOut | Café Etrusca',
+      description: 'Latte 360 ml con ChillOut Mix leche condensada, ChillOut Mix pistache y leche espumada. Receta ChillOut de Café Etrusca.',
+      keywords: 'pistache condensado latte, latte de pistache, ChillOut Mix leche condensada, ChillOut Mix pistache, ChillOut, Café Etrusca'
+    },
+    datePublished: '2026-12-14',
+    published: true
+  },
+  {
+    slug: 'beso-de-angel-360ml',
+    // Recetario ChillOut leche condensada (PDF de Héctor, 14-dic-2026).
+    sapIngredients: [
+      { ingredient: "40 g de ChillOut Mix leche condensada", sap: "IBP-253", qty: 40, unit: "g", confidence: "alta" },
+      { ingredient: "30 g de ChillOut Jam cereza", sap: "IPC-104", qty: 30, unit: "g" },
+      { ingredient: "30 g de ChillOut Pearls cereza", sap: "ICT-040", qty: 30, unit: "g", confidence: "media" }
+    ],
+    title: 'Beso de',
+    titleAccent: 'ángel',
+    kicker: 'Recetas ChillOut',
+    category: 'Bebidas frías',
+    collection: 'chillout',
+    origin: 'verano-2026',
+    summary: 'Bebida fría 360 ml con ChillOut Mix leche condensada, ChillOut Jam cereza, ChillOut Pearls cereza, leche evaporada y leche.',
+    image: `${ASSETS_BASE_URL}/images/recetas/chillout/beso-de-angel-leche-condensada-chillout.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/chillout/beso-de-angel-leche-condensada-chillout.webp`,
+    tone: 'coral',
+    brand: 'ChillOut',
+    yield: '360 ml',
+    time: '3-5 minutos',
+    difficulty: 'Fácil',
+    bubble: 'Recetario ChillOut',
+    ingredients: [
+      '40 g de ChillOut Mix leche condensada',
+      '30 g de ChillOut Jam cereza',
+      '30 g de ChillOut Pearls cereza',
+      '30 ml de leche evaporada',
+      '200 ml de leche',
+      '4 piezas de hielo',
+      'Nuez o cerezas para decorar'
+    ],
+    tools: ['Licuadora', 'Vaso'],
+    steps: [
+      {
+        title: 'Licúa',
+        text: 'Agrega todos los ingredientes al vaso de la licuadora, excepto los decorativos, y licúa hasta obtener una bebida fría.',
+        tone: 'yellow',
+        icon: ICO.base
+      },
+      {
+        title: 'Sirve y decora',
+        text: 'Vierte la mezcla en el vaso de tu preferencia y decora con nuez o cerezas.',
+        tone: 'pink',
+        icon: ICO.finish
+      }
+    ],
+    seo: {
+      title: 'Receta Beso de ángel 360 ml | ChillOut | Café Etrusca',
+      description: 'Bebida fría 360 ml con ChillOut Mix leche condensada, ChillOut Jam cereza, ChillOut Pearls cereza, leche evaporada y leche. Receta ChillOut de Café Etrusca.',
+      keywords: 'beso de angel, bebida de leche condensada, ChillOut Mix leche condensada, ChillOut Jam cereza, ChillOut Pearls cereza, ChillOut, Café Etrusca'
+    },
+    datePublished: '2026-12-14',
+    published: true
+  },
+  {
+    slug: 'bomboncito-300ml',
+    // Recetario ChillOut leche condensada (PDF de Héctor, 14-dic-2026).
+    sapIngredients: [
+      { ingredient: "60 ml de espresso preparado con Café Etrusca Mezcla especial No. 1", sap: "CPM-002", qty: 60, unit: "ml" },
+      { ingredient: "20 g de ChillOut Mix leche condensada", sap: "IBP-253", qty: 20, unit: "g", confidence: "alta" },
+      { ingredient: "15 ml de salsa Torani Puremade caramelo", sap: "ISA-021", qty: 15, unit: "ml" }
+    ],
+    title: 'Bomboncito',
+    kicker: 'Recetas ChillOut',
+    category: 'Bebidas calientes',
+    collection: 'chillout',
+    origin: 'calabaza',
+    summary: 'Bebida 300 ml con espresso de Café Etrusca Mezcla especial No. 1, ChillOut Mix leche condensada, salsa Torani Puremade caramelo y leche.',
+    image: `${ASSETS_BASE_URL}/images/recetas/chillout/bomboncito-latte-leche-condensada-chillout.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/chillout/bomboncito-latte-leche-condensada-chillout.webp`,
+    tone: 'gold',
+    brand: 'ChillOut',
+    yield: '300 ml',
+    time: '3-5 minutos',
+    difficulty: 'Fácil',
+    bubble: 'Recetario ChillOut',
+    ingredients: [
+      '60 ml de espresso preparado con Café Etrusca Mezcla especial No. 1',
+      '20 g de ChillOut Mix leche condensada',
+      '15 ml de salsa Torani Puremade caramelo',
+      '200 ml de leche'
+    ],
+    tools: ['Jarra'],
+    steps: [
+      {
+        title: 'Espuma',
+        text: 'Agrega a una jarra la leche junto con la base y espuma hasta obtener la temperatura deseada.',
+        tone: 'yellow',
+        icon: ICO.base
+      },
+      {
+        title: 'Capas',
+        text: 'En el recipiente de tu preferencia coloca la salsa, el espresso y, de manera cuidadosa, la mezcla de la jarra para lograr una separación de colores.',
+        tone: 'pink',
+        icon: ICO.blend
+      },
+      {
+        title: 'Mezcla',
+        text: 'Mezcla la bebida antes de beberla.',
+        tone: 'blue',
+        icon: ICO.finish
+      }
+    ],
+    seo: {
+      title: 'Receta Bomboncito 300 ml | ChillOut | Café Etrusca',
+      description: 'Bebida 300 ml con espresso de Café Etrusca Mezcla especial No. 1, ChillOut Mix leche condensada, salsa Torani Puremade caramelo y leche. Receta ChillOut de Café Etrusca.',
+      keywords: 'bomboncito, latte de leche condensada, espresso, Torani Puremade caramelo, ChillOut Mix leche condensada, Café Etrusca'
+    },
+    datePublished: '2026-12-14',
+    published: true
+  },
+  {
+    slug: 'bubble-blue-matcha-480ml',
+    // Recetario ChillOut leche condensada (PDF de Héctor, 14-dic-2026).
+    sapIngredients: [
+      { ingredient: "Frappé 1: 30 g de ChillOut Mix leche condensada", sap: "IBP-253", qty: 30, unit: "g", confidence: "alta" },
+      { ingredient: "Frappé 2: 30 g de ChillOut Mix matcha azul", sap: "IBP-184", qty: 30, unit: "g" },
+      { ingredient: "Frappé 2: 30 g de ChillOut Crystal boba neutro (topping)", sap: "ICT-079", qty: 30, unit: "g" }
+    ],
+    title: 'Bubble blue',
+    titleAccent: 'matcha',
+    kicker: 'Recetas ChillOut',
+    category: 'Bebidas frías',
+    collection: 'chillout',
+    origin: 'verano-2026',
+    summary: 'Bebida 480 ml en capas: frappé de ChillOut Mix leche condensada y frappé de ChillOut Mix matcha azul con ChillOut Crystal boba neutro.',
+    image: `${ASSETS_BASE_URL}/images/recetas/chillout/bubble-blue-matcha-azul-leche-condensada-chillout.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/chillout/bubble-blue-matcha-azul-leche-condensada-chillout.webp`,
+    tone: 'sky',
+    brand: 'ChillOut',
+    yield: '480 ml',
+    time: '3-5 minutos',
+    difficulty: 'Fácil',
+    bubble: 'Recetario ChillOut',
+    ingredients: [
+      'Frappé 1: 30 g de ChillOut Mix leche condensada',
+      'Frappé 1: 80 ml de leche',
+      'Frappé 1: ½ vaso de 480 ml con hielos',
+      'Frappé 2: 30 g de ChillOut Mix matcha azul',
+      'Frappé 2: 30 g de ChillOut Crystal boba neutro (topping)',
+      'Frappé 2: 80 ml de leche',
+      'Frappé 2: ½ vaso de 480 ml con hielos'
+    ],
+    tools: ['Licuadora'],
+    steps: [
+      {
+        title: 'Frappé 1',
+        text: 'Agrega todos los ingredientes del frappé 1 al vaso de la licuadora, licúa hasta obtener una bebida frappé y reserva.',
+        tone: 'yellow',
+        icon: ICO.base
+      },
+      {
+        title: 'Frappé 2',
+        text: 'Agrega todos los ingredientes del frappé 2 al vaso de la licuadora, licúa hasta obtener una bebida frappé y reserva.',
+        tone: 'pink',
+        icon: ICO.blend
+      },
+      {
+        title: 'Arma',
+        text: 'En el recipiente de tu preferencia coloca las popping tamaño caviar, después el frappé de matcha azul y finaliza con el frappé de leche condensada.',
+        tone: 'blue',
+        icon: ICO.finish
+      }
+    ],
+    seo: {
+      title: 'Receta Bubble blue matcha 480 ml | ChillOut | Café Etrusca',
+      description: 'Bebida 480 ml en capas: frappé de ChillOut Mix leche condensada y frappé de ChillOut Mix matcha azul con ChillOut Crystal boba neutro. Receta ChillOut de Café Etrusca.',
+      keywords: 'bubble blue matcha, frappe de matcha azul, ChillOut Mix matcha azul, ChillOut Mix leche condensada, crystal boba, ChillOut, Café Etrusca'
+    },
+    datePublished: '2026-12-14',
+    published: true
+  },
+  {
+    slug: 'matcha-coco-diamond-480ml',
+    // Recetario ChillOut leche condensada (PDF de Héctor, 14-dic-2026).
+    sapIngredients: [
+      { ingredient: "30 g de foam elaborado con 20 g de ChillOut Mix leche condensada y 2 g de ChillOut Mix matcha ceremonial", sap: "IBP-253", qty: 20, unit: "g", confidence: "alta" },
+      { ingredient: "15 ml de jarabe Torani diamond", sap: "IJA-221", qty: 15, unit: "ml" }
+    ],
+    title: 'Matcha coco',
+    titleAccent: 'diamond',
+    kicker: 'Recetas ChillOut',
+    category: 'Bebidas frías',
+    collection: 'chillout',
+    origin: 'verano-2026',
+    summary: 'Bebida 480 ml con agua de coco, jarabe Torani diamond y foam de ChillOut Mix leche condensada con ChillOut Mix matcha ceremonial.',
+    image: `${ASSETS_BASE_URL}/images/recetas/chillout/matcha-coco-diamond-leche-condensada-chillout.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/chillout/matcha-coco-diamond-leche-condensada-chillout.webp`,
+    tone: 'lime',
+    brand: 'ChillOut',
+    yield: '480 ml',
+    time: '3-5 minutos',
+    difficulty: 'Fácil',
+    bubble: 'Recetario ChillOut',
+    ingredients: [
+      '30 g de foam elaborado con 20 g de ChillOut Mix leche condensada y 2 g de ChillOut Mix matcha ceremonial',
+      '1 g de ChillOut Mix matcha ceremonial (para decorar)',
+      '15 ml de jarabe Torani diamond',
+      '250 ml de agua de coco',
+      '4 piezas de hielo'
+    ],
+    steps: [
+      {
+        title: 'Arma',
+        text: 'Agrega al vaso de tu preferencia el hielo, el jarabe y el agua de coco.',
+        tone: 'yellow',
+        icon: ICO.base
+      },
+      {
+        title: 'Foam',
+        text: 'De manera cuidadosa coloca el foam y decora con matcha ceremonial.',
+        tone: 'pink',
+        icon: ICO.blend
+      },
+      {
+        title: 'Mezcla',
+        text: 'Mezcla la bebida antes de beberla.',
+        tone: 'blue',
+        icon: ICO.finish
+      }
+    ],
+    seo: {
+      title: 'Receta Matcha coco diamond 480 ml | ChillOut | Café Etrusca',
+      description: 'Bebida 480 ml con agua de coco, jarabe Torani diamond y foam de ChillOut Mix leche condensada con ChillOut Mix matcha ceremonial. Receta ChillOut de Café Etrusca.',
+      keywords: 'matcha coco diamond, foam de matcha, agua de coco, Torani diamond, ChillOut Mix leche condensada, ChillOut, Café Etrusca'
+    },
+    datePublished: '2026-12-14',
+    published: true
+  },
+  {
+    slug: 'tirami-foam-latte-360ml',
+    // Recetario ChillOut leche condensada (PDF de Héctor, 14-dic-2026).
+    sapIngredients: [
+      { ingredient: "Foam: 20 g de ChillOut Mix leche condensada", sap: "IBP-253", qty: 20, unit: "g", confidence: "alta" },
+      { ingredient: "Bebida: 60 ml de espresso preparado con Café Etrusca Mezcla especial No. 1", sap: "CPM-002", qty: 60, unit: "ml" },
+      { ingredient: "Bebida: 15 ml de jarabe Torani tiramisú", sap: "IJA-027", qty: 15, unit: "ml" }
+    ],
+    title: 'Tirami foam',
+    titleAccent: 'latte',
+    kicker: 'Recetas ChillOut',
+    category: 'Bebidas calientes',
+    collection: 'chillout',
+    origin: 'calabaza',
+    summary: 'Latte 360 ml con espresso de Café Etrusca Mezcla especial No. 1, jarabe Torani tiramisú, leche y foam de ChillOut Mix leche condensada con queso crema.',
+    image: `${ASSETS_BASE_URL}/images/recetas/chillout/tirami-foam-latte-leche-condensada-chillout.webp`,
+    banner: `${ASSETS_BASE_URL}/images/recetas/chillout/tirami-foam-latte-leche-condensada-chillout.webp`,
+    tone: 'gold',
+    brand: 'ChillOut',
+    yield: '360 ml',
+    time: '3-5 minutos',
+    difficulty: 'Fácil',
+    bubble: 'Recetario ChillOut',
+    ingredients: [
+      'Foam: 20 g de ChillOut Mix leche condensada',
+      'Foam: 10 g de queso crema',
+      'Foam: 100 ml de crema para batir vegetal',
+      'Bebida: 60 ml de espresso preparado con Café Etrusca Mezcla especial No. 1',
+      'Bebida: 15 ml de jarabe Torani tiramisú',
+      'Bebida: 200 ml de leche',
+      'Cacao para decorar'
+    ],
+    tools: ['Licuadora multifuncional o batidor', 'Jarra'],
+    steps: [
+      {
+        title: 'Foam',
+        text: 'Agrega los ingredientes del foam en una licuadora multifuncional o un batidor, mezcla y reserva.',
+        tone: 'yellow',
+        icon: ICO.base
+      },
+      {
+        title: 'Bebida',
+        text: 'Extrae los espressos en el recipiente de tu preferencia. Espuma la leche junto con el jarabe en una jarra hasta obtener la temperatura deseada y viértela sobre los espressos.',
+        tone: 'pink',
+        icon: ICO.blend
+      },
+      {
+        title: 'Termina',
+        text: 'De manera cuidadosa agrega el foam y decora con cacao.',
+        tone: 'blue',
+        icon: ICO.finish
+      }
+    ],
+    seo: {
+      title: 'Receta Tirami foam latte 360 ml | ChillOut | Café Etrusca',
+      description: 'Latte 360 ml con espresso de Café Etrusca Mezcla especial No. 1, jarabe Torani tiramisú, leche y foam de ChillOut Mix leche condensada con queso crema. Receta ChillOut de Café Etrusca.',
+      keywords: 'tirami foam latte, tiramisu latte, Torani tiramisu, foam de leche condensada, espresso, ChillOut, Café Etrusca'
+    },
+    datePublished: '2026-12-14',
+    published: true
+  },
+  {
     slug: "iced-coffee-coconut",
     intranetId: 58,
     sapIngredients: [
