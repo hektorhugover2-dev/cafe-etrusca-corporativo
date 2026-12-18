@@ -1,7 +1,7 @@
 import { ASSETS_BASE_URL, absoluteAssetUrl } from '../../../../shared/kernel/config/assets-url';
 import { apiUrl } from '../../../../shared/kernel/config/api-url';
 ﻿import { DISTRIBUTORS, isHiddenFromDirectory } from '../../../../domains/corporate/presentation/pages/contact-page/contacto.data';
-import { Component, ElementRef, QueryList, ViewChildren, OnDestroy, OnInit, inject, afterNextRender } from '@angular/core';
+import { Component, ElementRef, QueryList, ViewChildren, OnDestroy, OnInit, inject, afterNextRender, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { swalToast } from '../../../../shared/kernel/utils/swal-toast';
 import { CommonModule } from '@angular/common';
@@ -36,7 +36,67 @@ export class HomePageComponent implements OnInit, OnDestroy {
   protected readonly heroShowKitSlides = false;
   /** Índices de indicadores solo para slides visibles. Con kits y Hario ocultos: Cursos 10% (1.º desde 2026-12-09, 10 s), Sabores de navidad David Rio (2.º, 2026-12-15), Lucky, Calculadora de precios, Promociones, Aromas de invierno, CAFÉ ETRUSCA (7). Si heroShowKitSlides=true, son 13. */
   protected get heroIndicatorIndexes(): number[] {
-    return this.heroShowKitSlides ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [0, 1, 2, 3, 4, 5, 6];
+    const total = this.heroShowKitSlides ? 13 : 7;
+    // Al vencer Cursos 10% y Promociones nov-dic (31 dic 2026) quedan 2 slides menos.
+    const visible = this.heroSeasonalBannersVisible() ? total : total - 2;
+    return Array.from({ length: visible }, (_, i) => i);
+  }
+
+  /**
+   * Vigencia de los banners de temporada del hero: Cursos 10% de descuento y Promociones Noviembre-Diciembre.
+   * Héctor (2026-12-18): ambos se ocultan a partir del 31 de diciembre de 2026. Inclusive hasta el
+   * 30 de diciembre de 2026, día calendario en America/Mexico_City (misma convención que promo-aviso.service.ts).
+   */
+  protected static readonly heroSeasonalBannersLastDay = '2026-12-30';
+
+  /**
+   * true si los banners de temporada siguen vigentes (hora CDMX).
+   * El home se prerenderiza como HTML estático en el build, así que arranca en true (igual que el HTML
+   * prerenderizado, sin desajuste de hidratación) y el navegador lo evalúa en afterNextRender.
+   */
+  protected readonly heroSeasonalBannersVisible = signal(true);
+
+  /** Día calendario YYYY-MM-DD en America/Mexico_City. */
+  static mexicoCityDay(now: Date = new Date()): string {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Mexico_City',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(now);
+  }
+
+  /** false a partir del 31 de diciembre de 2026 00:00 hora CDMX. */
+  static areSeasonalBannersVisible(now: Date = new Date()): boolean {
+    return HomePageComponent.mexicoCityDay(now) <= HomePageComponent.heroSeasonalBannersLastDay;
+  }
+
+  /**
+   * Tras ocultar los banners vencidos: deja activo el primer slide visible y reinicia los indicadores
+   * (índice 0 activo) y la posición de Bootstrap Carousel, para que flechas, dots y autoplay
+   * sigan el nuevo orden sin quedar en blanco.
+   */
+  private syncHeroCarouselAfterExpiry(): void {
+    const carousel = document.getElementById('heroCarousel');
+    if (!carousel) {
+      return;
+    }
+    const items = Array.from(carousel.querySelectorAll<HTMLElement>('.carousel-inner > .carousel-item'));
+    items.forEach((item, i) => item.classList.toggle('active', i === 0));
+    carousel.querySelectorAll<HTMLElement>('.carousel-indicators [data-bs-slide-to]').forEach((dot, i) => {
+      dot.classList.toggle('active', i === 0);
+      if (i === 0) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
+    });
+    type BsCarousel = { to(index: number): void };
+    const bs = (window as unknown as { bootstrap?: { Carousel?: { getInstance(el: Element): BsCarousel | null } } }).bootstrap;
+    const instance = bs?.Carousel?.getInstance(carousel) ?? null;
+    if (instance && items.length > 1) {
+      instance.to(0);
+    }
   }
 
   /** Abre el chat de Lucky (widget en public/assets/js/lucky-widget.js). */
@@ -426,6 +486,16 @@ export class HomePageComponent implements OnInit, OnDestroy {
       } catch {
         // Sin sessionStorage: la rotación sigue funcionando sin memoria.
       }
+    });
+    // Vigencia de Cursos 10% y Promociones nov-dic: solo en el navegador y después de hidratar,
+    // para que el primer render coincida con el HTML prerenderizado.
+    afterNextRender(() => {
+      if (HomePageComponent.areSeasonalBannersVisible()) {
+        return;
+      }
+      this.heroSeasonalBannersVisible.set(false);
+      // Espera a que Angular quite los slides del DOM antes de sincronizar el carrusel.
+      setTimeout(() => this.syncHeroCarouselAfterExpiry());
     });
   }
 
