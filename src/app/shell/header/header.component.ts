@@ -184,6 +184,15 @@ export class HeaderComponent implements OnDestroy {
     'cafe-de-temporada': '/assets/images/educacion/nav-linea/cafe-de-temporada-negro.webp',
     'tisanas-para-las-posadas': '/assets/images/educacion/nav-linea/tisanas-para-las-posadas-negro.webp',
     'nochebuena-calida': '/assets/images/educacion/nav-linea/nochebuena-calida-negro.webp',
+    'un-invierno-chillout': '/assets/images/educacion/nav-linea/un-invierno-chillout-negro.webp',
+    'entre-capas-y-texturas': '/assets/images/educacion/nav-linea/entre-capas-y-texturas-negro.webp',
+    'atrevete-a-probar-lo-innovador-en-2027': '/assets/images/educacion/nav-linea/atrevete-a-probar-lo-innovador-en-2027-negro.webp',
+    'bebidas-que-enamoran': '/assets/images/educacion/nav-linea/bebidas-que-enamoran-negro.webp',
+    'matchamania-recargado': '/assets/images/educacion/nav-linea/matchamania-recargado-negro.webp',
+    'tea-and-refreshers': '/assets/images/educacion/nav-linea/tea-and-refreshers-negro.webp',
+    'el-lado-frio-del-cafe': '/assets/images/educacion/nav-linea/el-lado-frio-del-cafe-negro.webp',
+    'tisanas-en-primavera': '/assets/images/educacion/nav-linea/tisanas-en-primavera-negro.webp',
+    'primavera-refrescante': '/assets/images/educacion/nav-linea/primavera-refrescante-negro.webp',
   };
 
   private readonly eduLinkTones: Array<MegaLink['tone']> = ['cyan', 'pink', 'orange', 'lime', 'yellow', 'coral'];
