@@ -47,6 +47,8 @@ export interface Course {
   schedule: string;
   image: string;
   banner: string;
+  /** true = fuera de los listados (hub, menú, sitemap). La página de detalle sigue disponible por URL. */
+  hidden?: boolean;
   ideal?: string;
   highlights: { title: string; text: string }[];
   synopsis: string;
@@ -162,20 +164,32 @@ export const EDU_NAV: EduCategory[] = [
 ];
 
 const SESION_H = { duration: '1 día', hours: '4 h' } as const;
-const sesionQro = (days: string, month: string) => [{ days, month, branch: 'Querétaro', ...SESION_H }];
-const sesionMty = (days: string, month: string) =>
+/** Con año (2027+) fija start/end exactos; sin año se usa la inferencia por mes de courseDateToDate. */
+const SESION_MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const sesionIso = (days: string, month: string, year?: number) => {
+  if (!year) return {};
+  const m = String(SESION_MESES.indexOf(month.toLowerCase()) + 1).padStart(2, '0');
+  const d = days.padStart(2, '0');
+  return { start: year + '-' + m + '-' + d + 'T10:00:00', end: year + '-' + m + '-' + d + 'T12:00:00' };
+};
+const sesionQro = (days: string, month: string, year?: number) => [
+  { days, month, branch: 'Querétaro', ...SESION_H, ...sesionIso(days, month, year) }
+];
+const sesionMty = (days: string, month: string, year?: number) =>
   ['Monterrey', 'Viaducto (CDMX)', 'Puebla', 'Tijuana', 'Iztapalapa (CDMX)'].map((branch) => ({
     days,
     month,
     branch,
-    ...SESION_H
+    ...SESION_H,
+    ...sesionIso(days, month, year)
   }));
-const sesionGdl = (days: string, month: string) =>
+const sesionGdl = (days: string, month: string, year?: number) =>
   ['Guadalajara', 'Zona Rosa (CDMX)', 'Xalapa', 'Toluca', 'Mérida', 'León'].map((branch) => ({
     days,
     month,
     branch,
-    ...SESION_H
+    ...SESION_H,
+    ...sesionIso(days, month, year)
   }));
 
 const RAW_COURSES: Course[] = [
@@ -1586,6 +1600,340 @@ const RAW_COURSES: Course[] = [
       description: 'Sesión gratuita Nochebuena cálida en sucursales Etrusca, nov-dic 2026.',
       keywords: 'nochebuena,sesiones sabatinas,bebidas cálidas,Café Etrusca'
     }
+  },
+  {
+    id: 49,
+    slug: 'un-invierno-chillout',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Un invierno ChillOut',
+    summary: 'Sesión gratuita con ChillOut Mix: bases en polvo y premezclas para bebidas frías, calientes o frappé.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-un-invierno-chillout-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-un-invierno-chillout-card.webp',
+    highlights: [
+      { title: 'ChillOut Mix', text: 'Bases en polvo y premezclas para bebidas de temporada.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'ChillOut Mix cuenta con una línea de bases en polvo y premezclas para preparar bebidas tradicionales o de temporada, ya sea frías, calientes o frappé. Es un producto de alta calidad, buen rendimiento y excelente sabor.',
+    syllabus: [
+      { title: 'Versatilidad total', text: 'Ideal para preparaciones frías, calientes o en frappé.' },
+      { title: 'Alta calidad y rendimiento', text: 'Optimiza la productividad y estandarización en tu barra.' },
+      { title: 'Excelente sabor', text: 'Perfil aromático y delicioso que cautiva en cada sorbo.' }
+    ],
+    learn: ['Bebidas frías, calientes y frappé', 'Bases en polvo y premezclas', 'Rendimiento y estandarización', 'Perfil de sabor'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionGdl('09', 'Enero', 2027),
+      ...sesionQro('11', 'Enero', 2027),
+      ...sesionMty('16', 'Enero', 2027)
+    ],
+    seo: {
+      title: 'Un invierno ChillOut | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Un invierno ChillOut: bases en polvo y premezclas en sucursales Etrusca, enero 2027.',
+      keywords: 'un invierno chillout,chillout mix,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 50,
+    slug: 'entre-capas-y-texturas',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Entre capas y texturas',
+    summary: 'Sesión gratuita para elaborar foams y construir capas y texturas en bebidas de cafetería.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-entre-capas-y-texturas-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-entre-capas-y-texturas-card.webp',
+    highlights: [
+      { title: 'Foams y capas', text: 'Crema para batir, leche y los ingredientes de tu barra.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Aprende a elaborar y personalizar foams a partir de crema para batir, leche y muchos ingredientes que tienes en la barra, explorando sus aplicaciones en bebidas mediante técnicas de decoración, construcción de capas y combinación de texturas para desarrollar propuestas creativas en cafetería.',
+    syllabus: [
+      { title: 'Foams y versiones', text: 'Foams, milk foam, cloud foams, cheese foam y muchas versiones.' },
+      { title: 'Decoración y capas', text: 'Técnicas de decoración y construcción de capas.' },
+      { title: 'Combinación de texturas', text: 'Aplicaciones de los foams en bebidas de cafetería.' }
+    ],
+    learn: ['Elaborar foams', 'Personalizar foams', 'Construcción de capas', 'Combinación de texturas'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionMty('09', 'Enero', 2027),
+      ...sesionGdl('16', 'Enero', 2027),
+      ...sesionQro('18', 'Enero', 2027)
+    ],
+    seo: {
+      title: 'Entre capas y texturas | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Entre capas y texturas: foams, capas y texturas en sucursales Etrusca, enero 2027.',
+      keywords: 'foams,cheese foam,cloud foam,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 51,
+    slug: 'atrevete-a-probar-lo-innovador-en-2027',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Atrévete a probar lo innovador en 2027',
+    summary: 'Sesión gratuita para conocer y poner en práctica nuevas tendencias y productos para tu barra.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-atrevete-a-probar-lo-innovador-en-2027-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-atrevete-a-probar-lo-innovador-en-2027-card.webp',
+    highlights: [
+      { title: 'Lo innovador en 2027', text: 'Tendencias, productos nuevos y su integración al menú.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Encuentro gratuito para conocer, explorar y poner en práctica nuevas tendencias dentro del mundo del café y las bebidas.',
+    syllabus: [
+      { title: 'Tendencias de consumo', text: 'Identificar los nuevos hábitos y preferencias que buscan hoy los clientes en barra y cafetería.' },
+      { title: 'Nuevos productos', text: 'Explorar propuestas innovadoras, funcionales y versátiles para destacar nuestra oferta.' },
+      { title: 'Integración al menú', text: 'Llevar estas ideas a la práctica para enriquecer nuestra carta y sorprender a cada cliente.' }
+    ],
+    learn: ['ChillOut Fruit y té concentrado', 'ChillOut Active Super Food', 'Tenzyu', 'Soup latte'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionGdl('23', 'Enero', 2027),
+      ...sesionMty('06', 'Febrero', 2027)
+    ],
+    seo: {
+      title: 'Atrévete a probar lo innovador en 2027 | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Atrévete a probar lo innovador en 2027 en sucursales Etrusca, ene-feb 2027.',
+      keywords: 'tendencias 2027,tenzyu,chillout,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 52,
+    slug: 'bebidas-que-enamoran',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Bebidas que enamoran',
+    summary: 'Sesión gratuita para desarrollar bebidas especiales de San Valentín para tu cafetería.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-bebidas-que-enamoran-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-bebidas-que-enamoran-card.webp',
+    highlights: [
+      { title: 'San Valentín', text: 'Bebidas atractivas y comercialmente viables.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Desarrolla bebidas especiales para San Valentín, explorando técnicas de preparación, equilibrio de sabores y recursos de presentación que permitan crear propuestas atractivas y comercialmente viables para cafeterías.',
+    syllabus: [
+      { title: 'Preparación y sabor', text: 'Técnicas de preparación y equilibrio de sabores.' },
+      { title: 'Presentación', text: 'Recursos de presentación para propuestas atractivas.' },
+      { title: 'Recetario de temporada', text: 'Uso de bebidas del recetario de temporada.' }
+    ],
+    learn: ['Bebidas cremosas y dulces', 'Bebidas frutales y refrescantes', 'Bebidas con café y alternativas sin café', 'Bebidas de autor con presentaciones temáticas'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionMty('23', 'Enero', 2027),
+      ...sesionQro('25', 'Enero', 2027),
+      ...sesionGdl('30', 'Enero', 2027)
+    ],
+    seo: {
+      title: 'Bebidas que enamoran | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Bebidas que enamoran: San Valentín en sucursales Etrusca, enero 2027.',
+      keywords: 'san valentín,bebidas que enamoran,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 53,
+    slug: 'matchamania-recargado',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Matchamanía recargado',
+    summary: 'Sesión gratuita con nuevas preparaciones de matcha para integrarlo como categoría propia en tu menú.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-matchamania-recargado-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-matchamania-recargado-card.webp',
+    highlights: [
+      { title: 'Matcha', text: 'Tipos, características y nuevas preparaciones.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Conoce y diferencia los principales tipos de matcha, identificando sus características y aplicaciones para desarrollar propuestas de bebidas y alimentos que permitan integrar el matcha como una categoría propia dentro del menú de una cafetería.',
+    syllabus: [
+      { title: 'Lattes y bebidas cremosas', text: 'Leches, sabores, espumas y capas.' },
+      { title: 'Bebidas de autor', text: 'Combinaciones originales y perfiles diferenciados.' },
+      { title: 'Mocktelería', text: 'Matcha con frutas, cítricos, tónicas y botánicos.' },
+      { title: 'Repostería', text: 'Repostería, postres y otras preparaciones.' }
+    ],
+    learn: ['Tipos de matcha', 'Lattes y bebidas cremosas', 'Mocktelería con matcha', 'Repostería con matcha'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionMty('30', 'Enero', 2027),
+      ...sesionGdl('06', 'Febrero', 2027),
+      ...sesionQro('08', 'Febrero', 2027)
+    ],
+    seo: {
+      title: 'Matchamanía recargado | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Matchamanía recargado: nuevas preparaciones de matcha en sucursales Etrusca, ene-feb 2027.',
+      keywords: 'matcha,matchamanía,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 54,
+    slug: 'tea-and-refreshers',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Tea and refreshers',
+    summary: 'Sesión gratuita para crear bebidas con tés y tisanas ChillOut y Tenzyu, con layering y refreshers.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-tea-and-refreshers-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-tea-and-refreshers-card.webp',
+    highlights: [
+      { title: 'Tés y refreshers', text: 'Layering y tés y tisanas ChillOut y Tenzyu.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Explora las posibilidades de aplicación de tés y tisanas ChillOut y Tenzyu en el desarrollo de bebidas contemporáneas, utilizando técnicas de layering y refreshers para ampliar las alternativas de preparación en cafeterías.',
+    syllabus: [
+      { title: 'Layering y refreshers', text: 'Técnicas para ampliar las alternativas de preparación en cafeterías.' },
+      { title: 'Tendencias 2027', text: 'Inspiración en tendencias de consumo 2027.' },
+      { title: 'Más usos de tus insumos', text: 'Otros usos de jarabes, concentrados, jams, bases en polvo y toda la gama de insumos con los que ya cuentas en una barra.' }
+    ],
+    learn: ['Bebidas florales y botánicas', 'Refreshers frutales y cítricos', 'Bebidas visuales con layering', 'Tés y tisanas ChillOut y Tenzyu'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionGdl('13', 'Febrero', 2027),
+      ...sesionMty('20', 'Febrero', 2027),
+      ...sesionQro('22', 'Febrero', 2027)
+    ],
+    seo: {
+      title: 'Tea and refreshers | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Tea and refreshers: tés, tisanas y layering en sucursales Etrusca, febrero 2027.',
+      keywords: 'tea and refreshers,tés,tisanas,layering,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 55,
+    slug: 'el-lado-frio-del-cafe',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'El lado frío del café, Cold Brew',
+    summary: 'Sesión gratuita de cold brew: extracción en frío y su aplicación en distintas bebidas.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-el-lado-frio-del-cafe-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-el-lado-frio-del-cafe-card.webp',
+    highlights: [
+      { title: 'Cold brew', text: 'Extracción en frío y recetas creativas.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Explora el potencial del café frío mediante la preparación de cold brew y su aplicación en distintas bebidas.',
+    syllabus: [
+      { title: 'Extracción', text: 'Proporción, molienda, tiempo y filtrado.' },
+      { title: 'Aplicación', text: 'Construcción de bebidas.' },
+      { title: 'Experimentación', text: 'Balance, presentación y degustación.' },
+      { title: 'Degustación', text: 'Perfil, cuerpo y aromáticos.' }
+    ],
+    learn: ['Bases de la extracción en frío', 'Características sensoriales', 'Recetas creativas con cold brew', 'Degustación'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionMty('13', 'Febrero', 2027),
+      ...sesionGdl('20', 'Febrero', 2027),
+      ...sesionQro('08', 'Marzo', 2027)
+    ],
+    seo: {
+      title: 'El lado frío del café, Cold Brew | Sesiones Café Etrusca',
+      description: 'Sesión gratuita El lado frío del café, Cold Brew, en sucursales Etrusca, feb-mar 2027.',
+      keywords: 'cold brew,café frío,extracción en frío,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 56,
+    slug: 'tisanas-en-primavera',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Tisanas en primavera',
+    summary: 'Sesión gratuita para innovar con tisanas y salir de las preparaciones típicas calientes o frías.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-tisanas-en-primavera-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-tisanas-en-primavera-card.webp',
+    highlights: [
+      { title: 'Tisanas', text: 'Nuevas recetas con fruta y colores naturales.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Innova más allá de lo tradicional y aprende nuevas recetas para salir de las típicas preparaciones calientes o frías.',
+    syllabus: [
+      { title: 'Aprender nuevas recetas', text: 'Descubre técnicas creativas y combinaciones únicas para sorprender a tus clientes.' },
+      { title: 'Salir de lo típico', text: 'Rompe la rutina de las clásicas bebidas calientes o frías con nuevas propuestas.' },
+      { title: '13 sabores disponibles', text: 'Colores vibrantes, aromas envolventes y sabores intensos.' }
+    ],
+    learn: ['Nuevas recetas con tisanas', 'Fruta deshidratada, liofilizada y cristalizada', 'Colorantes 100% naturales', 'Endulzadas con agave'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionGdl('27', 'Febrero', 2027),
+      ...sesionMty('13', 'Marzo', 2027),
+      ...sesionGdl('20', 'Marzo', 2027)
+    ],
+    seo: {
+      title: 'Tisanas en primavera | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Tisanas en primavera en sucursales Etrusca, feb-mar 2027.',
+      keywords: 'tisanas,tisanas en primavera,sesiones sabatinas,Café Etrusca'
+    }
+  },
+  {
+    id: 57,
+    slug: 'primavera-refrescante',
+    kind: 'sesiones',
+    kicker: 'Sesión',
+    title: 'Primavera refrescante',
+    summary: 'Sesión gratuita de bebidas atractivas y refrescantes con color y texturas de temporada.',
+    duration: '1 día',
+    hours: '1 a 2 horas',
+    schedule: '10:00 a.m. - 12:00 p.m.',
+    image: '/assets/images/educacion/sesiones/sesion-primavera-refrescante-card.webp',
+    banner: '/assets/images/educacion/sesiones/sesion-primavera-refrescante-card.webp',
+    highlights: [
+      { title: 'Bebidas refrescantes', text: 'Experiencias únicas con texturas y colores.' },
+      { title: 'Cupo limitado', text: 'Grupos chicos por sucursal.' },
+      { title: 'Sin costo', text: 'Sesión gratuita de calendario Etrusca.' }
+    ],
+    synopsis: 'Bebidas atractivas y refrescantes: el objetivo es crear experiencias únicas jugando con texturas y colores.',
+    syllabus: [
+      { title: 'Atractivo visual y color', text: 'Jugar con tonos vibrantes y capas llamativas que cautivan a primera vista.' },
+      { title: 'Frescura de temporada', text: 'Preparaciones heladas diseñadas para refrescar y consentir todos los gustos.' },
+      { title: 'Juego de texturas', text: 'Combinar bases frappé, fruta natural, jellies y perlas explosivas.' }
+    ],
+    learn: ['Atractivo visual y color', 'Frescura de temporada', 'Juego de texturas', 'Bases frappé, jellies y perlas explosivas'],
+    audience: ['Baristas.', 'Dueños de cafetería.', 'Alumnos Etrusca.'],
+    includes: INCLUDES_SESIONES,
+    dates: [
+      ...sesionMty('27', 'Febrero', 2027),
+      ...sesionGdl('13', 'Marzo', 2027),
+      ...sesionMty('20', 'Marzo', 2027)
+    ],
+    seo: {
+      title: 'Primavera refrescante | Sesiones Café Etrusca',
+      description: 'Sesión gratuita Primavera refrescante en sucursales Etrusca, feb-mar 2027.',
+      keywords: 'primavera refrescante,bebidas frías,sesiones sabatinas,Café Etrusca'
+    }
   }
 
 ];
@@ -1852,7 +2200,7 @@ export function hasUpcomingCourseDates(course: Pick<Course, 'dates'>, ref: Date 
   return upcomingCourseDates(dates, ref).length > 0;
 }
 export function coursesByKind(kind: EduKind) {
-  return COURSES.filter((c) => c.kind === kind).filter((c) =>
+  return COURSES.filter((c) => c.kind === kind && !c.hidden).filter((c) =>
     kind === 'sesiones' || kind === 'experiencias' ? hasUpcomingCourseDates(c) : true
   );
 }
