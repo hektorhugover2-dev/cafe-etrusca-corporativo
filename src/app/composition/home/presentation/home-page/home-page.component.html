@@ -37,8 +37,23 @@
 
         }
 
-        <!-- SLIDE: Sabores de navidad David Rio (2026-12-15). 2.º slide, justo después de Cursos (Héctor). Enlace externo a la tienda; imágenes locales en /assets (no están en R2). -->
-        <div class="carousel-item h-100" [class.active]="!heroSeasonalBannersVisible()">
+        <!-- Vigencia (Héctor 2026-12-22): el banner Anticipa tus compras se oculta a partir del 5 de enero de 2027 (America/Mexico_City). -->
+        @if (heroEcommerceNoticeVisible()) {
+        <!-- SLIDE: Anticipa tus compras (2026-12-22). 2.º slide, justo después de Cursos (Héctor). Enlace externo al e-commerce; imágenes locales en /assets. -->
+        <div class="carousel-item h-100" [class.active]="!heroSeasonalBannersVisible() && heroEcommerceNoticeVisible()">
+          <a href="https://tienda.cafeetrusca.com/" target="_blank" rel="noopener" class="hero-banner-link" title="Anticipa tus compras en la tienda en línea Café Etrusca" aria-label="Anticipa tus compras en la tienda en línea Café Etrusca">
+            <picture>
+              <source srcset="/assets/images/home/banners/anticipa-tus-compras-2026-12-22-1x1.webp" media="(max-width: 480px)">
+              <source srcset="/assets/images/home/banners/anticipa-tus-compras-2026-12-22.webp" media="(max-width: 2559px)">
+              <source srcset="/assets/images/home/banners/anticipa-tus-compras-2026-12-22.webp" media="(min-width: 2560px)">
+              <img src="/assets/images/home/banners/anticipa-tus-compras-2026-12-22.webp" class="d-block w-100 img-slider" width="1920" height="1080" loading="lazy" alt="Anticipa tus compras: nuestro e-commerce permanecerá temporalmente fuera de servicio del 31 de diciembre al 4 de enero. Regresamos el 5">
+            </picture>
+          </a>
+        </div>
+        }
+
+        <!-- SLIDE: Sabores de navidad David Rio (2026-12-15). 3.er slide (Héctor). Enlace externo a la tienda; imágenes locales en /assets (no están en R2). -->
+        <div class="carousel-item h-100" [class.active]="!heroSeasonalBannersVisible() && !heroEcommerceNoticeVisible()">
           <a href="https://tienda.cafeetrusca.com/productos?search=David" target="_blank" rel="noopener" title="Sabores de navidad David Rio en la tienda Café Etrusca">
             <picture>
               <source srcset="/assets/images/home/banners/sabores-de-navidad-david-rio-2026-12-15-1x1.webp" media="(max-width: 480px)">

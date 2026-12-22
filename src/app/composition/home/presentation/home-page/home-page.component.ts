@@ -34,12 +34,15 @@ export class HomePageComponent implements OnInit, OnDestroy {
   protected readonly heroShowAllSlides = true; // LOCAL TEST slider 1x1 2026-11-09
   /** Desarrollo 2026-11-10: oculta del carrusel hero los slides de kits (La Fenice, Barista básico, Bubble Tea, Toddy 1 y 2) y, a petición de Héctor (t690u), también Hario. Poner true para reactivarlos. */
   protected readonly heroShowKitSlides = false;
-  /** Índices de indicadores solo para slides visibles. Con kits y Hario ocultos: Cursos 10% (1.º desde 2026-12-09, 10 s), Sabores de navidad David Rio (2.º, 2026-12-15), Lucky, Calculadora de precios, Promociones, Aromas de invierno, CAFÉ ETRUSCA (7). Si heroShowKitSlides=true, son 13. */
+  /** Índices de indicadores solo para slides visibles. Con kits y Hario ocultos: Cursos 10% (1.º desde 2026-12-09, 10 s), Anticipa tus compras (2.º, 2026-12-22), Sabores de navidad David Rio (3.º, 2026-12-15), Lucky, Calculadora de precios, Promociones, Aromas de invierno, CAFÉ ETRUSCA (8). Si heroShowKitSlides=true, son 14. */
   protected get heroIndicatorIndexes(): number[] {
-    const total = this.heroShowKitSlides ? 13 : 7;
-    // Al vencer Cursos 10% y Promociones nov-dic (31 dic 2026) quedan 2 slides menos.
-    const visible = this.heroSeasonalBannersVisible() ? total : total - 2;
-    return Array.from({ length: visible }, (_, i) => i);
+    const total = this.heroShowKitSlides ? 14 : 8;
+    // Al vencer Cursos 10% y Promociones nov-dic (31 dic 2026) quedan 2 slides menos;
+    // al vencer Anticipa tus compras (5 ene 2027) queda 1 slide menos.
+    const expired =
+      (this.heroSeasonalBannersVisible() ? 0 : 2) +
+      (this.heroEcommerceNoticeVisible() ? 0 : 1);
+    return Array.from({ length: total - expired }, (_, i) => i);
   }
 
   /**
@@ -69,6 +72,19 @@ export class HomePageComponent implements OnInit, OnDestroy {
   /** false a partir del 31 de diciembre de 2026 00:00 hora CDMX. */
   static areSeasonalBannersVisible(now: Date = new Date()): boolean {
     return HomePageComponent.mexicoCityDay(now) <= HomePageComponent.heroSeasonalBannersLastDay;
+  }
+
+  /**
+   * Vigencia del banner Anticipa tus compras (aviso cierre temporal e-commerce 31 dic al 4 ene).
+   * Héctor (2026-12-22): se oculta automáticamente a partir del 5 de enero de 2027 (hora CDMX).
+   */
+  protected static readonly heroEcommerceNoticeLastDay = '2027-01-04';
+
+  protected readonly heroEcommerceNoticeVisible = signal(true);
+
+  /** false a partir del 5 de enero de 2027 00:00 hora CDMX. */
+  static isEcommerceNoticeVisible(now: Date = new Date()): boolean {
+    return HomePageComponent.mexicoCityDay(now) <= HomePageComponent.heroEcommerceNoticeLastDay;
   }
 
   /**
@@ -490,10 +506,17 @@ export class HomePageComponent implements OnInit, OnDestroy {
     // Vigencia de Cursos 10% y Promociones nov-dic: solo en el navegador y después de hidratar,
     // para que el primer render coincida con el HTML prerenderizado.
     afterNextRender(() => {
-      if (HomePageComponent.areSeasonalBannersVisible()) {
+      const seasonalVisible = HomePageComponent.areSeasonalBannersVisible();
+      const ecommerceNoticeVisible = HomePageComponent.isEcommerceNoticeVisible();
+      if (seasonalVisible && ecommerceNoticeVisible) {
         return;
       }
-      this.heroSeasonalBannersVisible.set(false);
+      if (!seasonalVisible) {
+        this.heroSeasonalBannersVisible.set(false);
+      }
+      if (!ecommerceNoticeVisible) {
+        this.heroEcommerceNoticeVisible.set(false);
+      }
       // Espera a que Angular quite los slides del DOM antes de sincronizar el carrusel.
       setTimeout(() => this.syncHeroCarouselAfterExpiry());
     });
