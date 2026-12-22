@@ -2123,7 +2123,7 @@ export const BARISTAS: Barista[] = [
   { name: 'Araceli García', place: 'CEDIS Vallejo, CDMX', role: 'Barista líder · juez internacional', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/ARACELI%20GARCIA.webp`, certs: ['intro', 'barista', 'brew', 'tostado', 'tea', 'green', 'sensory', 'qgrader', 'cva'] },
   { name: 'Eder Valdez', place: 'Sucursal Monterrey', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/EDER%20VALDEZ.webp`, certs: ['barista'] },
   { name: 'Esmeralda Martínez', place: 'Sucursal Zona Rosa, CDMX', role: 'Barista instructor', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/VANESSA.webp`, certs: ['barista'] },
-  { name: 'Fernando Hernández', place: 'CEDIS Vallejo, CDMX', role: 'Instructor SCA', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/FERNANDO%20HERNANDEZ.webp`, certs: ['barista', 'cva'] },
+  { name: 'Fernando Hernández', place: 'CEDIS Vallejo, CDMX', role: 'Instructor Barista', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/FERNANDO%20HERNANDEZ.webp`, certs: ['barista', 'cva'] },
   { name: 'Gabriela Pérez', place: 'Sucursal Tijuana', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/GABRIELA%20PEREZ.webp`, certs: ['barista', 'brew'] },
   { name: 'Héctor Hernández', place: 'CEDIS Vallejo, CDMX', role: 'Formación continua', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/HECTOR%20HERNANDEZ.webp`, certs: ['tostado', 'qgrader', 'cva'] },
   { name: 'Hermelinda Flores', place: 'Sucursal León', photo: `${ASSETS_BASE_URL}/images/educacion/baristas/HERMELINDA%20FLORES.webp`, certs: ['barista', 'brew'] },
