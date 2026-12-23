@@ -20,11 +20,24 @@
         @if (heroShowAllSlides) {
 
 
+        <!-- Vigencia (Héctor 2026-12-23): el banner Feliz Navidad se oculta a partir del 26 de diciembre de 2026 (America/Mexico_City). -->
+        @if (heroChristmasBannerVisible()) {
+        <!-- SLIDE: Feliz Navidad (2026-12-23). 1.er slide (Héctor). Sin enlace (felicitación); imágenes en R2 (imagenes.cafeetrusca.com). -->
+        <div class="carousel-item h-100" [class.active]="heroChristmasBannerVisible()">
+          <picture>
+            <source srcset="https://imagenes.cafeetrusca.com/corporativo/assets/images/home/banners/feliz-navidad-2026-12-23-1x1.webp" media="(max-width: 480px)">
+            <source srcset="https://imagenes.cafeetrusca.com/corporativo/assets/images/home/banners/feliz-navidad-2026-12-23.webp" media="(max-width: 2559px)">
+            <source srcset="https://imagenes.cafeetrusca.com/corporativo/assets/images/home/banners/feliz-navidad-2026-12-23.webp" media="(min-width: 2560px)">
+            <img src="https://imagenes.cafeetrusca.com/corporativo/assets/images/home/banners/feliz-navidad-2026-12-23.webp" class="d-block w-100 img-slider" width="1920" height="1080" fetchpriority="high" loading="eager" alt="Café Etrusca te desea Feliz Navidad">
+          </picture>
+        </div>
+
+        }
         <!-- Vigencia (Héctor 2026-12-18): los banners de Cursos 10% y Promociones nov-dic se ocultan a partir del 31 de diciembre de 2026 (America/Mexico_City). -->
         @if (heroSeasonalBannersVisible()) {
         <!-- SLIDE: Nuestros cursos, 10% de descuento (2026-11-30). Enlace a /educacion/cursos/. -->
         <!-- Primer slide desde 2026-12-09 (Héctor): dura 10000 ms, el doble que los demás (5000 ms, data-bs-interval del carrusel). -->
-        <div class="carousel-item h-100" [class.active]="heroSeasonalBannersVisible()" data-bs-interval="10000">
+        <div class="carousel-item h-100" [class.active]="!heroChristmasBannerVisible() && heroSeasonalBannersVisible()" data-bs-interval="10000">
           <a routerLink="/educacion/cursos" class="hero-banner-link" title="Nuestros cursos Café Etrusca, 10% de descuento" aria-label="Ver nuestros cursos con 10% de descuento">
             <picture>
               <source srcset="{{ assetsBase }}/images/home/banners/cursos-10-por-ciento-descuento-2026-11-30-1x1.webp" media="(max-width: 480px)">
@@ -39,8 +52,8 @@
 
         <!-- Vigencia (Héctor 2026-12-22): el banner Anticipa tus compras se oculta a partir del 5 de enero de 2027 (America/Mexico_City). -->
         @if (heroEcommerceNoticeVisible()) {
-        <!-- SLIDE: Anticipa tus compras (2026-12-22). 2.º slide, justo después de Cursos (Héctor). Enlace externo al e-commerce; imágenes locales en /assets. -->
-        <div class="carousel-item h-100" [class.active]="!heroSeasonalBannersVisible() && heroEcommerceNoticeVisible()">
+        <!-- SLIDE: Anticipa tus compras (2026-12-22). 3.er slide, después de Feliz Navidad y Cursos (Héctor 2026-12-23). Enlace externo al e-commerce; imágenes locales en /assets. -->
+        <div class="carousel-item h-100" [class.active]="!heroChristmasBannerVisible() && !heroSeasonalBannersVisible() && heroEcommerceNoticeVisible()">
           <a href="https://tienda.cafeetrusca.com/" target="_blank" rel="noopener" class="hero-banner-link" title="Anticipa tus compras en la tienda en línea Café Etrusca" aria-label="Anticipa tus compras en la tienda en línea Café Etrusca">
             <picture>
               <source srcset="/assets/images/home/banners/anticipa-tus-compras-2026-12-22-1x1.webp" media="(max-width: 480px)">
@@ -53,7 +66,7 @@
         }
 
         <!-- SLIDE: Sabores de navidad David Rio (2026-12-15). 3.er slide (Héctor). Enlace externo a la tienda; imágenes locales en /assets (no están en R2). -->
-        <div class="carousel-item h-100" [class.active]="!heroSeasonalBannersVisible() && !heroEcommerceNoticeVisible()">
+        <div class="carousel-item h-100" [class.active]="!heroChristmasBannerVisible() && !heroSeasonalBannersVisible() && !heroEcommerceNoticeVisible()">
           <a href="https://tienda.cafeetrusca.com/productos?search=David" target="_blank" rel="noopener" title="Sabores de navidad David Rio en la tienda Café Etrusca">
             <picture>
               <source srcset="/assets/images/home/banners/sabores-de-navidad-david-rio-2026-12-15-1x1.webp" media="(max-width: 480px)">
